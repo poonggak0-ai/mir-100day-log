@@ -1,0 +1,2718 @@
+<!doctype html>
+<html lang="ko" data-lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>AI 자동매매 100일 투명 검증 로그 · MIR LOG</title>
+<style>
+:root{
+  --bg:#070b14; --bg2:#0a1120; --panel:#0d1626; --panel2:#111e33; --panel3:#16263f;
+  --line:#1d2d44; --line2:#2b405e; --txt:#e9eff9; --muted:#93a7c4; --dim:#667b97;
+  --green:#2fe3a5; --red:#ff5d73; --cyan:#4cc9ff; --amber:#ffb84d; --violet:#8b7bff;
+  --c1:#4cc9ff; --c2:#2fe3a5; --c3:#8b7bff; --c4:#ffb84d;
+  --chip-bg:rgba(17,30,51,.75);
+  --shadow:0 18px 46px rgba(0,0,0,.42);
+  --grid:rgba(76,201,255,.07);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif;
+}
+html[data-theme="light"]{
+  --bg:#eef3fa; --bg2:#e6edf7; --panel:#ffffff; --panel2:#f5f8fd; --panel3:#eaf1fb;
+  --line:#d5dfee; --line2:#b7c7dd; --txt:#0e1b2e; --muted:#4b607c; --dim:#7286a0;
+  --green:#0a9065; --red:#cf2846; --cyan:#0a6eb2; --amber:#a96700; --violet:#5a49d1;
+  --c1:#0a6eb2; --c2:#0a9065; --c3:#5a49d1; --c4:#c27a00;
+  --chip-bg:#f1f5fb;
+  --shadow:0 14px 34px rgba(20,45,80,.12);
+  --grid:rgba(10,110,178,.09);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans); background:var(--bg); color:var(--txt); line-height:1.55; min-height:100vh; overflow-x:hidden;
+  background-image:
+    radial-gradient(1100px 520px at 8% -10%, rgba(76,201,255,.12), transparent 60%),
+    radial-gradient(900px 480px at 96% 0%, rgba(139,123,255,.10), transparent 60%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg2) 55%, var(--bg) 100%);
+  background-attachment:fixed;
+  transition:background-color .25s ease, color .25s ease;
+}
+h1,h2,h3,h4{margin:0; line-height:1.25; letter-spacing:-.012em}
+p{margin:0}
+a{color:var(--cyan)}
+button{font:inherit; color:inherit}
+:focus-visible{outline:2px solid var(--cyan); outline-offset:2px; border-radius:6px}
+::selection{background:rgba(76,201,255,.35)}
+.wrap{max-width:1180px; margin:0 auto; padding:0 18px}
+.mono{font-family:var(--mono)}
+.muted{color:var(--muted)}
+
+/* top bar */
+.topbar{position:sticky; top:0; z-index:50; background:color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1180px; margin:0 auto; padding:10px 18px; display:flex; align-items:center; justify-content:space-between; gap:10px}
+.brand{display:flex; align-items:center; gap:10px; min-width:0}
+.brand-mark{width:38px; height:38px; border-radius:11px; flex:0 0 auto; display:grid; place-items:center; background:linear-gradient(145deg, var(--panel3), var(--panel)); border:1px solid var(--line2)}
+.brand-txt{display:flex; flex-direction:column; min-width:0}
+.brand-txt strong{font-size:14.5px; letter-spacing:.09em; white-space:nowrap; font-family:var(--mono)}
+.brand-txt span{font-size:11px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:44vw}
+.top-actions{display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end}
+.badge{display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; padding:5px 10px; border-radius:999px; border:1px solid var(--line2); background:var(--chip-bg); color:var(--muted); white-space:nowrap}
+.badge-paper{color:var(--amber); border-color:color-mix(in srgb, var(--amber) 45%, transparent); background:color-mix(in srgb, var(--amber) 10%, transparent)}
+.badge-paper::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--amber); box-shadow:0 0 8px var(--amber)}
+.badge-advice{color:var(--muted)}
+.badge-hide-sm{display:inline-flex}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:8px 13px; border-radius:11px; border:1px solid var(--line2); background:var(--chip-bg); color:var(--txt); font-size:13px; font-weight:700; cursor:pointer; transition:transform .12s, border-color .12s, box-shadow .12s, background .12s; text-decoration:none; white-space:nowrap; line-height:1.2}
+.btn:hover{transform:translateY(-1px); border-color:var(--cyan); box-shadow:0 6px 18px rgba(76,201,255,.14)}
+.btn:active{transform:none}
+.btn-primary{background:linear-gradient(135deg,#2aa7e8,#3d7ef0); border-color:transparent; color:#04121f; font-weight:800; box-shadow:0 10px 24px rgba(61,126,240,.28)}
+html[data-theme="light"] .btn-primary{color:#fff}
+.btn-ghost{background:transparent}
+.btn-block{width:100%; padding:12px 16px; font-size:14px}
+.chip{display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:700; padding:3px 9px; border-radius:999px; border:1px solid var(--line2); background:var(--chip-bg); color:var(--muted); white-space:nowrap}
+.chip.green{color:var(--green); border-color:color-mix(in srgb, var(--green) 45%, transparent); background:color-mix(in srgb, var(--green) 10%, transparent)}
+.chip.red{color:var(--red); border-color:color-mix(in srgb, var(--red) 45%, transparent); background:color-mix(in srgb, var(--red) 10%, transparent)}
+.chip.amber{color:var(--amber); border-color:color-mix(in srgb, var(--amber) 45%, transparent); background:color-mix(in srgb, var(--amber) 10%, transparent)}
+.chip.cyan{color:var(--cyan); border-color:color-mix(in srgb, var(--cyan) 45%, transparent); background:color-mix(in srgb, var(--cyan) 10%, transparent)}
+.chip.violet{color:var(--violet); border-color:color-mix(in srgb, var(--violet) 45%, transparent); background:color-mix(in srgb, var(--violet) 10%, transparent)}
+
+main{padding:22px 0 60px}
+section{margin-bottom:18px}
+.panel{border:1px solid var(--line); border-radius:20px; background:linear-gradient(170deg, color-mix(in srgb, var(--panel) 92%, transparent), color-mix(in srgb, var(--bg2) 94%, transparent)); box-shadow:var(--shadow); overflow:hidden; min-width:0}
+.panel-pad{padding:18px}
+.panel-head{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:13px 16px; border-bottom:1px solid var(--line); background:color-mix(in srgb, var(--bg2) 55%, transparent); flex-wrap:wrap}
+.panel-head .ph-title{display:flex; align-items:center; gap:8px; font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.panel-head .ph-title::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--cyan); box-shadow:0 0 9px var(--cyan)}
+.kicker{font-family:var(--mono); font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--cyan)}
+.sec-title{font-size:20px; margin-top:4px}
+.sec-sub{font-size:13px; color:var(--muted); margin-top:4px}
+.sec-head{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:wrap; margin:26px 0 12px}
+
+/* hero */
+.hero{border-radius:24px; border:1px solid var(--line); box-shadow:var(--shadow); overflow:hidden; position:relative;
+  background:linear-gradient(150deg, color-mix(in srgb, var(--panel) 94%, transparent), color-mix(in srgb, var(--bg2) 96%, transparent))}
+.hero::before{content:""; position:absolute; inset:0; pointer-events:none; opacity:.55;
+  background-image:linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size:42px 42px;
+  mask-image:radial-gradient(ellipse at 30% 0%, #000 20%, transparent 78%); -webkit-mask-image:radial-gradient(ellipse at 30% 0%, #000 20%, transparent 78%)}
+.hero-in{position:relative; padding:28px 26px 24px; display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr); gap:24px; align-items:start}
+.hero h1{font-size:clamp(26px, 3.3vw, 42px); margin:10px 0 10px; letter-spacing:-.022em}
+.hero h1 em{font-style:normal; background:linear-gradient(120deg, var(--cyan), var(--green) 58%, var(--amber)); -webkit-background-clip:text; background-clip:text; color:transparent}
+.hero-desc{color:var(--muted); font-size:14.5px; max-width:640px}
+.hero-badges{display:flex; flex-wrap:wrap; gap:6px; margin-top:14px}
+.progress-box{margin-top:18px}
+.progress-top{display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap}
+.progress-top b{font-family:var(--mono); font-size:15px}
+.progress-top span{font-size:12px; color:var(--muted); font-family:var(--mono)}
+.progress-track{margin-top:8px; height:12px; border-radius:999px; background:color-mix(in srgb, var(--txt) 8%, transparent); position:relative; overflow:hidden; border:1px solid var(--line)}
+.progress-fill{position:absolute; left:0; top:0; bottom:0; border-radius:999px; background:linear-gradient(90deg, var(--cyan), var(--green)); box-shadow:0 0 18px color-mix(in srgb, var(--cyan) 55%, transparent); min-width:10px}
+.progress-ticks{display:flex; justify-content:space-between; margin-top:7px; font-family:var(--mono); font-size:11px; color:var(--dim)}
+.kpis{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+.kpi{padding:14px; border-radius:16px; border:1px solid var(--line); background:color-mix(in srgb, var(--panel2) 70%, transparent); min-width:0}
+.kpi .k-label{display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:11px; color:var(--dim); font-family:var(--mono); letter-spacing:.04em}
+.kpi .k-val{display:block; font-family:var(--mono); font-size:clamp(19px, 2.2vw, 26px); font-weight:800; letter-spacing:-.02em; margin-top:4px; white-space:nowrap}
+.kpi .k-sub{display:block; font-size:11.5px; color:var(--muted); margin-top:2px; font-family:var(--mono)}
+.up{color:var(--green)} .down{color:var(--red)} .flat{color:var(--muted)}
+.kpi.main{grid-column:span 2; background:linear-gradient(140deg, color-mix(in srgb, var(--cyan) 10%, var(--panel2)), color-mix(in srgb, var(--violet) 8%, var(--panel2)))}
+
+/* sleeves */
+.sleeve-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
+.sleeve{padding:18px; display:flex; flex-direction:column; gap:12px; min-width:0}
+.sleeve-top{display:flex; align-items:flex-start; justify-content:space-between; gap:10px; flex-wrap:wrap}
+.sleeve h3{font-size:18px}
+.sleeve .s-sub{font-size:12px; color:var(--muted); margin-top:3px}
+.sleeve-nums{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+.snum{padding:10px 11px; border-radius:12px; border:1px solid var(--line); background:color-mix(in srgb, var(--bg2) 55%, transparent); min-width:0}
+.snum span{display:block; font-size:10.5px; color:var(--dim); font-family:var(--mono); letter-spacing:.05em}
+.snum b{display:block; font-family:var(--mono); font-size:15.5px; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.sleeve-line{font-size:12.5px; color:var(--muted)}
+.sleeve-rules{font-size:11.5px; color:var(--dim); border-top:1px dashed var(--line2); padding-top:10px; line-height:1.55}
+.pos-list{display:flex; flex-direction:column; gap:8px}
+.pos{padding:11px 12px; border-radius:13px; border:1px solid var(--line); background:color-mix(in srgb, var(--bg2) 55%, transparent)}
+.pos-top{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.pos-name{font-weight:800; font-size:14px}
+.pos-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin-top:8px}
+.pos-grid div span{display:block; font-size:10px; color:var(--dim); font-family:var(--mono)}
+.pos-grid div b{display:block; font-size:12.5px; font-family:var(--mono); margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.wbar{height:6px; border-radius:999px; background:color-mix(in srgb, var(--txt) 8%, transparent); margin-top:8px; position:relative; overflow:hidden}
+.wbar i{position:absolute; left:0; top:0; bottom:0; border-radius:999px; background:linear-gradient(90deg, var(--violet), var(--cyan))}
+.wbar em{position:absolute; top:-3px; bottom:-3px; width:2px; background:var(--amber)}
+
+/* chart */
+.chart-tools{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+.tgl{display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; padding:5px 10px; border-radius:999px; border:1px solid var(--line2); background:var(--chip-bg); color:var(--dim); cursor:pointer}
+.tgl i{width:9px; height:9px; border-radius:50%; background:currentColor; opacity:.45}
+.tgl[aria-pressed="true"]{color:var(--txt); border-color:var(--line2)}
+.tgl[aria-pressed="true"] i{opacity:1}
+.tgl[data-k="strategy"][aria-pressed="true"]{color:var(--c1); border-color:color-mix(in srgb, var(--c1) 55%, transparent)}
+.tgl[data-k="benchmark"][aria-pressed="true"]{color:var(--c4); border-color:color-mix(in srgb, var(--c4) 55%, transparent)}
+.tgl[data-k="stock"][aria-pressed="true"]{color:var(--c2); border-color:color-mix(in srgb, var(--c2) 55%, transparent)}
+.tgl[data-k="crypto"][aria-pressed="true"]{color:var(--c3); border-color:color-mix(in srgb, var(--c3) 55%, transparent)}
+.chart-wrap{position:relative; padding:8px 10px 0}
+.chart-svg{width:100%; height:auto; display:block; touch-action:pan-y}
+.chart-svg text{font-family:var(--mono); fill:var(--dim); font-size:11px}
+.chart-svg .grid-line{stroke:var(--line); stroke-width:1; stroke-dasharray:3 5}
+.chart-svg .axis-line{stroke:var(--line2); stroke-width:1.2}
+.chart-svg .s-line{fill:none; stroke-width:2.8; stroke-linecap:round; stroke-linejoin:round}
+.chart-svg .s-strategy{stroke:var(--c1)} .chart-svg .s-benchmark{stroke:var(--c4); stroke-dasharray:6 5} .chart-svg .s-stock{stroke:var(--c2)} .chart-svg .s-crypto{stroke:var(--c3)}
+.chart-svg .dot{stroke:var(--panel); stroke-width:2}
+.chart-svg .dot.s-strategy{fill:var(--c1)} .chart-svg .dot.s-benchmark{fill:var(--c4)} .chart-svg .dot.s-stock{fill:var(--c2)} .chart-svg .dot.s-crypto{fill:var(--c3)}
+.chart-svg .hit{fill:transparent; cursor:crosshair}
+.chart-svg .cross{stroke:var(--cyan); stroke-width:1; stroke-dasharray:3 4; pointer-events:none; opacity:0}
+.chart-svg .cross.show{opacity:.8}
+.chart-svg .last-label{font-size:11.5px; font-weight:800; fill:var(--c1)}
+.chart-tip{position:absolute; pointer-events:none; z-index:20; min-width:186px; padding:10px 12px; border-radius:12px; border:1px solid var(--line2); background:var(--panel); box-shadow:var(--shadow); font-size:12px; opacity:0; transform:translate(-50%, -108%); transition:opacity .12s; left:0; top:0}
+.chart-tip.show{opacity:1}
+.chart-tip .tt-date{font-family:var(--mono); font-size:11px; color:var(--muted); margin-bottom:5px}
+.chart-tip .tt-row{display:flex; justify-content:space-between; gap:12px; font-family:var(--mono); font-size:11.5px; margin-top:3px}
+.chart-tip .tt-row i{display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:5px}
+.chart-foot{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; padding:10px 16px 14px}
+.cmp-chips{display:flex; flex-wrap:wrap; gap:6px}
+.dd-wrap{padding:6px 16px 16px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; border-top:1px dashed var(--line)}
+.dd-box{padding-top:10px; min-width:0}
+.dd-head{display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:11.5px; color:var(--muted); font-family:var(--mono)}
+.dd-head b{color:var(--txt)}
+.dd-svg{width:100%; height:auto; display:block; margin-top:6px}
+.dd-svg .dd-zero{stroke:var(--line2); stroke-width:1}
+.dd-svg .dd-bar{fill:var(--red); opacity:.75}
+.dd-svg .dd-bar-b{fill:var(--amber); opacity:.75}
+.dd-svg text{font-family:var(--mono); font-size:10px; fill:var(--dim)}
+details.data-table{margin:0 16px 16px; border:1px solid var(--line); border-radius:12px; background:color-mix(in srgb, var(--bg2) 50%, transparent)}
+details.data-table summary{cursor:pointer; padding:10px 12px; font-size:12px; font-weight:700; color:var(--muted)}
+.table-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch}
+table.tbl{width:100%; border-collapse:collapse; font-size:12.5px; min-width:560px}
+table.tbl th{font-size:10.5px; font-family:var(--mono); letter-spacing:.05em; color:var(--dim); text-align:right; padding:8px 10px; border-bottom:1px solid var(--line); white-space:nowrap; font-weight:600}
+table.tbl th:first-child, table.tbl td:first-child{text-align:left}
+table.tbl td{padding:8px 10px; border-bottom:1px solid color-mix(in srgb, var(--line) 60%, transparent); text-align:right; font-family:var(--mono); white-space:nowrap}
+table.tbl td:first-child{font-family:var(--sans); font-weight:700}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl tr.hl td{background:color-mix(in srgb, var(--cyan) 7%, transparent)}
+
+/* decision log */
+.log-tools{display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; padding:12px 16px; border-bottom:1px solid var(--line)}
+.filters{display:flex; flex-wrap:wrap; gap:6px}
+.fbtn{font-size:12px; font-weight:700; padding:6px 11px; border-radius:999px; border:1px solid var(--line2); background:var(--chip-bg); color:var(--muted); cursor:pointer}
+.fbtn[aria-pressed="true"]{color:var(--txt); border-color:var(--cyan); background:color-mix(in srgb, var(--cyan) 12%, transparent)}
+.search{display:flex; align-items:center; gap:6px; padding:6px 10px; border-radius:11px; border:1px solid var(--line2); background:var(--chip-bg); min-width:200px; flex:1 1 220px; max-width:340px}
+.search input{border:0; background:transparent; color:var(--txt); outline:none; width:100%; font-size:13px; font-family:inherit}
+.search svg{flex:0 0 auto; opacity:.7}
+.log-count{padding:8px 16px 0; font-size:11.5px; color:var(--dim); font-family:var(--mono)}
+.timeline{padding:12px 16px 18px; display:flex; flex-direction:column; gap:0}
+.tl-item{display:grid; grid-template-columns:118px minmax(0,1fr); gap:14px; padding:14px 0; border-bottom:1px dashed var(--line)}
+.tl-item:last-child{border-bottom:0}
+.tl-when{font-family:var(--mono); font-size:11.5px; color:var(--muted); padding-top:2px}
+.tl-when b{display:block; font-size:15px; color:var(--txt); letter-spacing:-.01em}
+.tl-when .daychip{display:inline-block; margin-top:5px; font-size:10.5px; padding:2px 7px; border-radius:999px; border:1px solid var(--line2); color:var(--cyan)}
+.tl-body{padding:14px 15px; border-radius:16px; border:1px solid var(--line); background:color-mix(in srgb, var(--bg2) 55%, transparent); min-width:0}
+.tl-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.tl-body h3{font-size:15.5px; margin-top:8px}
+.tl-body p{font-size:13px; color:var(--muted); margin-top:6px; line-height:1.62}
+.tl-meta{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+.tl-rule{margin-top:10px; padding:8px 10px; border-radius:10px; border:1px solid var(--line); background:color-mix(in srgb, var(--panel) 55%, transparent); font-size:12px; color:var(--muted); line-height:1.55}
+.tl-rule b{color:var(--txt); font-family:var(--mono); font-size:10.5px; letter-spacing:.05em; text-transform:uppercase; margin-right:6px}
+.tl-result{margin-top:8px; font-size:12.5px; color:var(--txt); font-weight:700}
+.tag-SETUP{color:var(--muted)} .tag-HOLD{color:var(--cyan)} .tag-SIGNAL{color:var(--amber)} .tag-BUY{color:var(--green)} .tag-STRATEGY{color:var(--violet)}
+.chip.tag-SETUP,.chip.tag-HOLD,.chip.tag-SIGNAL,.chip.tag-BUY,.chip.tag-STRATEGY{border-color:currentColor; background:color-mix(in srgb, currentColor 10%, transparent)}
+.empty-note{padding:26px; text-align:center; color:var(--muted); font-size:13px}
+
+/* holdings */
+.hold-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px}
+.watch-row{display:flex; align-items:center; gap:8px}
+.dotflag{width:7px; height:7px; border-radius:50%; display:inline-block; margin-right:4px}
+
+/* backtest */
+.bt-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
+.bt-card{padding:16px; min-width:0}
+.bt-card h3{font-size:16px; display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.bt-row{padding:10px 0; border-bottom:1px dashed var(--line)}
+.bt-row:last-child{border-bottom:0}
+.bt-top{display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap}
+.bt-name{font-size:13px; font-weight:700}
+.bt-ret{font-family:var(--mono); font-size:15px; font-weight:800}
+.bt-bar{height:8px; border-radius:999px; background:color-mix(in srgb, var(--txt) 8%, transparent); margin-top:6px; overflow:hidden}
+.bt-bar i{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg, color-mix(in srgb, var(--cyan) 70%, transparent), var(--cyan))}
+.bt-row.applied .bt-bar i{background:linear-gradient(90deg, var(--green), var(--cyan))}
+.bt-row.applied .bt-name{color:var(--green)}
+.bt-metrics{display:flex; flex-wrap:wrap; gap:10px; margin-top:5px; font-family:var(--mono); font-size:11px; color:var(--dim)}
+.bt-note{font-size:11.5px; color:var(--dim); margin-top:10px; line-height:1.55}
+
+/* lessons */
+.lesson-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; padding:16px}
+.lesson{padding:14px 15px; border-radius:16px; border:1px solid var(--line); background:color-mix(in srgb, var(--bg2) 55%, transparent)}
+.lesson h3{font-size:14.5px; margin-top:8px}
+.lesson p{font-size:12.5px; color:var(--muted); margin-top:6px; line-height:1.6}
+.risk-list{list-style:none; margin:0; padding:0 16px 16px; display:flex; flex-direction:column; gap:8px}
+.risk-list li{display:flex; gap:9px; align-items:flex-start; font-size:12.5px; color:var(--muted); padding:9px 11px; border-radius:11px; border:1px solid var(--line); background:color-mix(in srgb, var(--bg2) 55%, transparent)}
+.risk-list li::before{content:"✓"; color:var(--green); font-weight:900; font-family:var(--mono)}
+
+/* funnel */
+.funnel{border-radius:24px; border:1px solid color-mix(in srgb, var(--cyan) 35%, var(--line)); padding:22px; position:relative; overflow:hidden; background:linear-gradient(145deg, color-mix(in srgb, var(--panel2) 90%, transparent), color-mix(in srgb, var(--bg2) 95%, transparent))}
+.funnel::after{content:""; position:absolute; right:-100px; top:-100px; width:320px; height:320px; border-radius:50%; background:radial-gradient(circle, color-mix(in srgb, var(--cyan) 16%, transparent), transparent 65%); pointer-events:none}
+.funnel > *{position:relative}
+.funnel h2{font-size:21px}
+.funnel .f-sub{color:var(--muted); font-size:13.5px; margin-top:6px; max-width:820px}
+.funnel-steps{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:16px}
+.fstep{padding:14px; border-radius:16px; border:1px solid var(--line); background:color-mix(in srgb, var(--bg2) 60%, transparent); display:flex; flex-direction:column; gap:8px; min-width:0}
+.fstep .fnum{font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:var(--cyan)}
+.fstep h3{font-size:15px}
+.fstep p{font-size:12.5px; color:var(--muted); line-height:1.6}
+.fstep .fprice{font-family:var(--mono); font-size:11.5px; color:var(--amber)}
+.draft-actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; align-items:center}
+.draft-note{font-size:11.5px; color:var(--dim)}
+.advice-banner{margin-top:16px; display:flex; gap:10px; align-items:flex-start; padding:12px 14px; border-radius:14px; border:1px solid color-mix(in srgb, var(--amber) 40%, transparent); background:color-mix(in srgb, var(--amber) 8%, transparent); color:var(--txt); font-size:12.5px}
+.advice-banner svg{flex:0 0 auto; margin-top:2px}
+.advice-banner b{color:var(--amber)}
+
+/* footer */
+footer.site{border-top:1px solid var(--line); padding:20px 0 34px; font-size:11.5px; color:var(--dim); background:color-mix(in srgb, var(--bg) 65%, transparent)}
+.foot-grid{display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); gap:18px}
+footer.site b{color:var(--muted)}
+.src-list{margin:6px 0 0; padding-left:16px; line-height:1.7; font-family:var(--mono); font-size:11px; overflow-wrap:anywhere}
+
+/* modal / toast */
+.modal{position:fixed; inset:0; z-index:90; display:grid; place-items:center; padding:16px; background:rgba(2,6,14,.66); backdrop-filter:blur(4px)}
+.modal[hidden]{display:none}
+.modal-card{width:min(720px, 100%); max-height:86vh; display:flex; flex-direction:column; border-radius:18px; border:1px solid var(--line2); background:var(--panel); box-shadow:var(--shadow); overflow:hidden}
+.modal-head{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:13px 16px; border-bottom:1px solid var(--line)}
+.modal-head h3{font-size:15px}
+.modal-body{padding:14px 16px; display:flex; flex-direction:column; gap:10px; min-height:0}
+.modal-status{font-size:12px; color:var(--green); font-weight:700; min-height:18px}
+.modal-body textarea{width:100%; flex:1 1 auto; min-height:220px; resize:vertical; border-radius:12px; border:1px solid var(--line2); background:var(--bg2); color:var(--txt); font-family:var(--mono); font-size:12px; line-height:1.6; padding:12px; white-space:pre; overflow:auto}
+.modal-foot{display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; padding:12px 16px; border-top:1px solid var(--line)}
+.toast{position:fixed; left:50%; bottom:26px; transform:translate(-50%, 20px); opacity:0; pointer-events:none; z-index:95; padding:11px 18px; border-radius:12px; background:var(--panel3); border:1px solid var(--line2); color:var(--txt); font-size:13px; font-weight:600; box-shadow:var(--shadow); transition:opacity .22s, transform .22s; max-width:min(92vw,460px); text-align:center}
+.toast.show{opacity:1; transform:translate(-50%, 0)}
+
+/* responsive */
+@media (max-width: 980px){
+  .hero-in{grid-template-columns:minmax(0,1fr)}
+  .sleeve-grid{grid-template-columns:minmax(0,1fr)}
+  .hold-grid{grid-template-columns:minmax(0,1fr)}
+  .bt-grid{grid-template-columns:minmax(0,1fr)}
+  .funnel-steps{grid-template-columns:minmax(0,1fr)}
+  .foot-grid{grid-template-columns:minmax(0,1fr)}
+  .dd-wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width: 660px){
+  .wrap{padding:0 12px}
+  .topbar-in{padding:8px 12px}
+  .badge-hide-sm{display:none}
+  .brand-txt span{max-width:36vw}
+  .hero-in{padding:20px 14px 18px; gap:18px}
+  .kpi{padding:12px}
+  .kpi .k-val{font-size:19px}
+  .panel-head{padding:11px 12px}
+  .panel-pad{padding:14px 12px}
+  .sleeve{padding:14px 12px}
+  .sleeve-nums{grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px}
+  .snum b{font-size:13px}
+  .pos-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tl-item{grid-template-columns:minmax(0,1fr); gap:6px}
+  .tl-when{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .tl-when b{display:inline; font-size:13px}
+  .tl-when .daychip{margin-top:0}
+  .lesson-grid{grid-template-columns:minmax(0,1fr); padding:12px}
+  .funnel{padding:16px 13px}
+  .chart-wrap{padding:4px 2px 0}
+  .dd-wrap{padding:6px 12px 14px}
+  .chart-foot{padding:8px 12px 12px}
+  details.data-table{margin:0 12px 12px}
+  .log-tools{padding:10px 12px}
+  .timeline{padding:8px 12px 14px}
+  .search{max-width:none; flex-basis:100%}
+  .sec-head{margin:20px 0 10px}
+}
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{animation-duration:.001ms !important; transition-duration:.001ms !important}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 17.5 8.2 11l3.6 3.4L16.4 8l4.6 5.6" stroke="var(--cyan)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16.4" cy="8" r="1.7" fill="var(--green)"/><path d="M3 20.5h18" stroke="var(--line2)" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </span>
+      <div class="brand-txt">
+        <strong>MIR LOG <span style="color:var(--cyan)">/ 100D</span></strong>
+        <span id="brandSub">AI 자동매매 100일 투명 검증 로그</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="badge badge-paper" id="paperBadge">PAPER · 모의투자</span>
+      <span class="badge badge-advice badge-hide-sm" id="adviceBadge">투자 권유 아님</span>
+      <button class="btn btn-ghost" id="btnTheme" type="button" aria-label="Toggle theme">☾</button>
+      <button class="btn btn-ghost" id="btnLang" type="button" aria-label="Switch language">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section id="heroSec" aria-label="overview"></section>
+    <section id="sleeveSec" aria-label="strategy sleeves"></section>
+
+    <div class="sec-head" id="chartHead"></div>
+    <section id="chartSec" class="panel" aria-label="equity curve"></section>
+
+    <div class="sec-head" id="logHead"></div>
+    <section id="logSec" class="panel" aria-label="decision log"></section>
+
+    <div class="sec-head" id="tradesHead"></div>
+    <section id="tradesSec" class="panel" aria-label="trades"></section>
+
+    <div class="sec-head" id="holdHead"></div>
+    <section id="holdSec" aria-label="holdings"></section>
+
+    <div class="sec-head" id="btHead"></div>
+    <section id="btSec" aria-label="backtest comparison"></section>
+
+    <div class="sec-head" id="lessonHead"></div>
+    <section id="lessonSec" aria-label="lessons and risk controls"></section>
+
+    <section id="funnelSec" aria-label="monetization funnel"></section>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap foot-grid" id="footBox"></div>
+</footer>
+
+<div class="chart-tip" id="chartTip" role="status" aria-live="off"></div>
+
+<div class="modal" id="draftModal" hidden role="dialog" aria-modal="true" aria-labelledby="draftTitle">
+  <div class="modal-card">
+    <div class="modal-head"><h3 id="draftTitle">초안</h3><button class="btn btn-ghost" id="draftCloseX" type="button" aria-label="Close">✕</button></div>
+    <div class="modal-body">
+      <p class="modal-status" id="draftStatus"></p>
+      <textarea id="draftText" readonly spellcheck="false"></textarea>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" id="draftCopyAgain" type="button">다시 복사</button>
+      <button class="btn btn-primary" id="draftClose" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script id="log-data" type="application/json">{
+ "schema": "transparent-log/1.0",
+ "meta": {
+  "title": "100-Day AI Auto-Trading Transparent Log",
+  "title_ko": "AI 자동매매 100일 투명 검증 로그",
+  "start_date": "2026-12-19",
+  "end_date": "2027-03-28",
+  "as_of_date": "2026-12-25",
+  "day": 7,
+  "horizon_days": 100,
+  "days_left": 93,
+  "generated_at": "2026-12-25T09:18:20+09:00",
+  "last_run": "2026-12-25T09:18:03+09:00",
+  "bars": "국내주식 ≤ 2026-12-24 (마지막 처리봉 2026-12-24), 코인 ≤ 2026-12-24 (마지막 처리봉 2026-12-24)",
+  "paper_only": true,
+  "sources": [
+   "work/trading-sim/portfolio.json",
+   "work/trading-sim/trades.csv",
+   "work/trading-sim/paper_status.md",
+   "work/trading-sim/ghpages-dist/data.json",
+   "work/trading-sim/data/yahoo_069500.KS_1d.json",
+   "work/trading-sim/data/upbit_KRW-BTC_1d.json",
+   "work/trading-sim/data/upbit_KRW-ETH_1d.json"
+  ],
+  "dashboard_url": "https://poonggak0-ai.github.io/mir-trading-dashboard/"
+ },
+ "portfolio": {
+  "initial_krw": 20000000,
+  "total": 20036360,
+  "stock": 10000000,
+  "crypto": 10036360,
+  "stock_alloc": 10000000,
+  "crypto_alloc": 10000000,
+  "total_return_pct": 0.18,
+  "stock_return_pct": 0.0,
+  "crypto_return_pct": 0.36,
+  "peak": 20036359.83,
+  "drawdown_pct": 0.0,
+  "alert_7pct": false,
+  "trading_halted": false,
+  "last_run": "2026-12-25T09:18:03+09:00",
+  "last_processed": {
+   "stock": "2026-12-24",
+   "crypto": "2026-12-24"
+  },
+  "strategy_line": "주식 주간모멘텀(E)+강화방어③+급락가드 + 코인 절충형(MA20 30% 선진입 → MA60 100%·MA20 이탈 청산) (주식 1,000만 + 코인 1,000만 = 2,000만 원, 모의투자)"
+ },
+ "equity_history": [
+  {
+   "run_at": "2026-12-19T11:41:58+09:00",
+   "date": "2026-12-19",
+   "stock_bar": "2026-12-18",
+   "crypto_bar": "2026-12-18",
+   "total": 20000000,
+   "stock": 10000000,
+   "crypto": 10000000,
+   "peak": 20000000,
+   "drawdown_pct": 0.0
+  },
+  {
+   "run_at": "2026-12-20T09:11:48+09:00",
+   "date": "2026-12-20",
+   "stock_bar": "2026-12-18",
+   "crypto_bar": "2026-12-19",
+   "total": 20000000,
+   "stock": 10000000,
+   "crypto": 10000000,
+   "peak": 20000000,
+   "drawdown_pct": 0.0
+  },
+  {
+   "run_at": "2026-12-21T09:13:54+09:00",
+   "date": "2026-12-21",
+   "stock_bar": "2026-12-18",
+   "crypto_bar": "2026-12-20",
+   "total": 20000000,
+   "stock": 10000000,
+   "crypto": 10000000,
+   "peak": 20000000,
+   "drawdown_pct": 0.0
+  },
+  {
+   "run_at": "2026-12-22T09:14:58+09:00",
+   "date": "2026-12-22",
+   "stock_bar": "2026-12-21",
+   "crypto_bar": "2026-12-21",
+   "total": 20000000,
+   "stock": 10000000,
+   "crypto": 10000000,
+   "peak": 20000000,
+   "drawdown_pct": 0.0
+  },
+  {
+   "run_at": "2026-12-23T09:14:32+09:00",
+   "date": "2026-12-23",
+   "stock_bar": "2026-12-22",
+   "crypto_bar": "2026-12-22",
+   "total": 20000000,
+   "stock": 10000000,
+   "crypto": 10000000,
+   "peak": 20000000,
+   "drawdown_pct": 0.0
+  },
+  {
+   "run_at": "2026-12-24T09:15:49+09:00",
+   "date": "2026-12-24",
+   "stock_bar": "2026-12-23",
+   "crypto_bar": "2026-12-23",
+   "total": 19949329,
+   "stock": 10000000,
+   "crypto": 9949329,
+   "peak": 20000000,
+   "drawdown_pct": -0.25
+  },
+  {
+   "run_at": "2026-12-25T09:18:03+09:00",
+   "date": "2026-12-25",
+   "stock_bar": "2026-12-24",
+   "crypto_bar": "2026-12-24",
+   "total": 20036360,
+   "stock": 10000000,
+   "crypto": 10036360,
+   "peak": 20036360,
+   "drawdown_pct": 0.0
+  }
+ ],
+ "bars": [
+  {
+   "date": "2026-12-19",
+   "run_at": "2026-12-19T11:41:58+09:00",
+   "stock_bar": "2026-12-18",
+   "crypto_bar": "2026-12-18",
+   "kodex": {
+    "close": 80075.0,
+    "ma20": 79958,
+    "ma60": 88449,
+    "regime": "BEAR"
+   },
+   "btc": {
+    "close": 61971000.0,
+    "ma20": 66826900,
+    "ma60": 87018867,
+    "above20": false,
+    "above60": false
+   },
+   "eth": {
+    "close": 2053000.0,
+    "ma20": 2016450,
+    "ma60": 2528950,
+    "above20": true,
+    "above60": false
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "run_at": "2026-12-20T09:11:48+09:00",
+   "stock_bar": "2026-12-18",
+   "crypto_bar": "2026-12-19",
+   "kodex": {
+    "close": 80075.0,
+    "ma20": 79958,
+    "ma60": 88449,
+    "regime": "BEAR"
+   },
+   "btc": {
+    "close": 63903000.0,
+    "ma20": 65949050,
+    "ma60": 86244300,
+    "above20": false,
+    "above60": false
+   },
+   "eth": {
+    "close": 2123000.0,
+    "ma20": 2010200,
+    "ma60": 2510017,
+    "above20": true,
+    "above60": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "run_at": "2026-12-21T09:13:54+09:00",
+   "stock_bar": "2026-12-18",
+   "crypto_bar": "2026-12-20",
+   "kodex": {
+    "close": 80075.0,
+    "ma20": 79958,
+    "ma60": 88449,
+    "regime": "BEAR"
+   },
+   "btc": {
+    "close": 63099000.0,
+    "ma20": 65092250,
+    "ma60": 85429667,
+    "above20": false,
+    "above60": false
+   },
+   "eth": {
+    "close": 2092000.0,
+    "ma20": 2002700,
+    "ma60": 2490033,
+    "above20": true,
+    "above60": false
+   }
+  },
+  {
+   "date": "2026-12-22",
+   "run_at": "2026-12-22T09:14:58+09:00",
+   "stock_bar": "2026-12-21",
+   "crypto_bar": "2026-12-21",
+   "kodex": {
+    "close": 82410.0,
+    "ma20": 80390,
+    "ma60": 87958,
+    "regime": "BEAR"
+   },
+   "btc": {
+    "close": 61074000.0,
+    "ma20": 64130650,
+    "ma60": 84632517,
+    "above20": false,
+    "above60": false
+   },
+   "eth": {
+    "close": 2016000.0,
+    "ma20": 1991600,
+    "ma60": 2470367,
+    "above20": true,
+    "above60": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "run_at": "2026-12-23T09:14:32+09:00",
+   "stock_bar": "2026-12-22",
+   "crypto_bar": "2026-12-22",
+   "kodex": {
+    "close": 80160.0,
+    "ma20": 80466,
+    "ma60": 87408,
+    "regime": "BEAR"
+   },
+   "btc": {
+    "close": 64795000.0,
+    "ma20": 63392150,
+    "ma60": 83897783,
+    "above20": true,
+    "above60": false
+   },
+   "eth": {
+    "close": 2087000.0,
+    "ma20": 1984750,
+    "ma60": 2451783,
+    "above20": true,
+    "above60": false
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "run_at": "2026-12-24T09:15:49+09:00",
+   "stock_bar": "2026-12-23",
+   "crypto_bar": "2026-12-23",
+   "kodex": {
+    "close": 80785.0,
+    "ma20": 80848,
+    "ma60": 86929,
+    "regime": "BEAR"
+   },
+   "btc": {
+    "close": 63589000.0,
+    "ma20": 62975550,
+    "ma60": 83148983,
+    "above20": true,
+    "above60": false
+   },
+   "eth": {
+    "close": 2060000.0,
+    "ma20": 1978000,
+    "ma60": 2433333,
+    "above20": true,
+    "above60": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "run_at": "2026-12-25T09:18:03+09:00",
+   "stock_bar": "2026-12-24",
+   "crypto_bar": "2026-12-24",
+   "kodex": {
+    "close": 81495.0,
+    "ma20": 81253,
+    "ma60": 86454,
+    "regime": "BEAR"
+   },
+   "btc": {
+    "close": 66164000.0,
+    "ma20": 63139450,
+    "ma60": 82464883,
+    "above20": true,
+    "above60": false
+   },
+   "eth": {
+    "close": 2100000.0,
+    "ma20": 1985150,
+    "ma60": 2416350,
+    "above20": true,
+    "above60": false
+   }
+  }
+ ],
+ "benchmark": {
+  "start_bar": "2026-12-18",
+  "basis": {
+   "kodex200_close": 80075.0,
+   "btc_close": 61971000.0,
+   "eth_close": 2053000.0
+  },
+  "method": {
+   "ko": "같은 기간 단순 매수보유: KODEX200 50% + BTC 25% + ETH 25% (2026-12-18 종가에 매수해 각 기록 시점 봉 종가로 평가, 비용 미반영)",
+   "en": "Same-period buy & hold: 50% KODEX200 + 25% BTC + 25% ETH (bought at the 2026-12-18 close, marked at each recorded bar close, no costs)"
+  },
+  "series": [
+   {
+    "run_at": "2026-12-19T11:41:58+09:00",
+    "date": "2026-12-19",
+    "stock_bar": "2026-12-18",
+    "crypto_bar": "2026-12-18",
+    "benchmark_stock": 10000000,
+    "benchmark_crypto": 10000000,
+    "benchmark_total": 20000000,
+    "benchmark_return_pct": 0.0,
+    "strategy_total": 20000000,
+    "strategy_return_pct": 0.0,
+    "kodex_close": 80075.0,
+    "btc_close": 61971000.0,
+    "eth_close": 2053000.0
+   },
+   {
+    "run_at": "2026-12-20T09:11:48+09:00",
+    "date": "2026-12-20",
+    "stock_bar": "2026-12-18",
+    "crypto_bar": "2026-12-19",
+    "benchmark_stock": 10000000,
+    "benchmark_crypto": 10326362,
+    "benchmark_total": 20326362,
+    "benchmark_return_pct": 1.63,
+    "strategy_total": 20000000,
+    "strategy_return_pct": 0.0,
+    "kodex_close": 80075.0,
+    "btc_close": 63903000.0,
+    "eth_close": 2123000.0
+   },
+   {
+    "run_at": "2026-12-21T09:13:54+09:00",
+    "date": "2026-12-21",
+    "stock_bar": "2026-12-18",
+    "crypto_bar": "2026-12-20",
+    "benchmark_stock": 10000000,
+    "benchmark_crypto": 10185993,
+    "benchmark_total": 20185993,
+    "benchmark_return_pct": 0.93,
+    "strategy_total": 20000000,
+    "strategy_return_pct": 0.0,
+    "kodex_close": 80075.0,
+    "btc_close": 63099000.0,
+    "eth_close": 2092000.0
+   },
+   {
+    "run_at": "2026-12-22T09:14:58+09:00",
+    "date": "2026-12-22",
+    "stock_bar": "2026-12-21",
+    "crypto_bar": "2026-12-21",
+    "benchmark_stock": 10291602,
+    "benchmark_crypto": 9837515,
+    "benchmark_total": 20129117,
+    "benchmark_return_pct": 0.65,
+    "strategy_total": 20000000,
+    "strategy_return_pct": 0.0,
+    "kodex_close": 82410.0,
+    "btc_close": 61074000.0,
+    "eth_close": 2016000.0
+   },
+   {
+    "run_at": "2026-12-23T09:14:32+09:00",
+    "date": "2026-12-23",
+    "stock_bar": "2026-12-22",
+    "crypto_bar": "2026-12-22",
+    "benchmark_stock": 10010615,
+    "benchmark_crypto": 10310654,
+    "benchmark_total": 20321269,
+    "benchmark_return_pct": 1.61,
+    "strategy_total": 20000000,
+    "strategy_return_pct": 0.0,
+    "kodex_close": 80160.0,
+    "btc_close": 64795000.0,
+    "eth_close": 2087000.0
+   },
+   {
+    "run_at": "2026-12-24T09:15:49+09:00",
+    "date": "2026-12-24",
+    "stock_bar": "2026-12-23",
+    "crypto_bar": "2026-12-23",
+    "benchmark_stock": 10088667,
+    "benchmark_crypto": 10147593,
+    "benchmark_total": 20236260,
+    "benchmark_return_pct": 1.18,
+    "strategy_total": 19949329,
+    "strategy_return_pct": -0.25,
+    "kodex_close": 80785.0,
+    "btc_close": 63589000.0,
+    "eth_close": 2060000.0
+   },
+   {
+    "run_at": "2026-12-25T09:18:03+09:00",
+    "date": "2026-12-25",
+    "stock_bar": "2026-12-24",
+    "crypto_bar": "2026-12-24",
+    "benchmark_stock": 10177334,
+    "benchmark_crypto": 10452770,
+    "benchmark_total": 20630104,
+    "benchmark_return_pct": 3.15,
+    "strategy_total": 20036360,
+    "strategy_return_pct": 0.18,
+    "kodex_close": 81495.0,
+    "btc_close": 66164000.0,
+    "eth_close": 2100000.0
+   }
+  ],
+  "latest": {
+   "benchmark_stock": 10177334,
+   "benchmark_crypto": 10452770,
+   "benchmark_total": 20630104,
+   "benchmark_return_pct": 3.15,
+   "kodex200_return_pct": 1.77,
+   "btc_return_pct": 6.77,
+   "eth_return_pct": 2.29
+  }
+ },
+ "trades": [
+  {
+   "timestamp": "2026-12-24T09:15:49+09:00",
+   "bar_date": "2026-12-23",
+   "sleeve": "crypto",
+   "action": "BUY",
+   "symbol": "KRW-BTC",
+   "name": "비트코인",
+   "price": "64765000.0",
+   "qty": "0.0231375",
+   "amount_krw": "1500000.0",
+   "reason": "절충형 MA20 돌파 → 30% 선진입",
+   "pnl_krw": "",
+   "pnl_pct": "",
+   "equity_after_krw": ""
+  },
+  {
+   "timestamp": "2026-12-24T09:15:49+09:00",
+   "bar_date": "2026-12-23",
+   "sleeve": "crypto",
+   "action": "BUY",
+   "symbol": "KRW-ETH",
+   "name": "이더리움",
+   "price": "2088000.0",
+   "qty": "0.71756476",
+   "amount_krw": "1499775.0",
+   "reason": "절충형 MA20 돌파 → 30% 선진입",
+   "pnl_krw": "",
+   "pnl_pct": "",
+   "equity_after_krw": ""
+  }
+ ],
+ "trades_total": 2,
+ "holdings": {
+  "as_of": "2026-12-25",
+  "crypto": {
+   "equity": 10036360,
+   "cash": 7000225,
+   "invested_eval": 3036135,
+   "invested_cost": 2999775,
+   "unrealized_pnl": 36360,
+   "count": 2,
+   "items": [
+    {
+     "symbol": "KRW-BTC",
+     "name": "비트코인",
+     "short": "BTC",
+     "close": 66187000,
+     "prev_close": 66164000,
+     "change_pct": 0.035,
+     "ma20": 63480950,
+     "ma60": 81786150,
+     "ma200": 95625085,
+     "gap20_pct": 4.263,
+     "gap60_pct": -19.073,
+     "momentum_6m_pct": -40.37,
+     "status": "선진입 30%",
+     "target_weight_pct": 15.0,
+     "qty": 0.0231375,
+     "avg_price": 64829829.83,
+     "cost_krw": 1500000,
+     "entry_date": "2026-12-23",
+     "eval_krw": 1531402,
+     "pnl_krw": 31402,
+     "pnl_pct": 2.093,
+     "weight_pct": 15.26
+    },
+    {
+     "symbol": "KRW-ETH",
+     "name": "이더리움",
+     "short": "ETH",
+     "close": 2097000,
+     "prev_close": 2100000,
+     "change_pct": -0.143,
+     "ma20": 1998350,
+     "ma60": 2399633,
+     "ma200": 2839060,
+     "gap20_pct": 4.937,
+     "gap60_pct": -12.612,
+     "momentum_6m_pct": -39.59,
+     "status": "선진입 30%",
+     "target_weight_pct": 15.0,
+     "qty": 0.71756476,
+     "avg_price": 2090090.09,
+     "cost_krw": 1499775,
+     "entry_date": "2026-12-23",
+     "eval_krw": 1504733,
+     "pnl_krw": 4958,
+     "pnl_pct": 0.331,
+     "weight_pct": 14.99
+    }
+   ]
+  },
+  "stock": {
+   "equity": 10000000,
+   "cash": 10000000,
+   "count": 0,
+   "watch": [
+    {
+     "symbol": "069500.KS",
+     "name": "KODEX 200",
+     "short": "KODEX 200",
+     "close": 81495,
+     "change_pct": 0.879,
+     "ma20": 81253,
+     "ma60": 86454,
+     "ma200": 101795,
+     "momentum_6m_pct": -39.42,
+     "above_ma20": true,
+     "above_ma60": false,
+     "above_ma200": false,
+     "status": "관찰 대기",
+     "role": "시장 기준"
+    },
+    {
+     "symbol": "005380.KS",
+     "name": "현대차",
+     "short": "현대차",
+     "close": 326500,
+     "change_pct": 3.16,
+     "ma20": 281650,
+     "ma60": 289508,
+     "ma200": 433872,
+     "momentum_6m_pct": -33.03,
+     "above_ma20": true,
+     "above_ma60": true,
+     "above_ma200": false,
+     "status": "관찰 대기",
+     "role": null
+    },
+    {
+     "symbol": "066570.KS",
+     "name": "LG전자",
+     "short": "LG전자",
+     "close": 177800,
+     "change_pct": 5.519,
+     "ma20": 156530,
+     "ma60": 158420,
+     "ma200": 173878,
+     "momentum_6m_pct": -8.02,
+     "above_ma20": true,
+     "above_ma60": true,
+     "above_ma200": true,
+     "status": "관찰 대기",
+     "role": null
+    },
+    {
+     "symbol": "229200.KS",
+     "name": "KODEX 코스닥150",
+     "short": "KODEX 코스닥150",
+     "close": 11690,
+     "change_pct": -0.553,
+     "ma20": 11881,
+     "ma60": 12232,
+     "ma200": 15317,
+     "momentum_6m_pct": -29.68,
+     "above_ma20": false,
+     "above_ma60": false,
+     "above_ma200": false,
+     "status": "관찰 대기",
+     "role": null
+    },
+    {
+     "symbol": "105560.KS",
+     "name": "KB금융",
+     "short": "KB금융",
+     "close": 143500,
+     "change_pct": 0.561,
+     "ma20": 144930,
+     "ma60": 152620,
+     "ma200": 159392,
+     "momentum_6m_pct": -9.46,
+     "above_ma20": false,
+     "above_ma60": false,
+     "above_ma200": false,
+     "status": "관찰 대기",
+     "role": null
+    },
+    {
+     "symbol": "035420.KS",
+     "name": "NAVER",
+     "short": "NAVER",
+     "close": 158500,
+     "change_pct": 1.084,
+     "ma20": 159630,
+     "ma60": 171277,
+     "ma200": 200142,
+     "momentum_6m_pct": -19.71,
+     "above_ma20": false,
+     "above_ma60": false,
+     "above_ma200": false,
+     "status": "관찰 대기",
+     "role": null
+    },
+    {
+     "symbol": "000660.KS",
+     "name": "SK하이닉스",
+     "short": "SK하이닉스",
+     "close": 1178000,
+     "change_pct": 0.085,
+     "ma20": 1220450,
+     "ma60": 1301983,
+     "ma200": 1563540,
+     "momentum_6m_pct": -53.98,
+     "above_ma20": false,
+     "above_ma60": false,
+     "above_ma200": false,
+     "status": "관찰 대기",
+     "role": null
+    },
+    {
+     "symbol": "005930.KS",
+     "name": "삼성전자",
+     "short": "삼성전자",
+     "close": 183700,
+     "change_pct": 1.604,
+     "ma20": 183715,
+     "ma60": 206508,
+     "ma200": 242150,
+     "momentum_6m_pct": -41.59,
+     "above_ma20": false,
+     "above_ma60": false,
+     "above_ma200": false,
+     "status": "관찰 대기",
+     "role": null
+    }
+   ]
+  }
+ },
+ "strategy_state": {
+  "stock": {
+   "regime": "BEAR",
+   "kodex_close": "81,495원",
+   "kodex_ma20": "81,253원",
+   "kodex_ma60": "86,454원",
+   "regime_desc": "하락 국면: 투자한도 0% (전액 현금 — 신규 매수 없음)",
+   "defense_mode": "NORMAL",
+   "sleeve_dd_pct": "+0.00%",
+   "guard": "꺼짐",
+   "guard_5d": "+1.59%",
+   "guard_desc": "KODEX200 최근 5거래일 +1.59% — -4% 이하이면 투자한도 0%, 회복 시 재편입",
+   "cap": "0%",
+   "cap_extra": "다음 정기 리밸런싱까지 1거래일",
+   "position_count": 0,
+   "cash": "10,000,000원",
+   "equity": "10,000,000원",
+   "pending": "매도 없음 / 매수 없음",
+   "signal_summary": "예약 주문 없음 — 현재 보유 상태 유지 (전액 현금 대기).",
+   "rules": "유니버스 8종(KODEX200·KODEX코스닥150 ETF + 삼성전자·SK하이닉스·현대차·NAVER·LG전자·KB금융) · 시장 국면(KODEX200 종가>MA20>MA60 BULL 100% / 종가>MA60 SIDE 50% / 그 외 BEAR 0%) · 5거래일마다(주 1회) 6개월(120거래일) 모멘텀 상위 3종목 균등 리밸런싱(종가>MA200 & 모멘텀>0) · 내장 방어 -5% DEFENSIVE(투자한도 절반) / -10% HALT(전액 현금 + 5거래일 쿨다운) / 외곽 -15% 20거래일 · 단기 급락 가드 KODEX200 최근 5거래일 -4% 이하 → 투자한도 0%(회복 시 재편입) · 비용 매수 0.015% · 매도 ETF 0.015% / 개별주 0.215% · 1주 단위 정수 매매"
+  },
+  "crypto": {
+   "btc_close": "66,164,000원",
+   "btc_state_line": "BTC MA20 위·MA60 아래(상태 선진입 30%), ETH MA20 위·MA60 아래(상태 선진입 30%)",
+   "cap": "30%",
+   "positions": "비트코인 0.02313750개 (평가 1,530,869원, 평균단가 64,829,829.8298원, 비중 15.3%, 진입일 2026-12-23), 이더리움 0.71756476개 (평가 1,506,886원, 평균단가 2,090,090.0901원, 비중 15.0%, 진입일 2026-12-23)",
+   "cash": "7,000,225원",
+   "equity": "10,037,980원",
+   "position_count": 2,
+   "pending": "매도 없음 / 매수 없음",
+   "signal_summary": "예약 주문 없음 — 현재 보유 상태 유지 (종가가 MA20 위면 유지, MA60 상향 시 100% 추가, MA20 하향 이탈 시 청산).",
+   "rules": "코인 규칙(② 절충형): 유니버스 KRW-BTC·KRW-ETH(동일 슬롯 각 50%) · 종가가 MA20 상향 돌파(전일 종가≤전일 MA20, 오늘 종가>오늘 MA20) 시 종가>MA60이면 슬롯 100%(슬리브 50%) / 아니면 슬롯의 30%(슬리브 15%) 선진입 · 선진입 후 종가>MA60이면 슬롯 100%까지 추가 진입 · 종가<MA20 하향 이탈 시 다음 시가 전량 청산 · 목표 비중=목표가중×시가 평가총자산으로 맞춤 · 비용 편도 0.10%(수수료 0.05%+슬리피지 0.05%) · 손절·ATR·국면 한도·쿨다운 없음 · 백테스트 `strategy_compare_5types.md` 코인 ② 절충형(MA20 선진입 30%)와 동일 규칙",
+   "strategy_line": "② 절충형 (MA20 조기 분할 진입 · 선진입 30%) — 2026-12-24 교체 (유니버스 BTC·ETH, 동일 슬롯 각 50% · 종가 신호 → 다음 처리봉 시가 집행 · 편도 비용 0.10%)"
+  }
+ },
+ "backtest": {
+  "title": "주식·코인 6가지 전략 비교 백테스트",
+  "period": "2022-01-04 ~ 2026-12-18",
+  "initial_krw": 10000000,
+  "generated_at": "2026-12-23 23:23:10",
+  "stock": [
+   {
+    "rank": 1,
+    "id": "S0",
+    "label": "① 현행 모의투자 보수형",
+    "variant": "현행 운용 규칙 그대로",
+    "final_krw": 31550612,
+    "total_return_pct": 215.51,
+    "cagr_pct": 26.09,
+    "mdd_pct": -23.3,
+    "sharpe": 1.22,
+    "win_rate_pct": 58.3,
+    "trades": 168,
+    "applied": true
+   },
+   {
+    "rank": 2,
+    "id": "S5",
+    "label": "⑥ 최적 혼합형 (Hybrid)",
+    "variant": "① 현행 보수형 80% + ③ 역추세·눌림목 20%",
+    "final_krw": 27687158,
+    "total_return_pct": 176.87,
+    "cagr_pct": 22.81,
+    "mdd_pct": -22.1,
+    "sharpe": 1.22,
+    "win_rate_pct": 57.5,
+    "trades": 190,
+    "applied": false
+   },
+   {
+    "rank": 3,
+    "id": "S4",
+    "label": "⑤ 정액 적립식 (DCA)",
+    "variant": "매주 적립",
+    "final_krw": 20968148,
+    "total_return_pct": 109.68,
+    "cagr_pct": 21.01,
+    "mdd_pct": -51.11,
+    "sharpe": 0.76,
+    "win_rate_pct": 59.1,
+    "trades": 0,
+    "applied": false
+   },
+   {
+    "rank": 4,
+    "id": "S1",
+    "label": "② 절충형 (MA20 조기 분할 진입)",
+    "variant": "MA20선진입 30%",
+    "final_krw": 16613924,
+    "total_return_pct": 66.14,
+    "cagr_pct": 10.79,
+    "mdd_pct": -30.4,
+    "sharpe": 0.68,
+    "win_rate_pct": 27.0,
+    "trades": 556,
+    "applied": false
+   },
+   {
+    "rank": 5,
+    "id": "S2",
+    "label": "③ 역추세·눌림목 (RSI·볼린저)",
+    "variant": "RSI≤30/익절≥55/손절-5%",
+    "final_krw": 12233342,
+    "total_return_pct": 22.33,
+    "cagr_pct": 4.15,
+    "mdd_pct": -13.02,
+    "sharpe": 0.55,
+    "win_rate_pct": 55.7,
+    "trades": 280,
+    "applied": false
+   },
+   {
+    "rank": 6,
+    "id": "S3",
+    "label": "④ 단기 스윙·변동성 돌파 (K=0.5)",
+    "variant": "K=0.5 · 2일 보유",
+    "final_krw": 11989524,
+    "total_return_pct": 19.9,
+    "cagr_pct": 3.73,
+    "mdd_pct": -30.9,
+    "sharpe": 0.31,
+    "win_rate_pct": 49.2,
+    "trades": 2886,
+    "applied": false
+   }
+  ],
+  "crypto": [
+   {
+    "rank": 1,
+    "id": "S5",
+    "label": "⑥ 최적 혼합형 (Hybrid)",
+    "variant": "② 절충형 70% + ① 현행 보수형 30%",
+    "final_krw": 24814021,
+    "total_return_pct": 148.14,
+    "cagr_pct": 20.13,
+    "mdd_pct": -23.73,
+    "sharpe": 0.95,
+    "win_rate_pct": 32.5,
+    "trades": 179,
+    "applied": false
+   },
+   {
+    "rank": 2,
+    "id": "S1",
+    "label": "② 절충형 (MA20 조기 분할 진입)",
+    "variant": "MA20선진입 30%",
+    "final_krw": 29369569,
+    "total_return_pct": 193.7,
+    "cagr_pct": 24.28,
+    "mdd_pct": -30.11,
+    "sharpe": 0.94,
+    "win_rate_pct": 23.2,
+    "trades": 168,
+    "applied": true
+   },
+   {
+    "rank": 3,
+    "id": "S0",
+    "label": "① 현행 모의투자 보수형",
+    "variant": "현행 운용 규칙 그대로",
+    "final_krw": 14184410,
+    "total_return_pct": 41.84,
+    "cagr_pct": 7.31,
+    "mdd_pct": -14.07,
+    "sharpe": 0.88,
+    "win_rate_pct": 50.5,
+    "trades": 204,
+    "applied": false
+   },
+   {
+    "rank": 4,
+    "id": "S3",
+    "label": "④ 단기 스윙·변동성 돌파 (K=0.5)",
+    "variant": "K=0.5 · 3일 보유",
+    "final_krw": 17195913,
+    "total_return_pct": 71.96,
+    "cagr_pct": 11.56,
+    "mdd_pct": -35.28,
+    "sharpe": 0.49,
+    "win_rate_pct": 44.0,
+    "trades": 823,
+    "applied": false
+   },
+   {
+    "rank": 5,
+    "id": "S4",
+    "label": "⑤ 정액 적립식 (DCA)",
+    "variant": "매주 적립",
+    "final_krw": 8780502,
+    "total_return_pct": -12.19,
+    "cagr_pct": -4.69,
+    "mdd_pct": -68.95,
+    "sharpe": 0.14,
+    "win_rate_pct": 26.4,
+    "trades": 0,
+    "applied": false
+   },
+   {
+    "rank": 6,
+    "id": "S2",
+    "label": "③ 역추세·눌림목 (RSI·볼린저)",
+    "variant": "RSI≤30/익절≥55/손절-5%",
+    "final_krw": 3438759,
+    "total_return_pct": -65.61,
+    "cagr_pct": -19.38,
+    "mdd_pct": -66.83,
+    "sharpe": -0.92,
+    "win_rate_pct": 27.3,
+    "trades": 183,
+    "applied": false
+   }
+  ]
+ },
+ "decision_log": [
+  {
+   "date": "2026-12-19",
+   "day": 1,
+   "run_at": "2026-12-19T11:41:58+09:00",
+   "tag": "SETUP",
+   "title": {
+    "ko": "가상 원장 v3 가동 — 주식 ① 보수형 1,000만 + 코인 1,000만",
+    "en": "Paper ledger v3 live — Stock ① Conservative 10M + Crypto 10M"
+   },
+   "body": {
+    "ko": "실계좌·API 키·실주문 없이 공개 시세(Yahoo Finance 공개 일봉 · Upbit 공개 API)와 가상 원장만으로 100일 투명 기록을 시작했다. 주식은 ① 현행 보수형(주간 모멘텀 E + 강화방어③ + 단기 급락 가드), 코인은 하이브리드로 출발했다(2026-12-24 ② 절충형으로 교체).",
+    "en": "With no real account, API key, or live order, the 100-day transparent log begins with public market data (Yahoo Finance daily bars, Upbit public API) and a virtual ledger only. Stock uses ① Conservative (weekly momentum E + reinforced defense ③ + crash guard); crypto started with a hybrid (switched to ② Adjacent on 2026-12-24)."
+   },
+   "rule": {
+    "ko": "초기 자본 20,000,000원 · 주식 10,000,000원 + 코인 10,000,000원",
+    "en": "Initial capital 20,000,000 KRW · Stock 10,000,000 + Crypto 10,000,000"
+   },
+   "result": {
+    "ko": "가상 총자산 20,000,000원 · Day 1 시작",
+    "en": "Paper total 20,000,000 KRW · Day 1"
+   },
+   "metrics": {
+    "total": 20000000,
+    "stock": 10000000,
+    "crypto": 10000000
+   },
+   "ind": {
+    "date": "2026-12-19",
+    "run_at": "2026-12-19T11:41:58+09:00",
+    "stock_bar": "2026-12-18",
+    "crypto_bar": "2026-12-18",
+    "kodex": {
+     "close": 80075.0,
+     "ma20": 79958,
+     "ma60": 88449,
+     "regime": "BEAR"
+    },
+    "btc": {
+     "close": 61971000.0,
+     "ma20": 66826900,
+     "ma60": 87018867,
+     "above20": false,
+     "above60": false
+    },
+    "eth": {
+     "close": 2053000.0,
+     "ma20": 2016450,
+     "ma60": 2528950,
+     "above20": true,
+     "above60": false
+    }
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "day": 2,
+   "run_at": "2026-12-20T09:11:48+09:00",
+   "tag": "HOLD",
+   "title": {
+    "ko": "주말 점검 — 주식 휴장, 코인 새 일봉만 반영 · 신규 체결 없음",
+    "en": "Weekend check — stock market closed, only new crypto daily bar · no fills"
+   },
+   "body": {
+    "ko": "주식은 12-18 봉 그대로(KODEX200 80,075원 < MA60 88,449원 → BEAR, 투자한도 0%). 코인은 12-19 일봉을 반영했지만 신규 체결 없이 전액 현금을 유지했다.",
+    "en": "Stock stayed on the 12-18 bar (KODEX200 80,075 < MA60 88,449 → BEAR, 0% cap). Crypto read the 12-19 bar but made no fill, staying 100% cash."
+   },
+   "rule": {
+    "ko": "주식: KODEX200 종가 < MA60 → BEAR(현금 100%) · 코인: 진입 신호 없음",
+    "en": "Stock: KODEX200 close < MA60 → BEAR (100% cash) · Crypto: no entry signal"
+   },
+   "result": {
+    "ko": "체결 0건 · 총자산 20,000,000원 (변동 없음)",
+    "en": "0 fills · total 20,000,000 KRW (unchanged)"
+   },
+   "metrics": {
+    "total": 20000000,
+    "stock": 10000000,
+    "crypto": 10000000
+   },
+   "ind": {
+    "date": "2026-12-20",
+    "run_at": "2026-12-20T09:11:48+09:00",
+    "stock_bar": "2026-12-18",
+    "crypto_bar": "2026-12-19",
+    "kodex": {
+     "close": 80075.0,
+     "ma20": 79958,
+     "ma60": 88449,
+     "regime": "BEAR"
+    },
+    "btc": {
+     "close": 63903000.0,
+     "ma20": 65949050,
+     "ma60": 86244300,
+     "above20": false,
+     "above60": false
+    },
+    "eth": {
+     "close": 2123000.0,
+     "ma20": 2010200,
+     "ma60": 2510017,
+     "above20": true,
+     "above60": false
+    }
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "day": 3,
+   "run_at": "2026-12-21T09:13:54+09:00",
+   "tag": "HOLD",
+   "title": {
+    "ko": "월요일 장 시작 전 점검 — 변동 없음",
+    "en": "Pre-open Monday check — no change"
+   },
+   "body": {
+    "ko": "주식은 12-18 봉 유지(장 시작 전), 코인은 12-20 일봉 반영. 신규 체결 없음.",
+    "en": "Stock stayed on the 12-18 bar (before the open); crypto read the 12-20 bar. No new fills."
+   },
+   "rule": {
+    "ko": "주식 BEAR(투자한도 0%) · 코인 진입 신호 없음",
+    "en": "Stock BEAR (0% cap) · Crypto: no entry signal"
+   },
+   "result": {
+    "ko": "체결 0건 · 총자산 20,000,000원",
+    "en": "0 fills · total 20,000,000 KRW"
+   },
+   "metrics": {
+    "total": 20000000,
+    "stock": 10000000,
+    "crypto": 10000000
+   },
+   "ind": {
+    "date": "2026-12-21",
+    "run_at": "2026-12-21T09:13:54+09:00",
+    "stock_bar": "2026-12-18",
+    "crypto_bar": "2026-12-20",
+    "kodex": {
+     "close": 80075.0,
+     "ma20": 79958,
+     "ma60": 88449,
+     "regime": "BEAR"
+    },
+    "btc": {
+     "close": 63099000.0,
+     "ma20": 65092250,
+     "ma60": 85429667,
+     "above20": false,
+     "above60": false
+    },
+    "eth": {
+     "close": 2092000.0,
+     "ma20": 2002700,
+     "ma60": 2490033,
+     "above20": true,
+     "above60": false
+    }
+   }
+  },
+  {
+   "date": "2026-12-22",
+   "day": 4,
+   "run_at": "2026-12-22T09:14:58+09:00",
+   "tag": "HOLD",
+   "title": {
+    "ko": "주식 BEAR 지속 · 코인 · 전액 현금 유지",
+    "en": "Stock stays BEAR · Crypto stays 100% cash"
+   },
+   "body": {
+    "ko": "KODEX200 12-21 종가 82,410원 < MA60 87,958원 → BEAR(투자한도 0%, 전액 현금). 코인은 12-21 일봉(BTC 61,074,000원) 기준 진입 신호 없음.",
+    "en": "KODEX200 12-21 close 82,410 < MA60 87,958 → BEAR (0% cap, 100% cash). Crypto saw the 12-21 bar (BTC 61,074,000) with no entry signal."
+   },
+   "rule": {
+    "ko": "KODEX200 종가>MA20>MA60 BULL 100% / 종가>MA60 SIDE 50% / 그 외 BEAR 0%",
+    "en": "KODEX200 close>MA20>MA60 BULL 100% / close>MA60 SIDE 50% / else BEAR 0%"
+   },
+   "result": {
+    "ko": "체결 0건 · 총자산 20,000,000원",
+    "en": "0 fills · total 20,000,000 KRW"
+   },
+   "metrics": {
+    "total": 20000000,
+    "stock": 10000000,
+    "crypto": 10000000
+   },
+   "ind": {
+    "date": "2026-12-22",
+    "run_at": "2026-12-22T09:14:58+09:00",
+    "stock_bar": "2026-12-21",
+    "crypto_bar": "2026-12-21",
+    "kodex": {
+     "close": 82410.0,
+     "ma20": 80390,
+     "ma60": 87958,
+     "regime": "BEAR"
+    },
+    "btc": {
+     "close": 61074000.0,
+     "ma20": 64130650,
+     "ma60": 84632517,
+     "above20": false,
+     "above60": false
+    },
+    "eth": {
+     "close": 2016000.0,
+     "ma20": 1991600,
+     "ma60": 2470367,
+     "above20": true,
+     "above60": false
+    }
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "day": 5,
+   "run_at": "2026-12-23T09:14:32+09:00",
+   "tag": "SIGNAL",
+   "title": {
+    "ko": "주식 BEAR · BTC가 12-22 종가에서 MA20 상향 돌파",
+    "en": "Stock BEAR · BTC closed 12-22 above its MA20"
+   },
+   "body": {
+    "ko": "주식: KODEX200 12-22 종가 80,160원 < MA60 87,408원 → BEAR, 현금 유지. 코인: BTC 12-22 종가 64,795,000원이 MA20 63,392,150원을 상회(전일 12-21 종가 61,074,000원 < MA20 64,130,650원). ETH 12-22 종가 2,087,000원 > MA20 1,984,750원.",
+    "en": "Stock: KODEX200 12-22 close 80,160 < MA60 87,408 → BEAR, stays in cash. Crypto: BTC 12-22 close 64,795,000 rose above MA20 63,392,150 (prior close 61,074,000 < prior MA20 64,130,650). ETH 12-22 close 2,087,000 > MA20 1,984,750."
+   },
+   "rule": {
+    "ko": "② 절충형(2026-12-24 전환): 종가가 MA20 상향 돌파 시 슬롯 30%(슬리브 15%) 선진입 · 종가>MA60이면 슬롯 100%",
+    "en": "② Adjacent (switched 2026-12-24): on close crossing above MA20, enter 30% of slot (15% of sleeve) · if close > MA60, 100% of slot"
+   },
+   "result": {
+    "ko": "체결 0건 · 총자산 20,000,000원 · 다음 처리봉 시가 집행 대기",
+    "en": "0 fills · total 20,000,000 KRW · queued for next bar open"
+   },
+   "metrics": {
+    "total": 20000000,
+    "stock": 10000000,
+    "crypto": 10000000
+   },
+   "ind": {
+    "date": "2026-12-23",
+    "run_at": "2026-12-23T09:14:32+09:00",
+    "stock_bar": "2026-12-22",
+    "crypto_bar": "2026-12-22",
+    "kodex": {
+     "close": 80160.0,
+     "ma20": 80466,
+     "ma60": 87408,
+     "regime": "BEAR"
+    },
+    "btc": {
+     "close": 64795000.0,
+     "ma20": 63392150,
+     "ma60": 83897783,
+     "above20": true,
+     "above60": false
+    },
+    "eth": {
+     "close": 2087000.0,
+     "ma20": 1984750,
+     "ma60": 2451783,
+     "above20": true,
+     "above60": false
+    }
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "day": 6,
+   "run_at": "2026-12-24T05:22:00+09:00",
+   "tag": "STRATEGY",
+   "title": {
+    "ko": "코인 전략 교체 — 하이브리드 → ② 절충형(MA20 30% 선진입)",
+    "en": "Crypto strategy switched — Hybrid → ② Adjacent (30% advance entry on MA20)"
+   },
+   "body": {
+    "ko": "사용자 결정(2026-12-24 05:22)으로 코인 슬리브를 ② 절충형으로 교체했다. 5년 백테스트(2022-01-04~2026-12-18, 초기 1,000만 원)에서 ② 절충형이 코인 6개 전략 중 수익 1위(+193.70%, CAGR +24.28%, MDD -30.11%)였고, 승률은 23.2%로 낮지만 추세 구간 이익이 손실을 크게 덮는 구조다. 위험조정(샤프 0.94)은 ⑥ 혼합형(+148.14%, MDD -23.73%)이 우위 — 이 트레이드오프도 그대로 공개한다.",
+    "en": "By the user's decision (2026-12-24 05:22) the crypto sleeve switched to ② Adjacent. In the 5-year backtest (2022-01-04–2026-12-18, 10M KRW each), ② Adjacent ranked #1 by return among six crypto strategies (+193.70%, CAGR +24.28%, MDD -30.11%); win rate is only 23.2% because a few trend runs outweigh many small losses. Risk-adjusted (Sharpe 0.94), ⑥ Hybrid (+148.14%, MDD -23.73%) was better — that trade-off is disclosed as-is."
+   },
+   "rule": {
+    "ko": "② 절충형(BTC·ETH 각 슬롯 50%): MA20 상향 돌파 30% 선진입 → MA60 상향 시 100% → MA20 하향 이탈 시 전량 청산 · 편도 비용 0.10% · 손절·ATR·쿨다운 없음",
+    "en": "② Adjacent (BTC·ETH slots 50% each): 30% advance entry on MA20 up-cross → 100% above MA60 → full exit on MA20 down-cross · 0.10% one-way cost · no stop-loss/ATR/cooldown"
+   },
+   "result": {
+    "ko": "전략 교체 완료 · 주식 ① 보수형은 유지",
+    "en": "Switch complete · Stock ① Conservative unchanged"
+   },
+   "metrics": {
+    "total": 20000000,
+    "stock": 10000000,
+    "crypto": 10000000
+   },
+   "ind": null
+  },
+  {
+   "date": "2026-12-24",
+   "day": 6,
+   "run_at": "2026-12-24T09:15:49+09:00",
+   "tag": "BUY",
+   "title": {
+    "ko": "첫 모의 매수 체결 — BTC·ETH 30% 선진입 (각 150만 원)",
+    "en": "First paper fills — BTC & ETH 30% advance entry (1.5M KRW each)"
+   },
+   "body": {
+    "ko": "② 절충형 첫 집행으로 BTC 0.0231375개를 64,765,000원(12-23 봉 시가)에 1,500,000원, ETH 0.71756476개를 2,088,000원에 1,499,775원 매수했다. 합산 투입 2,999,775원 · 수수료 2,999.775원(편도 0.10%). 주식은 BEAR로 현금 1,000만 원 유지. 평가 총자산 19,949,329원(-0.25%), 코인 슬리브 9,949,329원(-0.51%).",
+    "en": "On the first ② Adjacent execution, bought 0.0231375 BTC at 64,765,000 KRW (12-23 bar open) for 1,500,000 and 0.71756476 ETH at 2,088,000 KRW for 1,499,775. Total deployed 2,999,775 · fees 2,999.775 (0.10% one-way). Stock stayed in BEAR cash (10M). Marked total 19,949,329 KRW (-0.25%), crypto sleeve 9,949,329 KRW (-0.51%)."
+   },
+   "rule": {
+    "ko": "종가 신호(MA20 돌파) → 다음 처리봉 시가 집행 · 목표 비중 = 목표가중 × 시가 평가총자산",
+    "en": "Close signal (MA20 breakout) → filled at the next processed bar's open · target weight = target share × marked equity at open"
+   },
+   "result": {
+    "ko": "체결 2건(BUY) · 총자산 19,949,329원 · 주식 BEAR(현금)",
+    "en": "2 fills (BUY) · total 19,949,329 KRW · Stock BEAR (cash)"
+   },
+   "metrics": {
+    "total": 19949329,
+    "stock": 10000000,
+    "crypto": 9949329
+   },
+   "ind": {
+    "date": "2026-12-24",
+    "run_at": "2026-12-24T09:15:49+09:00",
+    "stock_bar": "2026-12-23",
+    "crypto_bar": "2026-12-23",
+    "kodex": {
+     "close": 80785.0,
+     "ma20": 80848,
+     "ma60": 86929,
+     "regime": "BEAR"
+    },
+    "btc": {
+     "close": 63589000.0,
+     "ma20": 62975550,
+     "ma60": 83148983,
+     "above20": true,
+     "above60": false
+    },
+    "eth": {
+     "close": 2060000.0,
+     "ma20": 1978000,
+     "ma60": 2433333,
+     "above20": true,
+     "above60": false
+    }
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "day": 7,
+   "run_at": "2026-12-25T09:18:03+09:00",
+   "tag": "HOLD",
+   "title": {
+    "ko": "보유 유지 — BTC·ETH 모두 '선진입 30%' 상태, 신고점 갱신",
+    "en": "Hold — BTC & ETH both in '30% advance entry', new high"
+   },
+   "body": {
+    "ko": "BTC 종가 66,164,000원(MA20 63,139,450원 대비 +4.79%, MA60 82,464,883원 대비 -19.77%), ETH 종가 2,100,000원(MA20 1,985,150원 대비 +5.79%, MA60 2,416,350원 대비 -13.09%). 둘 다 MA20 위·MA60 아래로 추가 매수·매도 없음. 평가손익 BTC +31,402원(+2.093%), ETH +4,958원(+0.331%). 합산 가상 총자산 20,036,360원(+0.18%), 코인 +0.36%, 주식 0.00% — 신고점 갱신.",
+    "en": "BTC close 66,164,000 (+4.79% vs MA20 63,139,450, -19.77% vs MA60 82,464,883), ETH close 2,100,000 (+5.79% vs MA20 1,985,150, -13.09% vs MA60 2,416,350). Both above MA20 and below MA60, so no additional buys or sells. Unrealized P&L: BTC +31,402 KRW (+2.093%), ETH +4,958 KRW (+0.331%). Combined paper total 20,036,360 KRW (+0.18%), crypto +0.36%, stock 0.00% — a new high."
+   },
+   "rule": {
+    "ko": "종가가 MA20 위면 유지 · MA60 상향 시 100% 추가 진입 · MA20 하향 이탈 시 다음 시가 전량 청산",
+    "en": "Hold while close > MA20 · add to 100% above MA60 · full exit at next open if close falls below MA20"
+   },
+   "result": {
+    "ko": "체결 0건 · 총자산 20,036,360원 (+0.18%) · 고점 대비 0.00% · -7% 경보 OFF",
+    "en": "0 fills · total 20,036,360 KRW (+0.18%) · drawdown from peak 0.00% · -7% alert OFF"
+   },
+   "metrics": {
+    "total": 20036360,
+    "stock": 10000000,
+    "crypto": 10036360
+   },
+   "ind": {
+    "date": "2026-12-25",
+    "run_at": "2026-12-25T09:18:03+09:00",
+    "stock_bar": "2026-12-24",
+    "crypto_bar": "2026-12-24",
+    "kodex": {
+     "close": 81495.0,
+     "ma20": 81253,
+     "ma60": 86454,
+     "regime": "BEAR"
+    },
+    "btc": {
+     "close": 66164000.0,
+     "ma20": 63139450,
+     "ma60": 82464883,
+     "above20": true,
+     "above60": false
+    },
+    "eth": {
+     "close": 2100000.0,
+     "ma20": 1985150,
+     "ma60": 2416350,
+     "above20": true,
+     "above60": false
+    }
+   }
+  }
+ ],
+ "lessons": [
+  {
+   "id": "L1",
+   "date": "2026-12-24",
+   "tag": "LESSON",
+   "title": {
+    "ko": "첫 매수 직후 평가 손익 -0.25% 기록",
+    "en": "First mark after the initial buy: -0.25%"
+   },
+   "body": {
+    "ko": "12-24 09:15 평가에서 합산 총자산 19,949,329원(-0.25%), 코인 슬리브 9,949,329원(-0.51%)를 기록했다. 매수 직후 평가손익은 노이즈이며, 규칙(MA20 이탈 시 청산·MA60 돌파 시 추가)으로 대응한다. 7일 표본으로 전략의 우열을 판단하지 않는다.",
+    "en": "At the 12-24 09:15 mark the combined total was 19,949,329 KRW (-0.25%) and the crypto sleeve 9,949,329 KRW (-0.51%). Mark-to-market right after a buy is noise; the rules (exit on MA20 break, add above MA60) are the response. Seven days is not enough to judge a strategy."
+   }
+  },
+  {
+   "id": "L2",
+   "date": "2026-12-24",
+   "tag": "CHANGE",
+   "title": {
+    "ko": "코인 전략 교체: 하이브리드 → ② 절충형 (MA20 30% 선진입)",
+    "en": "Crypto strategy change: Hybrid → ② Adjacent (30% advance entry)"
+   },
+   "body": {
+    "ko": "5년 백테스트(2022-01-04~2026-12-18, 각 1,000만 원)에서 ② 절충형이 코인 6개 전략 중 수익 1위(+193.70%, CAGR +24.28%, MDD -30.11%, 승률 23.2%, 거래 168회)로 교체했다. 다만 위험조정(샤프 0.94)은 ⑥ 혼합형(+148.14%, MDD -23.73%)이 우위였고, ① 보수형은 +41.84%·MDD -14.07%였다. 수익과 변동성의 트레이드오프를 숨기지 않는다.",
+    "en": "In the 5-year backtest (2022-01-04–2026-12-18, 10M KRW each), ② Adjacent ranked #1 by return among six crypto strategies (+193.70%, CAGR +24.28%, MDD -30.11%, win rate 23.2%, 168 trades). On risk-adjusted terms (Sharpe 0.94), ⑥ Hybrid (+148.14%, MDD -23.73%) was better, and ① Conservative returned +41.84% with MDD -14.07%. The return–volatility trade-off is disclosed."
+   }
+  },
+  {
+   "id": "L3",
+   "date": "2026-12-25",
+   "tag": "LESSON",
+   "title": {
+    "ko": "같은 기간 단순 보유 벤치마크 +3.15% vs 전략 +0.18%",
+    "en": "Same-period buy & hold benchmark +3.15% vs strategy +0.18%"
+   },
+   "body": {
+    "ko": "KODEX200 50% + BTC 25% + ETH 25% 단순 보유(2026-12-18 종가 기준)는 +3.15%(20,630,104원)였다. 전략은 +0.18%(20,036,360원). 이유: 주식 슬리브는 BEAR 국면이라 현금 100%(같은 기간 KODEX200 단독 +1.77% 대비 뒤처짐), 코인은 30% 선진입만 보유(BTC +6.77%, ETH +2.29% 대비). 규칙이 위험을 줄인 대가이며, 100일 전체 기간으로 검증한다.",
+    "en": "A simple buy & hold of 50% KODEX200 + 25% BTC + 25% ETH (from the 2026-12-18 close) returned +3.15% (20,630,104 KRW). The strategy returned +0.18% (20,036,360 KRW). Why: the stock sleeve is in BEAR and 100% cash (vs KODEX200 alone +1.77%), and crypto holds only the 30% advance entry (vs BTC +6.77%, ETH +2.29%). That is the price of risk control — judged over the full 100 days."
+   }
+  },
+  {
+   "id": "L4",
+   "date": "2026-12-25",
+   "tag": "RISK",
+   "title": {
+    "ko": "백테스트는 과거 표본 — 과최적화 위험",
+    "en": "Backtests are historical samples — overfitting risk"
+   },
+   "body": {
+    "ko": "모든 백테스트 수치는 2022-01-04~2026-12-18 표본이고 미래 성과를 보장하지 않는다. 현재 실적은 가상 원장 가동 7일치로 통계적 의미가 없으며, 실계좌·실주문·API 키는 전혀 사용하지 않았다. 이 페이지의 모든 수치는 모의투자 기록이다.",
+    "en": "Every backtest number is from the 2022-01-04–2026-12-18 sample and does not guarantee future results. Current live results cover 7 days of a virtual ledger and carry no statistical significance; no real account, live order, or API key was used. Every number on this page is a paper-trading record."
+   }
+  },
+  {
+   "id": "L5",
+   "date": "2026-12-25",
+   "tag": "COST",
+   "title": {
+    "ko": "거래비용 반영: 코인 편도 0.10% · 주식 매수 0.015%",
+    "en": "Trading costs: crypto 0.10% one-way · stock buy 0.015%"
+   },
+   "body": {
+    "ko": "첫 매수 2건(2,999,775원)에 코인 수수료 2,999.775원(편도 0.10%: 수수료 0.05% + 슬리피지 0.05%)을 원장에 별도 기록했다. 주식은 매수 0.015%, 매도 ETF 0.015%·개별주 0.215%(증권거래세·농특세 포함), 코인은 편도 0.10%로 백테스트와 동일하게 계산한다.",
+    "en": "The first two buys (2,999,775 KRW) carried 2,999.775 KRW in crypto fees (0.10% one-way: 0.05% fee + 0.05% slippage), booked separately in the ledger. Stock uses 0.015% buy and 0.015% ETF / 0.215% single-stock sell (incl. securities transaction tax), crypto 0.10% one-way — identical to the backtest model."
+   }
+  }
+ ],
+ "risk_controls": [
+  {
+   "ko": "합산 총자산 고점 대비 현재 0.0% — -7% 경보선(플래그만): OFF / 비상 HALT선 -15%: 정상",
+   "en": "Combined equity vs peak 0.0% — -7% alert (flag only): OFF / -15% emergency HALT: Normal"
+  },
+  {
+   "ko": "주식 슬리브 내장 방어: -5% DEFENSIVE(투자한도 절반) · -10% HALT(전액 현금 + 5거래일 쿨다운 후 자동 재개) · 외곽 -15% 20거래일 · 단기 급락 가드(KODEX200 5거래일 -4% 이하 → 전액 현금): 꺼짐 · 현재 모드 NORMAL",
+   "en": "Stock sleeve built-in defense: -5% DEFENSIVE (half cap) · -10% HALT (100% cash + 5-trading-day cooldown) · outer -15% for 20 days · short crash guard (KODEX200 5-day ≤ -4% → 100% cash): off · current mode NORMAL"
+  },
+  {
+   "ko": "코인 슬리브(② 절충형): MA20 상향 돌파 30% 선진입(슬리브 15%) → MA60 상향 시 100%(슬리브 50%) → MA20 하향 이탈 청산 · 현재 BTC·ETH 모두 선진입 30%",
+   "en": "Crypto sleeve (② Adjacent): 30% advance entry on MA20 up-cross (15% of sleeve) → 100% above MA60 (50% of sleeve) → full exit on MA20 down-cross · currently BTC & ETH both 30% advance entry"
+  },
+  {
+   "ko": "거래비용 모델: 주식 매수 0.015% / 매도 ETF 0.015% · 개별주 0.215%(거래세 포함) · 코인 편도 0.10%(수수료 0.05% + 슬리피지 0.05%)",
+   "en": "Cost model: stock buy 0.015% / sell ETF 0.015% · single stock 0.215% (incl. tax) · crypto 0.10% one-way (0.05% fee + 0.05% slippage)"
+  }
+ ]
+}</script>
+<script>
+"use strict";
+(function(){
+var LOG = JSON.parse(document.getElementById("log-data").textContent);
+
+/* ============================ i18n ============================ */
+var UI = {
+  ko: {
+    htmlLang:"ko",
+    docTitle:"AI 자동매매 100일 투명 검증 로그 · MIR LOG",
+    brandSub:"AI 자동매매 100일 투명 검증 로그",
+    paperBadge:"PAPER · 모의투자",
+    adviceBadge:"투자 권유 아님",
+    langBtn:"EN",
+    themeBtn:"☾",
+    kicker:"TRANSPARENT PAPER-TRADING LOG · DAY 7 / 100",
+    h1:"AI 자동매매 <em>100일 투명 검증 로그</em>",
+    heroDesc:"실계좌·API 키·실주문 없이 <b>공개 시세와 가상 원장만</b>으로 매일 09:10 KST 자동 점검한 모의투자 기록을 가공 없이 공개합니다. 규칙·실패·개선과 벤치마크 비교까지 그대로 보여 드립니다.",
+    heroChipPaper:"가상·모의투자 100%",
+    heroChipAuto:"매일 09:10 KST 자동 기록",
+    heroChipNoAdvice:"투자 권유 아님",
+    progLabel:"100일 챌린지 진행률",
+    progDone:"% 완료",
+    progDay:"Day",
+    progLeft:"일 남음",
+    progStart:"시작",
+    progEnd:"종료",
+    kTotal:"합산 가상 총자산",
+    kTotalSub:"초기 20,000,000원 대비",
+    kPeak:"고점 대비",
+    kPeakSub:"고점 20,036,360원",
+    kStock:"주식 슬리브 ① 보수형",
+    kCrypto:"코인 슬리브 ② 절충형",
+    asOf:"마지막 자동 점검",
+    nextRun:"다음 정기 점검: 매일 09:10 KST",
+    bars:"기준 봉",
+    secSleeveKicker:"LIVE STRATEGY STATE",
+    secSleeveTitle:"두 슬리브 현황",
+    secSleeveSub:"주식 ① 현행 보수형(국면·방어·급락 가드)과 코인 ② 절충형(MA20 30% 선진입 → MA60 100%)의 현재 상태입니다.",
+    stockTitle:"① 주식 — 현행 보수형",
+    stockSub:"주간 모멘텀 E + 강화방어③ + 단기 급락 가드 (초기 10,000,000원)",
+    cryptoTitle:"② 코인 — 절충형",
+    cryptoSub:"MA20 조기 분할 진입 · 선진입 30% (초기 10,000,000원)",
+    sRegime:"시장 국면", sCap:"투자한도", sMode:"방어 모드", sGuard:"급락 가드",
+    sKodex:"KODEX200 종가", sMa20:"MA20", sMa60:"MA60", sClose:"종가", sCash:"현금", sPositions:"보유",
+    sEquity:"평가금액", sReturn:"수익률", sWeight:"비중", sAvg:"평균단가", sQty:"수량", sPnl:"평가손익", sEntry:"진입일", sStatus:"상태", sTarget:"목표 비중",
+    stockRulesLabel:"규칙",
+    sNextRebal:"다음 정기 리밸런싱까지",
+    stockPending:"예약 주문",
+    cryptoStateLine:"코인 상태",
+    cryptoPending:"다음 처리봉 예약 주문",
+    cryptoSignal:"시그널 요약",
+    cryptoRules:"코인 규칙",
+    noPos:"보유 없음 (전액 현금)",
+    regimeBEAR:"BEAR · 하락 국면(투자한도 0%)",
+    regimeSIDE:"SIDE · 중립 국면(투자한도 50%)",
+    regimeBULL:"BULL · 상승 국면(투자한도 100%)",
+    modeNORMAL:"NORMAL · 정상", modeDEFENSIVE:"DEFENSIVE · 투자한도 절반", modeHALT:"HALT · 전액 현금",
+    guardOff:"꺼짐", guardOn:"발동",
+    dayN:"Day", of100:"/ 100일",
+    secChartKicker:"EQUITY CURVE · PAPER LEDGER",
+    secChartTitle:"일자별 가상 총자산 추이",
+    secChartSub:"실제 기록된 7개 일일 점검 스냅샷. 같은 기간 단순 매수보유 벤치마크와 비교합니다.",
+    seriesStrategy:"전략(가상 총자산)", seriesBenchmark:"벤치마크(단순 보유)", seriesStock:"주식 슬리브", seriesCrypto:"코인 슬리브",
+    chartNote:"벤치마크 = KODEX200 50% + BTC 25% + ETH 25% (2026-12-18 종가 매수, 비용 미반영) · 전략·슬리브는 실제 가상 원장 기록",
+    ddTitle:"고점 대비 드로우다운 (%)", ddStrategy:"전략", ddBm:"벤치마크",
+    cmpStrategy:"전략", cmpBenchmark:"벤치마크", cmpKodex:"KODEX200 단독", cmpBtc:"BTC", cmpEth:"ETH",
+    dataTableSummary:"일자별 데이터 표 펼치기 (7개 점검 스냅샷)",
+    thDate:"기록일", thRunAt:"점검 시각", thTotal:"전략 총자산", thBm:"벤치마크", thDiff:"전략−벤치마크", thDd:"고점 대비", thStockBar:"주식 봉", thCryptoBar:"코인 봉",
+    secLogKicker:"DECISION LOG · TRANSPARENT",
+    secLogTitle:"일자별 의사결정 로그 타임라인",
+    secLogSub:"왜 매수·관망했는지, 어떤 규칙과 실패·개선이 있었는지 기록 그대로 공개합니다. 태그와 검색으로 필터링하세요.",
+    fAll:"전체", fSETUP:"초기화", fHOLD:"관망", fSIGNAL:"신호", fBUY:"체결", fSTRATEGY:"전략 변경",
+    searchPh:"로그 검색 (예: MA20, BEAR, 벤치마크)",
+    logShown:"건 표시",
+    logEmpty:"조건에 맞는 로그가 없습니다. 다른 검색어나 필터를 사용해 보세요.",
+    ruleLabel:"규칙", resultLabel:"결과", indLabel:"당시 지표",
+    indStock:"KODEX200", indRegime:"국면", indBtc:"BTC", indEth:"ETH",
+    secTradesKicker:"FILLS · PAPER ONLY",
+    secTradesTitle:"실제 모의 체결 기록",
+    secTradesSub:"가상 원장에 기록된 모의 매수·매도 체결 그대로입니다. 실주문은 0건입니다.",
+    thTime:"체결 시각", thBar:"봉", thSide:"구분", thSleeve:"슬리브", thSymbol:"종목/코인", thPrice:"가격", thQty:"수량", thAmount:"금액", thReason:"사유", thPnl:"실현손익",
+    buy:"매수", sell:"매도", noFills:"기록된 체결이 없습니다.",
+    secHoldKicker:"POSITIONS & WATCH",
+    secHoldTitle:"보유 포지션 · 감시 종목",
+    secHoldSub:"코인 보유 2종(BTC·ETH)과 주식 감시 8종 현황. 주식은 BEAR 국면으로 전액 현금입니다.",
+    holdCryptoTitle:"코인 보유 (② 절충형)",
+    holdStockTitle:"주식 감시 8종 (① 보수형)",
+    thName:"종목", thClose:"종가(원)", thChg:"일간", thMom:"6개월 모멘텀", thMa200:"MA200", thStatus:"상태", thMa20g:"MA20 대비",
+    watching:"관찰 대기", statusAdvance:"선진입 30%", statusFull:"풀 100%", statusCash:"현금 대기",
+    secBtKicker:"BACKTEST LAB · 2022-01-04 ~ 2026-12-18",
+    secBtTitle:"6개 전략 5년 백테스트 비교",
+    secBtSub:"각 1,000만 원 · 실제 수수료·거래세 반영 · 과거 표본 백테스트이며 모의 성과가 아닙니다. 현재 운용 전략을 강조 표시했습니다.",
+    btStockTitle:"주식 전략 6종", btCryptoTitle:"코인 전략 6종",
+    applied:"운용 중", btReturn:"누적 수익률", btCagr:"CAGR", btMdd:"MDD", btSharpe:"샤프", btWin:"승률", btTrades:"거래",
+    btNote:"※ 백테스트는 과최적화 위험이 있으며 미래 성과를 보장하지 않습니다. ② 절충형은 코인 수익 1위지만 MDD -30.11%·승률 23.2%로 변동성이 큽니다(위험조정은 ⑥ 혼합형 우위).",
+    secLessonKicker:"FAILURES · FIXES · GUARDRAILS",
+    secLessonTitle:"실패 기록 · 개선 · 리스크 가드레일",
+    secLessonSub:"잘된 것만 싣지 않습니다. 평가 손실, 벤치마크에 뒤처진 이유, 백테스트의 한계, 거래비용을 그대로 기록합니다.",
+    riskTitle:"현재 작동 중인 안전장치",
+    secFunnelKicker:"MONETIZATION FUNNEL · $0 BUILD",
+    secFunnelTitle:"수익화 퍼널 설계 — 무료 공개 로그 → 주간 요약 → 도구·가이드",
+    secFunnelSub:"매일 자동 생성되는 이 로그를 상단 퍼널로 쓰고, 주 1회 요약 콘텐츠로 유입을 모은 뒤, 실행 도구·가이드로 전환합니다. 모든 단계는 실제 기록만 사용하며 과장 수익을 약속하지 않습니다.",
+    fs1Num:"STEP 1 · FREE", fs1Title:"무료 공개 로그", fs1Desc:"이 페이지. 매일 09:10 점검 후 자동 갱신되는 100일 로그·차트·규칙·실패를 누구나 열람. 가입 없음, 오프라인 동작.", fs1Price:"$0 · GitHub Pages",
+    fs2Num:"STEP 2 · CONTENT", fs2Title:"주간 요약 숏폼·X 스레드·뉴스레터", fs2Desc:"7일 요약, 이번 주 결정, 벤치마크 비교, 다음 주 트리거를 자동 초안으로 생성해 숏폼·X 스레드·블로그에 게시.", fs2Price:"무료 초안 생성 (아래 버튼)",
+    fs3Num:"STEP 3 · UPSELL", fs3Title:"PC 실행판 · 전략 가이드", fs3Desc:"모의/실전 전환 스위치·전략 프리셋 6종·리스크 가드가 들어간 PC 실행판과, 5년 백테스트 방법론·규칙·한계를 정리한 전략 가이드로 업셀.", fs3Price:"프로토타입 단계 — 링크 미연결",
+    draftWeekly:"주간 리포트 초안 복사", draftThread:"X 스레드 초안 복사", draftShorts:"숏폼 스크립트 복사",
+    draftNote:"버튼을 누르면 현재 기록으로 만든 초안이 열리고 클립보드에 복사됩니다.",
+    draftModalTitle:"초안 미리보기",
+    draftCopied:"클립보드에 복사됐습니다. 바로 붙여넣기 하세요.",
+    draftCopyFail:"아래 텍스트를 선택(Ctrl/Cmd+A)해 복사하세요.",
+    draftCopyAgain:"다시 복사", draftClose:"닫기",
+    adviceTitle:"투자 권유 아님 · 모의투자 기록",
+    adviceText:"이 페이지의 모든 수치는 실계좌·API 키·실주문 없이 공개 시세와 가상 원장으로 기록한 <b>모의투자 결과</b>이며, 특정 종목·전략의 매매를 권유하지 않습니다. 백테스트는 과거 표본으로 미래 수익을 보장하지 않습니다. 투자 판단과 책임은 본인에게 있습니다.",
+    footLeft:"<b>MIR LOG / 100D</b> — AI 자동매매 100일 투명 검증 로그. 데이터는 기존 모의투자 워크스페이스의 기록을 읽기 전용으로 가져와 생성했습니다.",
+    footRight:"<b>데이터 출처</b> (읽기 전용)",
+    footMeta:"생성 시각",
+    footDash:"기존 모의투자 대시보드",
+    footDisclaimer:"투자 권유 아님 · 모의투자 기록 · 실계좌·실주문 없음",
+    units: { won:"원", man:"만", pct:"%" },
+    ttDate:"기록일",
+    dayLabel:"Day",
+    tagNames:{SETUP:"초기화",HOLD:"관망",SIGNAL:"신호",BUY:"체결",STRATEGY:"전략 변경"},
+    lessonTags:{LESSON:"교훈",CHANGE:"변경",RISK:"리스크",COST:"비용"},
+    srcLink:"열기",
+    draftTitleWeekly:"주간 리포트 초안", draftTitleThread:"X 스레드 초안 (7개 포스트)", draftTitleShorts:"60초 숏폼 스크립트 초안"
+  },
+  en: {
+    htmlLang:"en",
+    docTitle:"100-Day AI Auto-Trading Transparent Log · MIR LOG",
+    brandSub:"100-Day AI Auto-Trading Transparent Log",
+    paperBadge:"PAPER ONLY",
+    adviceBadge:"Not investment advice",
+    langBtn:"한국어",
+    themeBtn:"☾",
+    kicker:"TRANSPARENT PAPER-TRADING LOG · DAY 7 / 100",
+    h1:"<em>100-Day AI Auto-Trading</em> Transparent Log",
+    heroDesc:"A paper-trading record checked automatically every day at 09:10 KST using only <b>public market data and a virtual ledger</b> — no real account, API key, or live order. Rules, mistakes, fixes, and benchmark comparisons are shown as-is.",
+    heroChipPaper:"100% paper trading",
+    heroChipAuto:"Auto-recorded daily 09:10 KST",
+    heroChipNoAdvice:"Not investment advice",
+    progLabel:"100-day challenge progress",
+    progDone:"% complete",
+    progDay:"Day",
+    progLeft:"days left",
+    progStart:"Start",
+    progEnd:"End",
+    kTotal:"Combined paper total",
+    kTotalSub:"vs initial 20,000,000 KRW",
+    kPeak:"Drawdown from peak",
+    kPeakSub:"Peak 20,036,360 KRW",
+    kStock:"Stock sleeve ① Conservative",
+    kCrypto:"Crypto sleeve ② Adjacent",
+    asOf:"Last automatic check",
+    nextRun:"Next scheduled check: daily 09:10 KST",
+    bars:"Data bars",
+    secSleeveKicker:"LIVE STRATEGY STATE",
+    secSleeveTitle:"Both sleeves at a glance",
+    secSleeveSub:"Current state of Stock ① Conservative (regime · defense · crash guard) and Crypto ② Adjacent (30% advance entry on MA20 → 100% above MA60).",
+    stockTitle:"① Stock — Current Conservative",
+    stockSub:"Weekly momentum E + reinforced defense ③ + short crash guard (initial 10,000,000 KRW)",
+    cryptoTitle:"② Crypto — Adjacent",
+    cryptoSub:"MA20 early split entry · 30% advance entry (initial 10,000,000 KRW)",
+    sRegime:"Regime", sCap:"Cap", sMode:"Defense mode", sGuard:"Crash guard",
+    sKodex:"KODEX200 close", sMa20:"MA20", sMa60:"MA60", sClose:"Close", sCash:"Cash", sPositions:"Positions",
+    sEquity:"Marked value", sReturn:"Return", sWeight:"Weight", sAvg:"Avg price", sQty:"Qty", sPnl:"Unrealized P&L", sEntry:"Entry date", sStatus:"State", sTarget:"Target weight",
+    stockRulesLabel:"Rules",
+    sNextRebal:"Next scheduled rebalance",
+    stockPending:"Pending orders",
+    cryptoStateLine:"Crypto state",
+    cryptoPending:"Next-bar pending orders",
+    cryptoSignal:"Signal summary",
+    cryptoRules:"Crypto rules",
+    noPos:"No positions (100% cash)",
+    regimeBEAR:"BEAR · downtrend (0% cap)",
+    regimeSIDE:"SIDE · neutral (50% cap)",
+    regimeBULL:"BULL · uptrend (100% cap)",
+    modeNORMAL:"NORMAL", modeDEFENSIVE:"DEFENSIVE · half cap", modeHALT:"HALT · 100% cash",
+    guardOff:"Off", guardOn:"On",
+    dayN:"Day", of100:"/ 100 days",
+    secChartKicker:"EQUITY CURVE · PAPER LEDGER",
+    secChartTitle:"Daily paper equity curve",
+    secChartSub:"Seven recorded daily check snapshots vs a same-period buy & hold benchmark.",
+    seriesStrategy:"Strategy (paper total)", seriesBenchmark:"Benchmark (buy & hold)", seriesStock:"Stock sleeve", seriesCrypto:"Crypto sleeve",
+    chartNote:"Benchmark = 50% KODEX200 + 25% BTC + 25% ETH (bought at the 2026-12-18 close, no costs) · Strategy & sleeves are actual virtual-ledger records",
+    ddTitle:"Drawdown from peak (%)", ddStrategy:"Strategy", ddBm:"Benchmark",
+    cmpStrategy:"Strategy", cmpBenchmark:"Benchmark", cmpKodex:"KODEX200 only", cmpBtc:"BTC", cmpEth:"ETH",
+    dataTableSummary:"Expand daily data table (7 check snapshots)",
+    thDate:"Date", thRunAt:"Run time", thTotal:"Strategy total", thBm:"Benchmark", thDiff:"Strategy − Benchmark", thDd:"From peak", thStockBar:"Stock bar", thCryptoBar:"Crypto bar",
+    secLogKicker:"DECISION LOG · TRANSPARENT",
+    secLogTitle:"Day-by-day decision log timeline",
+    secLogSub:"Why we bought or held, what rules, failures, and fixes applied — exactly as recorded. Filter by tag or search.",
+    fAll:"All", fSETUP:"Setup", fHOLD:"Hold", fSIGNAL:"Signal", fBUY:"Fills", fSTRATEGY:"Strategy",
+    searchPh:"Search log (e.g. MA20, BEAR, benchmark)",
+    logShown:"shown",
+    logEmpty:"No log entries match. Try another keyword or filter.",
+    ruleLabel:"Rule", resultLabel:"Result", indLabel:"Indicators at the time",
+    indStock:"KODEX200", indRegime:"Regime", indBtc:"BTC", indEth:"ETH",
+    secTradesKicker:"FILLS · PAPER ONLY",
+    secTradesTitle:"Recorded paper fills",
+    secTradesSub:"The actual simulated buy/sell fills in the virtual ledger. Zero live orders.",
+    thTime:"Fill time", thBar:"Bar", thSide:"Side", thSleeve:"Sleeve", thSymbol:"Symbol", thPrice:"Price", thQty:"Qty", thAmount:"Amount", thReason:"Reason", thPnl:"Realized P&L",
+    buy:"BUY", sell:"SELL", noFills:"No fills recorded.",
+    secHoldKicker:"POSITIONS & WATCH",
+    secHoldTitle:"Holdings & watchlist",
+    secHoldSub:"Two crypto positions (BTC · ETH) and the 8-stock watchlist. Stock is 100% cash under BEAR.",
+    holdCryptoTitle:"Crypto holdings (② Adjacent)",
+    holdStockTitle:"Stock watchlist — 8 names (① Conservative)",
+    thName:"Name", thClose:"Close (KRW)", thChg:"1D", thMom:"6M momentum", thMa200:"MA200", thStatus:"State", thMa20g:"vs MA20",
+    watching:"Watching", statusAdvance:"Advance 30%", statusFull:"Full 100%", statusCash:"Cash",
+    secBtKicker:"BACKTEST LAB · 2022-01-04 ~ 2026-12-18",
+    secBtTitle:"Six strategies — 5-year backtest comparison",
+    secBtSub:"10M KRW each · real fees & taxes · historical sample backtest, not live performance. The strategy currently in use is highlighted.",
+    btStockTitle:"Stock — 6 strategies", btCryptoTitle:"Crypto — 6 strategies",
+    applied:"IN USE", btReturn:"Total return", btCagr:"CAGR", btMdd:"MDD", btSharpe:"Sharpe", btWin:"Win rate", btTrades:"Trades",
+    btNote:"※ Backtests risk overfitting and do not guarantee future results. ② Adjacent ranks #1 by crypto return but carries MDD -30.11% and a 23.2% win rate (⑥ Hybrid wins on risk-adjusted basis).",
+    secLessonKicker:"FAILURES · FIXES · GUARDRAILS",
+    secLessonTitle:"Mistakes, fixes & risk guardrails",
+    secLessonSub:"Not only the wins: mark-to-market losses, why the strategy trails the benchmark, backtest limits, and trading costs are recorded as-is.",
+    riskTitle:"Active safety controls",
+    secFunnelKicker:"MONETIZATION FUNNEL · $0 BUILD",
+    secFunnelTitle:"Monetization funnel — free public log → weekly digest → tools & guide",
+    secFunnelSub:"Use this auto-generated log as the top of the funnel, grow reach with a weekly summary, then convert to the execution toolkit and strategy guide. Every step uses actual records only and promises no exaggerated returns.",
+    fs1Num:"STEP 1 · FREE", fs1Title:"Public log (free)", fs1Desc:"This page. The 100-day log, chart, rules, and mistakes refresh automatically after the 09:10 check. No sign-up, works offline.", fs1Price:"$0 · GitHub Pages",
+    fs2Num:"STEP 2 · CONTENT", fs2Title:"Weekly shorts · X thread · newsletter", fs2Desc:"Auto-draft the 7-day summary, this week's decisions, benchmark gap, and next-week triggers for shorts, X threads, and blog posts.", fs2Price:"Free draft generation (buttons below)",
+    fs3Num:"STEP 3 · UPSELL", fs3Title:"PC execution kit · strategy guide", fs3Desc:"Upsell to the PC execution kit (paper/live switch, 6 strategy presets, risk guards) and a strategy guide covering the 5-year methodology, rules, and limits.", fs3Price:"Prototype stage — links not connected",
+    draftWeekly:"Copy weekly report draft", draftThread:"Copy X thread draft", draftShorts:"Copy shorts script",
+    draftNote:"Each button opens a draft generated from the current records and copies it to your clipboard.",
+    draftModalTitle:"Draft preview",
+    draftCopied:"Copied to clipboard. Paste it right away.",
+    draftCopyFail:"Select the text below (Ctrl/Cmd+A) and copy it.",
+    draftCopyAgain:"Copy again", draftClose:"Close",
+    adviceTitle:"Not investment advice · Paper trading record",
+    adviceText:"Every number on this page is a <b>paper-trading result</b> recorded with public market data and a virtual ledger — no real account, API key, or live order — and is not a recommendation to trade any security or strategy. Backtests are historical samples and do not guarantee future returns. Investment decisions and responsibility remain yours.",
+    footLeft:"<b>MIR LOG / 100D</b> — 100-Day AI Auto-Trading Transparent Log. Data was pulled read-only from the existing paper-trading workspace records.",
+    footRight:"<b>Data sources</b> (read-only)",
+    footMeta:"Generated at",
+    footDash:"Existing paper-trading dashboard",
+    footDisclaimer:"Not investment advice · Paper trading record · No real account or live orders",
+    units: { won:" KRW", man:"0K", pct:"%" },
+    ttDate:"Date",
+    dayLabel:"Day",
+    tagNames:{SETUP:"SETUP",HOLD:"HOLD",SIGNAL:"SIGNAL",BUY:"FILL",STRATEGY:"STRATEGY"},
+    lessonTags:{LESSON:"LESSON",CHANGE:"CHANGE",RISK:"RISK",COST:"COST"},
+    srcLink:"open",
+    draftTitleWeekly:"Weekly report draft", draftTitleThread:"X thread draft (7 posts)", draftTitleShorts:"60-second shorts script"
+  }
+};
+
+var state = {
+  lang: (function(){ try{ var l=localStorage.getItem("mirlog.lang"); if(l==="en"||l==="ko") return l; }catch(e){} return "ko"; })(),
+  theme: (function(){ try{ var t=localStorage.getItem("mirlog.theme"); if(t==="light"||t==="dark") return t; }catch(e){} return "dark"; })(),
+  logFilter:"ALL",
+  logQuery:"",
+  series:{ strategy:true, benchmark:true, stock:false, crypto:false }
+};
+function T(k){ var d=UI[state.lang]||UI.ko; return (d[k]!==undefined)?d[k]:(UI.ko[k]!==undefined?UI.ko[k]:k); }
+function L(o){ if(o===null||o===undefined) return ""; if(typeof o==="string") return o; return (o[state.lang]!==undefined)?o[state.lang]:o.ko; }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function fmtInt(n){ try{ return Math.round(Number(n)).toLocaleString("en-US"); }catch(e){ return String(n); } }
+function won(n){ return fmtInt(n) + (state.lang==="ko" ? "원" : " KRW"); }
+function pct(x, signed){ var v = Number(x); var s = (signed!==false && v>0 ? "+" : "") + v.toFixed(2) + "%"; return s; }
+function pctCls(x){ var v=Number(x); return v>0.004 ? "up" : (v<-0.004 ? "down" : "flat"); }
+function signPct(x){ var v=Number(x); return (v>0?"+":"") + v.toFixed(2) + "%"; }
+function fmtQty(q){ return Number(q).toFixed(8).replace(/0+$/,"").replace(/\.$/,""); }
+function kAxis(v){ return state.lang==="ko" ? fmtInt(Math.round(v/10000)) + "만" : (v/1000000).toFixed(2) + "M"; }
+function dateShort(d){ return String(d).slice(5).replace("-","/"); }
+function dateTime(iso){ if(!iso) return "–"; return String(iso).slice(0,16).replace("T"," "); }
+function statusLabel(s){ if(state.lang==="en"){ if(s==="선진입 30%") return UI.en.statusAdvance; if(s==="관찰 대기") return UI.en.watching; if(s==="풀 100%") return UI.en.statusFull; } return s; }
+var EN_NAMES = {"비트코인":"Bitcoin","이더리움":"Ethereum","KODEX 200":"KODEX 200","KODEX 코스닥150":"KODEX KOSDAQ150","삼성전자":"Samsung Electronics","SK하이닉스":"SK hynix","현대차":"Hyundai Motor","NAVER":"NAVER","LG전자":"LG Electronics","KB금융":"KB Financial"};
+function nm(name){ return state.lang==="en" ? (EN_NAMES[name]||name) : name; }
+var EN_TRADE_REASON = { "절충형 MA20 돌파 → 30% 선진입":"Adjacent: MA20 breakout → 30% advance entry" };
+var BT_EN = {
+  S0:{label:"① Current Conservative", variant:"Live rules as-is"},
+  S1:{label:"② Adjacent (MA20 early split entry)", variant:"MA20 advance entry 30%"},
+  S2:{label:"③ Mean-reversion / Pullback", variant:"RSI≤30 / take-profit ≥55 / stop -5%"},
+  S3:{label:"④ Short swing / Volatility breakout", variant:"K=0.5 · 2-day hold (stock) / 3-day (crypto)"},
+  S4:{label:"⑤ DCA", variant:"Weekly contributions"},
+  S5:{label:"⑥ Optimal Hybrid", variant:"Stock: ① 80% + ③ 20% · Crypto: ② 70% + ① 30%"}
+};
+function btLabel(r){ return state.lang==="en" ? (BT_EN[r.id]||{}).label || r.label : r.label; }
+function btVariant(r){ return state.lang==="en" ? (BT_EN[r.id]||{}).variant || "" : (r.variant||""); }
+function stockRegimeDesc(regime){
+  if(state.lang==="ko") return LOG.strategy_state.stock.regime_desc;
+  if(regime==="BEAR") return "Downtrend: 0% cap (100% cash — no new buys)";
+  if(regime==="SIDE") return "Neutral: 50% cap";
+  return "Uptrend: 100% cap";
+}
+function stockPendingText(s){
+  if(state.lang==="ko") return s;
+  return "No sells / No buys";
+}
+function cryptoSignalText(){
+  if(state.lang==="ko") return LOG.strategy_state.crypto.signal_summary;
+  return "No pending orders — hold current positions (hold while close > MA20, add to 100% above MA60, exit at next open if close falls below MA20).";
+}
+function cryptoRulesText(){
+  if(state.lang==="ko") return LOG.strategy_state.crypto.rules;
+  return "② Adjacent: universe KRW-BTC · KRW-ETH (equal slots, 50% each) · close crossing above MA20 → 100% of slot (50% of sleeve) if close > MA60, else 30% of slot (15% of sleeve) advance entry · add to 100% of slot once close > MA60 · full exit at next open if close < MA20 · target weight = target share × marked sleeve equity at open · one-way cost 0.10% (fee 0.05% + slippage 0.05%) · no stop-loss, ATR, regime cap, or cooldown · identical to backtest strategy_compare_5types run_adjacent (pre_frac=0.3)";
+}
+function stockRulesText(){
+  if(state.lang==="ko") return LOG.strategy_state.stock.rules;
+  return "Universe 8 (KODEX200 · KODEX KOSDAQ150 ETFs + Samsung Electronics · SK hynix · Hyundai Motor · NAVER · LG Electronics · KB Financial) · Regime (KODEX200 close>MA20>MA60 BULL 100% / close>MA60 SIDE 50% / else BEAR 0%) · Every 5 trading days (weekly) rebalance equally into top-3 by 6-month (120-day) momentum (close>MA200 & momentum>0) · Built-in defense -5% DEFENSIVE (half cap) / -10% HALT (100% cash + 5-day cooldown) / outer -15% for 20 days · Short crash guard: KODEX200 5-day return ≤ -4% → 0% cap (re-enter at next open on recovery) · Costs: buy 0.015% · sell ETF 0.015% / single stock 0.215% · whole-share orders";
+}
+
+/* ============================ render: hero ============================ */
+function renderHero(){
+  var m = LOG.meta, p = LOG.portfolio;
+  var day = m.day, horizon = m.horizon_days, pctDone = day/horizon*100;
+  var peakCls = pctCls(p.drawdown_pct);
+  var el = document.getElementById("heroSec");
+  el.innerHTML = ''+
+  '<div class="hero"><div class="hero-in">'+
+    '<div>'+
+      '<span class="kicker">'+esc(T("kicker").replace("DAY 7 / 100","DAY "+day+" / "+horizon))+'</span>'+
+      '<h1>'+T("h1")+'</h1>'+
+      '<p class="hero-desc">'+T("heroDesc")+'</p>'+
+      '<div class="hero-badges">'+
+        '<span class="chip amber">● '+esc(T("heroChipPaper"))+'</span>'+
+        '<span class="chip cyan">⟳ '+esc(T("heroChipAuto"))+'</span>'+
+        '<span class="chip">'+esc(T("heroChipNoAdvice"))+'</span>'+
+      '</div>'+
+      '<div class="progress-box">'+
+        '<div class="progress-top"><b>'+esc(T("progLabel"))+'</b><span>'+esc(T("progDay"))+' '+day+' '+esc(T("of100"))+' · '+(pctDone.toFixed(0))+'% · '+m.days_left+' '+esc(T("progLeft"))+'</span></div>'+
+        '<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+day+'" aria-label="'+esc(T("progLabel"))+'"><div class="progress-fill" style="width:'+Math.max(1.5,pctDone).toFixed(1)+'%"></div></div>'+
+        '<div class="progress-ticks"><span>'+esc(T("progStart"))+' '+m.start_date+'</span><span>'+esc(T("progEnd"))+' '+m.end_date+'</span></div>'+
+      '</div>'+
+      '<p class="muted" style="font-size:11.5px;margin-top:12px;font-family:var(--mono)">'+esc(T("asOf"))+': '+esc(dateTime(p.last_run))+' KST · '+esc(T("bars"))+': '+esc(m.bars)+'</p>'+
+    '</div>'+
+    '<div class="kpis">'+
+      '<div class="kpi main"><div class="k-label"><span>'+esc(T("kTotal"))+'</span><span class="chip amber" style="font-size:10px">PAPER</span></div>'+
+        '<b class="k-val">'+esc(won(p.total))+'</b><span class="k-sub '+pctCls(p.total_return_pct)+'">'+signPct(p.total_return_pct)+' · '+esc(T("kTotalSub"))+'</span></div>'+
+      '<div class="kpi"><div class="k-label"><span>'+esc(T("kStock"))+'</span></div><b class="k-val">'+esc(won(p.stock))+'</b><span class="k-sub '+pctCls(p.stock_return_pct)+'">'+signPct(p.stock_return_pct)+'</span></div>'+
+      '<div class="kpi"><div class="k-label"><span>'+esc(T("kCrypto"))+'</span></div><b class="k-val">'+esc(won(p.crypto))+'</b><span class="k-sub '+pctCls(p.crypto_return_pct)+'">'+signPct(p.crypto_return_pct)+'</span></div>'+
+      '<div class="kpi"><div class="k-label"><span>'+esc(T("kPeak"))+'</span></div><b class="k-val '+peakCls+'">'+pct(p.drawdown_pct,true)+'</b><span class="k-sub">'+esc(T("kPeakSub").replace("20,036,360", fmtInt(p.peak)))+'</span></div>'+
+      '<div class="kpi"><div class="k-label"><span>'+(state.lang==="ko"?"-7% 경보 / 비상 HALT":"-7% alert / emergency HALT")+'</span></div><b class="k-val" style="font-size:16px">'+(p.alert_7pct?"ON":"OFF")+' / '+(p.trading_halted?"HALT":(state.lang==="ko"?"정상":"Normal"))+'</b><span class="k-sub">'+esc(T("nextRun"))+'</span></div>'+
+    '</div>'+
+  '</div></div>';
+}
+
+/* ============================ render: sleeves ============================ */
+function renderSleeves(){
+  var st = LOG.strategy_state.stock, cr = LOG.strategy_state.crypto, p = LOG.portfolio;
+  var hc = LOG.holdings.crypto, hs = LOG.holdings.stock;
+  var items = hc.items.map(function(it){
+    var w = Math.min(100, Math.max(0, it.weight_pct));
+    var tgt = it.target_weight_pct;
+    return '<div class="pos">'+
+      '<div class="pos-top"><span class="pos-name">'+esc(nm(it.name))+'</span><span class="chip violet">'+esc(it.symbol)+'</span><span class="chip amber">'+esc(statusLabel(it.status))+'</span>'+
+        '<span class="chip '+(it.pnl_krw>=0?"green":"red")+'" style="margin-left:auto">'+signPct(it.pnl_pct)+'</span></div>'+
+      '<div class="pos-grid">'+
+        '<div><span>'+esc(T("sClose"))+'</span><b>'+esc(fmtInt(it.close))+'</b></div>'+
+        '<div><span>'+esc(T("sAvg"))+'</span><b>'+esc(fmtInt(it.avg_price))+'</b></div>'+
+        '<div><span>'+esc(T("sQty"))+'</span><b>'+esc(fmtQty(it.qty))+'</b></div>'+
+        '<div><span>'+esc(T("sPnl"))+'</span><b class="'+(it.pnl_krw>=0?"up":"down")+'">'+(it.pnl_krw>=0?"+":"")+esc(fmtInt(it.pnl_krw))+'</b></div>'+
+      '</div>'+
+      '<div class="wbar" title="'+esc(T("sWeight"))+' '+w.toFixed(1)+'% / '+esc(T("sTarget"))+' '+tgt+'%"><i style="width:'+w.toFixed(1)+'%"></i><em style="left:'+Math.min(99,tgt)+'%"></em></div>'+
+      '<div class="sleeve-line" style="margin-top:6px;font-family:var(--mono);font-size:11px">'+esc(T("sWeight"))+' '+w.toFixed(1)+'% · '+esc(T("sTarget"))+' '+tgt+'% · '+esc(T("sEntry"))+' '+esc(it.entry_date)+' · MA20 대비 '+signPct(it.gap20_pct)+' · MA60 대비 '+signPct(it.gap60_pct)+'</div>'+
+    '</div>';
+  }).join("");
+  var regimeLabel = st.regime==="BEAR"?T("regimeBEAR"):(st.regime==="SIDE"?T("regimeSIDE"):T("regimeBULL"));
+  var modeLabel = st.defense_mode==="NORMAL"?T("modeNORMAL"):(st.defense_mode==="DEFENSIVE"?T("modeDEFENSIVE"):T("modeHALT"));
+  document.getElementById("sleeveSec").innerHTML = ''+
+  '<div class="sec-head" style="margin-top:0"><div><span class="kicker">'+esc(T("secSleeveKicker"))+'</span><h2 class="sec-title">'+esc(T("secSleeveTitle"))+'</h2><p class="sec-sub">'+esc(T("secSleeveSub"))+'</p></div></div>'+
+  '<div class="sleeve-grid">'+
+    '<article class="panel sleeve">'+
+      '<div class="sleeve-top"><div><h3>'+esc(T("stockTitle"))+'</h3><p class="s-sub">'+esc(T("stockSub"))+'</p></div>'+
+        '<span class="chip '+ (st.regime==="BEAR"?"red":(st.regime==="SIDE"?"amber":"green")) +'">'+esc(regimeLabel)+'</span></div>'+
+      '<div class="sleeve-nums">'+
+        '<div class="snum"><span>'+esc(T("sEquity"))+'</span><b>'+esc(won(p.stock))+'</b></div>'+
+        '<div class="snum"><span>'+esc(T("sReturn"))+'</span><b class="'+pctCls(p.stock_return_pct)+'">'+signPct(p.stock_return_pct)+'</b></div>'+
+        '<div class="snum"><span>'+esc(T("sCap"))+'</span><b>'+esc(st.cap)+'</b></div>'+
+      '</div>'+
+      '<div class="sleeve-nums">'+
+        '<div class="snum"><span>'+esc(T("sCash"))+'</span><b>'+esc(won(hs.cash))+'</b></div>'+
+        '<div class="snum"><span>'+esc(T("sPositions"))+'</span><b>0</b></div>'+
+        '<div class="snum"><span>'+esc(T("sMode"))+'</span><b>'+esc(st.defense_mode)+'</b></div>'+
+      '</div>'+
+      '<div class="sleeve-line">'+esc(T("sKodex"))+' '+esc(st.kodex_close)+' · '+esc(T("sMa20"))+' '+esc(st.kodex_ma20)+' · '+esc(T("sMa60"))+' '+esc(st.kodex_ma60)+'</div>'+
+      '<div class="sleeve-line">'+esc(stockRegimeDesc(st.regime))+'</div>'+
+      '<div class="sleeve-line">'+esc(T("sGuard"))+': '+esc(st.guard)+' ('+esc(st.guard_5d)+') · '+esc(st.cap_extra)+'</div>'+
+      '<div class="sleeve-line"><b>'+esc(T("stockPending"))+':</b> '+esc(stockPendingText(st.pending))+'</div>'+
+      '<div class="sleeve-line" style="color:var(--txt);font-weight:700">'+esc(stockPendingText(st.signal_summary))+'</div>'+
+      '<div class="sleeve-rules"><b>'+esc(T("stockRulesLabel"))+':</b> '+esc(stockRulesText())+'</div>'+
+    '</article>'+
+    '<article class="panel sleeve">'+
+      '<div class="sleeve-top"><div><h3>'+esc(T("cryptoTitle"))+'</h3><p class="s-sub">'+esc(T("cryptoSub"))+'</p></div>'+
+        '<span class="chip amber">'+esc(T("statusAdvance"))+' × 2</span></div>'+
+      '<div class="sleeve-nums">'+
+        '<div class="snum"><span>'+esc(T("sEquity"))+'</span><b>'+esc(won(p.crypto))+'</b></div>'+
+        '<div class="snum"><span>'+esc(T("sReturn"))+'</span><b class="'+pctCls(p.crypto_return_pct)+'">'+signPct(p.crypto_return_pct)+'</b></div>'+
+        '<div class="snum"><span>'+esc(T("sCap"))+'</span><b>'+esc(cr.cap)+'</b></div>'+
+      '</div>'+
+      '<div class="sleeve-nums">'+
+        '<div class="snum"><span>'+esc(T("sCash"))+'</span><b>'+esc(fmtInt(hc.cash))+'</b></div>'+
+        '<div class="snum"><span>'+esc(T("sPositions"))+'</span><b>'+hc.count+'</b></div>'+
+        '<div class="snum"><span>'+esc(T("sPnl"))+'</span><b class="up">+'+esc(fmtInt(hc.unrealized_pnl))+'</b></div>'+
+      '</div>'+
+      '<div class="pos-list">'+(items||'<div class="empty-note">'+esc(T("noPos"))+'</div>')+'</div>'+
+      '<div class="sleeve-line"><b>'+esc(T("cryptoPending"))+':</b> '+esc(stockPendingText(cr.pending))+'</div>'+
+      '<div class="sleeve-line" style="color:var(--txt);font-weight:700">'+esc(cryptoSignalText())+'</div>'+
+      '<div class="sleeve-rules"><b>'+esc(T("cryptoRules"))+':</b> '+esc(cryptoRulesText())+'</div>'+
+    '</article>'+
+  '</div>';
+}
+
+/* ============================ render: chart ============================ */
+function ddOf(vals){
+  var peak = vals[0], out = [];
+  vals.forEach(function(v){ peak = Math.max(peak, v); out.push(peak>0 ? (v/peak - 1)*100 : 0); });
+  return out;
+}
+function renderChart(){
+  var m = LOG.meta, hist = LOG.equity_history, bm = LOG.benchmark.series;
+  document.getElementById("chartHead").innerHTML = '<div><span class="kicker">'+esc(T("secChartKicker"))+'</span><h2 class="sec-title">'+esc(T("secChartTitle"))+'</h2><p class="sec-sub">'+esc(T("secChartSub"))+'</p></div>';
+  var defs = [
+    {k:"strategy", label:T("seriesStrategy"), cls:"s-strategy", vals:hist.map(function(h){return h.total;})},
+    {k:"benchmark", label:T("seriesBenchmark"), cls:"s-benchmark", vals:bm.map(function(b){return b.benchmark_total;})},
+    {k:"stock", label:T("seriesStock"), cls:"s-stock", vals:hist.map(function(h){return h.stock;})},
+    {k:"crypto", label:T("seriesCrypto"), cls:"s-crypto", vals:hist.map(function(h){return h.crypto;})}
+  ];
+  var vis = defs.filter(function(d){ return state.series[d.k]; });
+  var all = []; vis.forEach(function(d){ d.vals.forEach(function(v){ all.push(v); }); });
+  var min = Math.min.apply(null, all), max = Math.max.apply(null, all);
+  var span = Math.max(max - min, 200000);
+  var yMin = Math.floor((min - span*0.18)/100000)*100000, yMax = Math.ceil((max + span*0.18)/100000)*100000;
+  var W=760, H=310, pL=64, pR=22, pT=18, pB=34;
+  var n = hist.length;
+  function xAt(i){ return pL + (W-pL-pR) * (n>1 ? i/(n-1) : 0); }
+  function yAt(v){ return pT + (H-pT-pB) * (1 - (v-yMin)/(yMax-yMin)); }
+  var grid = "", yTicks = 4;
+  for(var g=0; g<=yTicks; g++){
+    var gv = yMin + (yMax-yMin)*g/yTicks, gy = yAt(gv);
+    grid += '<line class="grid-line" x1="'+pL+'" y1="'+gy.toFixed(1)+'" x2="'+(W-pR)+'" y2="'+gy.toFixed(1)+'"/>';
+    grid += '<text x="'+(pL-8)+'" y="'+(gy+4).toFixed(1)+'" text-anchor="end">'+esc(kAxis(gv))+'</text>';
+  }
+  var xLabels = "";
+  hist.forEach(function(h,i){ xLabels += '<text x="'+xAt(i).toFixed(1)+'" y="'+(H-12)+'" text-anchor="middle">'+esc(dateShort(h.date))+'</text>'; });
+  // area under strategy
+  var dir = 1, stratVals = hist.map(function(h){return h.total;});
+  var areaPath = "";
+  if(state.series.strategy){
+    areaPath = "M" + xAt(0).toFixed(1) + "," + yAt(stratVals[0]).toFixed(1);
+    for(var i=1;i<n;i++) areaPath += " L" + xAt(i).toFixed(1) + "," + yAt(stratVals[i]).toFixed(1);
+    areaPath += " L" + xAt(n-1).toFixed(1) + "," + (H-pB).toFixed(1) + " L" + xAt(0).toFixed(1) + "," + (H-pB).toFixed(1) + " Z";
+  }
+  var lines = "";
+  vis.forEach(function(d){
+    var pth = "M" + xAt(0).toFixed(1) + "," + yAt(d.vals[0]).toFixed(1);
+    for(var i=1;i<n;i++) pth += " L" + xAt(i).toFixed(1) + "," + yAt(d.vals[i]).toFixed(1);
+    lines += '<path class="s-line '+d.cls+'" d="'+pth+'"/>';
+    d.vals.forEach(function(v,i){ lines += '<circle class="dot '+d.cls+'" cx="'+xAt(i).toFixed(1)+'" cy="'+yAt(v).toFixed(1)+'" r="4"/>'; });
+  });
+  var last = stratVals[n-1];
+  var lastLabel = state.series.strategy ? '<text class="last-label" x="'+(xAt(n-1)-8).toFixed(1)+'" y="'+(yAt(last)-12).toFixed(1)+'" text-anchor="end">'+esc(won(last))+'</text>' : '';
+  var hitW = (W-pL-pR)/(n-1);
+  var hits = "";
+  for(var h=0; h<n; h++){
+    var hx = xAt(h) - hitW/2; if(h===0) hx = xAt(0); if(h===n-1) hx = xAt(n-1)-hitW/2;
+    hits += '<rect class="hit" data-i="'+h+'" x="'+hx.toFixed(1)+'" y="'+pT+'" width="'+hitW.toFixed(1)+'" height="'+(H-pT-pB)+'"/>';
+  }
+  var svg = '<svg class="chart-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(T("secChartTitle"))+'">'+
+    '<defs><linearGradient id="areaStrat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--c1)" stop-opacity=".26"/><stop offset="1" stop-color="var(--c1)" stop-opacity="0"/></linearGradient></defs>'+
+    '<rect x="'+(pL)+'" y="'+pT+'" width="'+(W-pL-pR)+'" height="'+(H-pT-pB)+'" fill="none"/>'+
+    grid + '<line class="axis-line" x1="'+pL+'" y1="'+(H-pB)+'" x2="'+(W-pR)+'" y2="'+(H-pB)+'"/>' + xLabels +
+    (areaPath ? '<path d="'+areaPath+'" fill="url(#areaStrat)"/>' : '') +
+    '<line class="cross" id="crossLine" x1="0" y1="'+pT+'" x2="0" y2="'+(H-pB)+'"/>' +
+    lines + lastLabel + hits +
+  '</svg>';
+  var tools = defs.map(function(d){ return '<button class="tgl" type="button" data-k="'+d.k+'" aria-pressed="'+ (state.series[d.k]?"true":"false") +'"><i></i>'+esc(d.label)+'</button>'; }).join("");
+  // benchmark gap chips
+  var lb = LOG.benchmark.latest, p = LOG.portfolio;
+  var cmp = '<div class="cmp-chips">'+
+    '<span class="chip cyan">'+esc(T("cmpStrategy"))+' '+signPct(p.total_return_pct)+'</span>'+
+    '<span class="chip amber">'+esc(T("cmpBenchmark"))+' '+signPct(lb.benchmark_return_pct)+'</span>'+
+    '<span class="chip">'+esc(T("cmpKodex"))+' '+signPct(lb.kodex200_return_pct)+'</span>'+
+    '<span class="chip">'+esc(T("cmpBtc"))+' '+signPct(lb.btc_return_pct)+'</span>'+
+    '<span class="chip">'+esc(T("cmpEth"))+' '+signPct(lb.eth_return_pct)+'</span>'+
+  '</div>';
+  // drawdown bars
+  var ddS = ddOf(hist.map(function(h){return h.total;}));
+  var ddB = ddOf(bm.map(function(b){return b.benchmark_total;}));
+  var ddMin = Math.min.apply(null, ddS.concat(ddB)), ddMax = 0;
+  var scale = Math.max(Math.abs(ddMin), 1.0);
+  function ddSvg(vals, cls){
+    var w=360, h=74, pad=18, bw = (w-pad*2)/n*0.56, gap=(w-pad*2)/n;
+    var s = '<svg class="dd-svg" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="drawdown">';
+    s += '<line class="dd-zero" x1="'+pad+'" y1="10" x2="'+(w-pad)+'" y2="10"/>';
+    s += '<text x="'+pad+'" y="'+(h-4)+'" text-anchor="start">0%</text><text x="'+(w-pad)+'" y="'+(h-4)+'" text-anchor="end">-'+scale.toFixed(1)+'%</text>';
+    vals.forEach(function(v,i){
+      var len = Math.max(0, -v)/scale * 40;
+      var x = pad + gap*i + (gap-bw)/2;
+      if(len > 0.3){
+        s += '<rect class="'+cls+'" x="'+x.toFixed(1)+'" y="10" width="'+bw.toFixed(1)+'" height="'+len.toFixed(1)+'" rx="2"/>';
+        s += '<text x="'+(x+bw/2).toFixed(1)+'" y="'+(10+len+11).toFixed(1)+'" text-anchor="middle">'+v.toFixed(2)+'%</text>';
+      }
+    });
+    s += '</svg>';
+    return s;
+  }
+  var ddHtml = '<div class="dd-wrap">'+
+    '<div class="dd-box"><div class="dd-head"><span>'+esc(T("ddStrategy"))+' · '+esc(T("ddTitle"))+'</span><b>'+ddS[ddS.length-1].toFixed(2)+'%</b></div>'+ddSvg(ddS,"dd-bar")+'</div>'+
+    '<div class="dd-box"><div class="dd-head"><span>'+esc(T("ddBm"))+' · '+esc(T("ddTitle"))+'</span><b>'+ddB[ddB.length-1].toFixed(2)+'%</b></div>'+ddSvg(ddB,"dd-bar-b")+'</div>'+
+  '</div>';
+  // data table
+  var rows = hist.map(function(h,i){
+    var b = bm[i];
+    return '<tr'+(i===n-1?' class="hl"':'')+'><td>'+esc(h.date)+'</td><td>'+esc(dateTime(h.run_at))+'</td><td>'+esc(fmtInt(h.total))+'</td><td>'+esc(fmtInt(b.benchmark_total))+'</td><td class="'+(h.total>=b.benchmark_total?'up':'down')+'">'+(h.total-b.benchmark_total>=0?'+':'')+esc(fmtInt(h.total-b.benchmark_total))+'</td><td>'+pct(h.drawdown_pct)+'</td><td>'+esc(h.stock_bar)+'</td><td>'+esc(h.crypto_bar)+'</td></tr>';
+  }).join("");
+  var table = '<details class="data-table"><summary>'+esc(T("dataTableSummary"))+'</summary><div class="table-scroll"><table class="tbl"><thead><tr>'+
+    '<th>'+esc(T("thDate"))+'</th><th>'+esc(T("thRunAt"))+'</th><th>'+esc(T("thTotal"))+'</th><th>'+esc(T("thBm"))+'</th><th>'+esc(T("thDiff"))+'</th><th>'+esc(T("thDd"))+'</th><th>'+esc(T("thStockBar"))+'</th><th>'+esc(T("thCryptoBar"))+'</th></tr></thead><tbody>'+rows+'</tbody></table></div></details>';
+  document.getElementById("chartSec").innerHTML =
+    '<div class="panel-head"><span class="ph-title">'+esc(T("secChartTitle"))+'</span><div class="chart-tools">'+tools+'</div></div>'+
+    '<div class="chart-wrap" id="chartWrap">'+svg+'</div>'+
+    '<div class="chart-foot">'+cmp+'<span class="muted" style="font-size:11px;flex-basis:100%">'+esc(T("chartNote"))+'</span></div>'+
+    ddHtml + table;
+  bindChart();
+}
+
+function bindChart(){
+  var wrap = document.getElementById("chartWrap"); if(!wrap) return;
+  var tip = document.getElementById("chartTip");
+  var svg = wrap.querySelector("svg"); var cross = wrap.querySelector("#crossLine");
+  var hist = LOG.equity_history, bm = LOG.benchmark.series;
+  var W=760, pL=64, pR=22, n=hist.length;
+  function xAt(i){ return pL + (W-pL-pR) * (n>1 ? i/(n-1) : 0); }
+  function show(i){
+    var h = hist[i], b = bm[i];
+    cross.setAttribute("x1", xAt(i)); cross.setAttribute("x2", xAt(i)); cross.classList.add("show");
+    tip.innerHTML = '<div class="tt-date">'+esc(T("ttDate"))+' '+esc(h.date)+' · Day '+((i+1))+'</div>'+
+      '<div class="tt-row"><span><i style="background:var(--c1)"></i>'+esc(T("cmpStrategy"))+'</span><b>'+esc(fmtInt(h.total))+'</b></div>'+
+      '<div class="tt-row"><span><i style="background:var(--c4)"></i>'+esc(T("cmpBenchmark"))+'</span><b>'+esc(fmtInt(b.benchmark_total))+'</b></div>'+
+      '<div class="tt-row"><span><i style="background:var(--c2)"></i>'+esc(T("seriesStock"))+'</span><b>'+esc(fmtInt(h.stock))+'</b></div>'+
+      '<div class="tt-row"><span><i style="background:var(--c3)"></i>'+esc(T("seriesCrypto"))+'</span><b>'+esc(fmtInt(h.crypto))+'</b></div>';
+    var rect = wrap.getBoundingClientRect();
+    var svgRect = svg.getBoundingClientRect();
+    var frac = xAt(i)/W;
+    var px = svgRect.left - rect.left + svgRect.width*frac;
+    var py = svgRect.top - rect.top + svgRect.height*0.25;
+    tip.style.left = Math.max(110, Math.min(rect.width-110, px)) + "px";
+    tip.style.top = Math.max(60, py) + "px";
+    tip.classList.add("show");
+  }
+  function hide(){ tip.classList.remove("show"); if(cross) cross.classList.remove("show"); }
+  svg.addEventListener("mousemove", function(e){
+    var t = e.target.closest ? e.target.closest(".hit") : null;
+    if(!t){ hide(); return; }
+    show(parseInt(t.getAttribute("data-i"),10));
+  });
+  svg.addEventListener("mouseleave", hide);
+}
+
+/* ============================ render: decision log ============================ */
+function filteredLogs(){
+  var q = state.logQuery.trim().toLowerCase();
+  return LOG.decision_log.filter(function(e){
+    if(state.logFilter!=="ALL" && e.tag!==state.logFilter) return false;
+    if(!q) return true;
+    var hay = [L(e.title), L(e.body), L(e.rule), L(e.result), e.tag, e.date, T("tagNames")[e.tag]||""].join(" ").toLowerCase();
+    return hay.indexOf(q) !== -1;
+  });
+}
+function renderLog(){
+  document.getElementById("logHead").innerHTML = '<div><span class="kicker">'+esc(T("secLogKicker"))+'</span><h2 class="sec-title">'+esc(T("secLogTitle"))+'</h2><p class="sec-sub">'+esc(T("secLogSub"))+'</p></div>';
+  var tags = ["ALL","SETUP","HOLD","SIGNAL","BUY","STRATEGY"];
+  var fbtns = tags.map(function(t){ var label = t==="ALL" ? T("fAll") : (T("tagNames")[t]||t); return '<button class="fbtn" type="button" data-filter="'+t+'" aria-pressed="'+(state.logFilter===t?"true":"false")+'">'+esc(label)+'</button>'; }).join("");
+  var list = filteredLogs();
+  var items = list.map(function(e){
+    var ind = e.ind || null;
+    var indHtml = "";
+    if(ind){
+      var k = ind.kodex || {}, bt = ind.btc || {}, et = ind.eth || {};
+      indHtml = '<div class="tl-meta"><span class="chip" style="background:transparent;border-style:dashed">'+esc(T("indLabel"))+'</span>'+
+        '<span class="chip">'+esc(T("indStock"))+' '+esc(fmtInt(k.close))+' · '+esc(T("indRegime"))+' '+esc(k.regime)+'</span>'+
+        '<span class="chip">'+esc(T("indBtc"))+' '+esc(fmtInt(bt.close))+' (MA20 '+esc(fmtInt(bt.ma20))+')</span>'+
+        '<span class="chip">'+esc(T("indEth"))+' '+esc(fmtInt(et.close))+' (MA20 '+esc(fmtInt(et.ma20))+')</span></div>';
+    }
+    var metrics = e.metrics ? '<span class="chip cyan">Total '+esc(fmtInt(e.metrics.total))+'</span><span class="chip">Stock '+esc(fmtInt(e.metrics.stock))+'</span><span class="chip">Crypto '+esc(fmtInt(e.metrics.crypto))+'</span>' : '';
+    return '<article class="tl-item" data-tag="'+e.tag+'">'+
+      '<div class="tl-when"><b>'+esc(e.date)+'</b><span class="daychip">'+esc(T("dayLabel"))+' '+e.day+'</span><div style="margin-top:5px">'+esc(dateTime(e.run_at))+'</div></div>'+
+      '<div class="tl-body">'+
+        '<div class="tl-head"><span class="chip tag-'+e.tag+'">'+esc(T("tagNames")[e.tag]||e.tag)+'</span><span class="chip">'+esc(e.tag)+'</span>'+metrics+'</div>'+
+        '<h3>'+esc(L(e.title))+'</h3>'+
+        '<p>'+esc(L(e.body))+'</p>'+
+        '<div class="tl-rule"><b>'+esc(T("ruleLabel"))+'</b>'+esc(L(e.rule))+'</div>'+
+        '<div class="tl-result">▸ '+esc(L(e.result))+'</div>'+
+        indHtml+
+      '</div>'+
+    '</article>';
+  }).join("");
+  document.getElementById("logSec").innerHTML =
+    '<div class="log-tools">'+
+      '<div class="filters" role="group" aria-label="log filter">'+fbtns+'</div>'+
+      '<label class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="logSearch" type="search" placeholder="'+esc(T("searchPh"))+'" aria-label="'+esc(T("searchPh"))+'" value="'+esc(state.logQuery)+'"></label>'+
+    '</div>'+
+    '<div class="log-count" id="logCount">'+list.length+' / '+LOG.decision_log.length+' '+esc(T("logShown"))+'</div>'+
+    '<div class="timeline" id="timeline">'+(items || '<div class="empty-note">'+esc(T("logEmpty"))+'</div>')+'</div>';
+  var inp = document.getElementById("logSearch");
+  var timer=null;
+  inp.addEventListener("input", function(){
+    clearTimeout(timer);
+    timer = setTimeout(function(){
+      state.logQuery = inp.value;
+      var pos = inp.selectionStart;
+      renderLog();
+      var el = document.getElementById("logSearch");
+      if(el){ el.focus(); try{ el.setSelectionRange(pos,pos); }catch(e){} }
+    }, 160);
+  });
+  document.querySelectorAll(".fbtn").forEach(function(b){
+    b.addEventListener("click", function(){ state.logFilter = b.getAttribute("data-filter"); renderLog(); });
+  });
+}
+
+/* ============================ render: trades ============================ */
+function renderTrades(){
+  document.getElementById("tradesHead").innerHTML = '<div><span class="kicker">'+esc(T("secTradesKicker"))+'</span><h2 class="sec-title">'+esc(T("secTradesTitle"))+'</h2><p class="sec-sub">'+esc(T("secTradesSub"))+'</p></div>';
+  var rows = LOG.trades.map(function(t){
+    var reason = state.lang==="en" ? (EN_TRADE_REASON[t.reason]||t.reason) : t.reason;
+    return '<tr><td>'+esc(dateTime(t.timestamp))+'</td><td>'+esc(t.bar_date)+'</td><td><span class="chip '+(t.action==="BUY"?"green":"red")+'">'+esc(t.action==="BUY"?T("buy"):T("sell"))+'</span></td><td>'+esc(t.sleeve==="crypto"?(state.lang==="ko"?"코인":"Crypto"):(state.lang==="ko"?"주식":"Stock"))+'</td><td>'+esc(t.symbol)+'</td><td>'+esc(nm(t.name))+'</td><td>'+esc(fmtInt(t.price))+'</td><td>'+esc(fmtQty(t.qty))+'</td><td>'+esc(fmtInt(t.amount_krw))+'</td><td>'+esc(reason)+'</td><td>'+(t.pnl_krw? esc(fmtInt(t.pnl_krw)) : '–')+'</td></tr>';
+  }).join("");
+  document.getElementById("tradesSec").innerHTML = '<div class="table-scroll"><table class="tbl"><thead><tr>'+
+    '<th>'+esc(T("thTime"))+'</th><th>'+esc(T("thBar"))+'</th><th>'+esc(T("thSide"))+'</th><th>'+esc(T("thSleeve"))+'</th><th>'+esc(T("thSymbol"))+'</th><th>'+esc(T("thName"))+'</th><th>'+esc(T("thPrice"))+'</th><th>'+esc(T("thQty"))+'</th><th>'+esc(T("thAmount"))+'</th><th>'+esc(T("thReason"))+'</th><th>'+esc(T("thPnl"))+'</th></tr></thead><tbody>'+
+    (rows || '<tr><td colspan="11">'+esc(T("noFills"))+'</td></tr>')+'</tbody></table></div>';
+}
+
+/* ============================ render: holdings/watch ============================ */
+function renderHoldings(){
+  document.getElementById("holdHead").innerHTML = '<div><span class="kicker">'+esc(T("secHoldKicker"))+'</span><h2 class="sec-title">'+esc(T("secHoldTitle"))+'</h2><p class="sec-sub">'+esc(T("secHoldSub"))+'</p></div>';
+  var hc = LOG.holdings.crypto, hs = LOG.holdings.stock;
+  var cryptoCards = hc.items.map(function(it){
+    return '<div class="pos">'+
+      '<div class="pos-top"><span class="pos-name">'+esc(nm(it.name))+'</span><span class="chip violet">'+esc(it.symbol)+'</span><span class="chip amber">'+esc(statusLabel(it.status))+'</span></div>'+
+      '<div class="pos-grid">'+
+        '<div><span>'+esc(T("thClose"))+'</span><b>'+esc(fmtInt(it.close))+'</b></div>'+
+        '<div><span>'+esc(T("thChg"))+'</span><b class="'+pctCls(it.change_pct)+'">'+signPct(it.change_pct)+'</b></div>'+
+        '<div><span>'+esc(T("thMa20g"))+'</span><b>'+signPct(it.gap20_pct)+'</b></div>'+
+        '<div><span>MA60</span><b>'+esc(fmtInt(it.ma60))+'</b></div>'+
+        '<div><span>'+esc(T("sAvg"))+'</span><b>'+esc(fmtInt(it.avg_price))+'</b></div>'+
+        '<div><span>'+esc(T("sQty"))+'</span><b>'+esc(fmtQty(it.qty))+'</b></div>'+
+        '<div><span>'+esc(T("sPnl"))+'</span><b class="'+(it.pnl_krw>=0?"up":"down")+'">'+(it.pnl_krw>=0?"+":"")+esc(fmtInt(it.pnl_krw))+'</b></div>'+
+        '<div><span>'+esc(T("sWeight"))+'</span><b>'+Number(it.weight_pct).toFixed(1)+'%</b></div>'+
+      '</div>'+
+    '</div>';
+  }).join("");
+  var watchRows = (hs.watch||[]).map(function(w){
+    return '<tr><td>'+esc(nm(w.name))+'</td><td>'+esc(fmtInt(w.close))+'</td><td class="'+pctCls(w.change_pct)+'">'+signPct(w.change_pct)+'</td><td>'+signPct(w.momentum_6m_pct)+'</td><td>'+esc(fmtInt(w.ma200))+'</td><td>'+esc(statusLabel(w.status))+'</td></tr>';
+  }).join("");
+  document.getElementById("holdSec").innerHTML = '<div class="hold-grid">'+
+    '<div class="panel panel-pad"><h3 style="font-size:16px;margin-bottom:10px">'+esc(T("holdCryptoTitle"))+'</h3><div class="pos-list">'+(cryptoCards||'<div class="empty-note">'+esc(T("noPos"))+'</div>')+'</div>'+
+      '<p class="muted" style="font-size:11.5px;margin-top:10px">현금 '+esc(fmtInt(hc.cash))+'원 · 평가금 '+esc(fmtInt(hc.invested_eval))+'원 · 투자원금 '+esc(fmtInt(hc.invested_cost))+'원 · 평가손익 +'+esc(fmtInt(hc.unrealized_pnl))+'원</p></div>'+
+    '<div class="panel panel-pad"><h3 style="font-size:16px;margin-bottom:10px">'+esc(T("holdStockTitle"))+'</h3><div class="table-scroll"><table class="tbl" style="min-width:420px"><thead><tr>'+
+      '<th>'+esc(T("thName"))+'</th><th>'+esc(T("thClose"))+'</th><th>'+esc(T("thChg"))+'</th><th>'+esc(T("thMom"))+'</th><th>'+esc(T("thMa200"))+'</th><th>'+esc(T("thStatus"))+'</th></tr></thead><tbody>'+watchRows+'</tbody></table></div>'+
+      '<p class="muted" style="font-size:11.5px;margin-top:10px">현금 '+esc(won(hs.cash))+' · 보유 0종 · 국면 BEAR(투자한도 0%)</p></div>'+
+  '</div>';
+}
+function escs(a,b,c){ return '<span style="font-family:var(--mono)">'+(a?'<span class="up">▲</span>':'<span class="down">▼</span>')+(b?'<span class="up">▲</span>':'<span class="down">▼</span>')+(c?'<span class="up">▲</span>':'<span class="down">▼</span>')+'</span>'; }
+
+/* ============================ render: backtest ============================ */
+function renderBacktest(){
+  var bt = LOG.backtest;
+  document.getElementById("btHead").innerHTML = '<div><span class="kicker">'+esc(T("secBtKicker"))+'</span><h2 class="sec-title">'+esc(T("secBtTitle"))+'</h2><p class="sec-sub">'+esc(T("secBtSub"))+'</p></div>';
+  function block(title, rows){
+    var maxRet = Math.max.apply(null, rows.map(function(r){ return Math.max(0, r.total_return_pct); }));
+    var html = rows.slice().sort(function(a,b){ return b.total_return_pct - a.total_return_pct; }).map(function(r){
+      var w = maxRet>0 ? Math.max(2, r.total_return_pct/maxRet*100) : 2;
+      return '<div class="bt-row'+(r.applied?' applied':'')+'">'+
+        '<div class="bt-top"><span class="bt-name">'+esc(btLabel(r))+(r.applied?' <span class="chip green" style="font-size:10px">'+esc(T("applied"))+'</span>':'')+'</span><span class="bt-ret '+(r.total_return_pct>=0?'up':'down')+'">'+signPct(r.total_return_pct)+'</span></div>'+
+        '<div class="muted" style="font-size:11.5px;margin-top:2px">'+esc(btVariant(r))+'</div>'+
+        '<div class="bt-bar"><i style="width:'+w.toFixed(1)+'%"></i></div>'+
+        '<div class="bt-metrics"><span>'+esc(T("btCagr"))+' '+signPct(r.cagr_pct)+'</span><span>'+esc(T("btMdd"))+' '+Number(r.mdd_pct).toFixed(2)+'%</span><span>'+esc(T("btSharpe"))+' '+Number(r.sharpe).toFixed(2)+'</span><span>'+esc(T("btWin"))+' '+Number(r.win_rate_pct).toFixed(1)+'%</span><span>'+esc(T("btTrades"))+' '+r.trades+'</span><span>'+esc(won(r.final_krw))+'</span></div>'+
+      '</div>';
+    }).join("");
+    return '<div class="panel bt-card"><h3>'+esc(title)+' <span class="chip">'+esc(bt.period)+'</span></h3>'+html+'</div>';
+  }
+  document.getElementById("btSec").innerHTML = '<div class="bt-grid">'+
+    block(T("btStockTitle"), bt.stock) + block(T("btCryptoTitle"), bt.crypto) +
+  '</div><p class="muted" style="font-size:11.5px;margin-top:10px">'+esc(T("btNote"))+'</p>';
+}
+
+/* ============================ render: lessons + risk ============================ */
+function renderLessons(){
+  document.getElementById("lessonHead").innerHTML = '<div><span class="kicker">'+esc(T("secLessonKicker"))+'</span><h2 class="sec-title">'+esc(T("secLessonTitle"))+'</h2><p class="sec-sub">'+esc(T("secLessonSub"))+'</p></div>';
+  var cls = {LESSON:"amber", CHANGE:"violet", RISK:"red", COST:"cyan"};
+  var cards = LOG.lessons.map(function(l){
+    return '<article class="lesson"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip '+(cls[l.tag]||"")+'">'+esc(T("lessonTags")[l.tag]||l.tag)+'</span><span class="chip">'+esc(l.date)+'</span></div><h3>'+esc(L(l.title))+'</h3><p>'+esc(L(l.body))+'</p></article>';
+  }).join("");
+  var risks = LOG.risk_controls.map(function(r){ return '<li>'+esc(L(r))+'</li>'; }).join("");
+  document.getElementById("lessonSec").innerHTML = '<div class="panel"><div class="lesson-grid">'+cards+'</div></div>'+
+    '<div class="panel" style="margin-top:14px"><div class="panel-head"><span class="ph-title">'+esc(T("riskTitle"))+'</span></div><ul class="risk-list">'+risks+'</ul></div>';
+}
+
+/* ============================ drafts ============================ */
+function buildWeeklyReport(){
+  var p = LOG.portfolio, b = LOG.benchmark.latest, m = LOG.meta;
+  var ko = state.lang==="ko";
+  if(ko){
+    var lines = [];
+    lines.push("# 📊 AI 자동매매 100일 투명 로그 — Day "+m.day+" 주간 요약 ("+m.start_date+" ~ "+m.as_of_date+")");
+    lines.push("");
+    lines.push("> 투자 권유 아님 · 모의투자 기록 (실계좌·실주문 없음)");
+    lines.push("");
+    lines.push("## 한눈에");
+    lines.push("- 합산 가상 총자산: **"+fmtInt(p.total)+"원** ("+signPct(p.total_return_pct)+")");
+    lines.push("- 주식 ① 보수형: "+fmtInt(p.stock)+"원 ("+signPct(p.stock_return_pct)+") · 국면 "+LOG.strategy_state.stock.regime+" · 투자한도 "+LOG.strategy_state.stock.cap+" (현금 100%)");
+    lines.push("- 코인 ② 절충형: "+fmtInt(p.crypto)+"원 ("+signPct(p.crypto_return_pct)+") · BTC·ETH 선진입 30%");
+    lines.push("- 고점 대비: "+pct(p.drawdown_pct)+" · -7% 경보 "+(p.alert_7pct?"ON":"OFF")+" · 비상 HALT "+(p.trading_halted?"HALT":"정상"));
+    lines.push("");
+    lines.push("## 이번 주 결정");
+    LOG.decision_log.slice(-4).forEach(function(e){
+      lines.push("- "+e.date+" ["+e.tag+"] "+L(e.title));
+    });
+    lines.push("");
+    lines.push("## 벤치마크 비교 ("+LOG.benchmark.start_bar+" 종가 기준)");
+    lines.push("- 전략 "+signPct(p.total_return_pct)+" vs 단순 보유 50% KODEX200 + 25% BTC + 25% ETH "+signPct(b.benchmark_return_pct));
+    lines.push("- KODEX200 "+signPct(b.kodex200_return_pct)+" · BTC "+signPct(b.btc_return_pct)+" · ETH "+signPct(b.eth_return_pct));
+    lines.push("");
+    lines.push("## 다음 주 트리거");
+    lines.push("- 코인: 종가 > MA60 이면 100% 추가 진입 / 종가 < MA20 이탈 시 다음 시가 전량 청산");
+    lines.push("- 주식: KODEX200 종가 > MA60 이면 SIDE(50%), > MA20 > MA60 이면 BULL(100%), 그 외 BEAR(현금)");
+    lines.push("- 합산 -7% 경보 / -15% 비상 HALT");
+    lines.push("");
+    lines.push("## 배운 것");
+    lines.push("- "+L(LOG.lessons[0].title)+" — "+L(LOG.lessons[0].body));
+    lines.push("- "+L(LOG.lessons[2].title)+" — "+L(LOG.lessons[2].body));
+    lines.push("");
+    lines.push("전체 로그: "+(m.dashboard_url||""));
+    lines.push("※ 모든 수치는 가상 원장 모의투자 기록입니다. 투자 권유가 아닙니다.");
+    return lines.join("\n");
+  }
+  var L2 = [];
+  L2.push("# 100-Day AI Auto-Trading Transparent Log — Day "+m.day+" Weekly Summary ("+m.start_date+" → "+m.as_of_date+")");
+  L2.push("");
+  L2.push("> Not investment advice · Paper trading record (no real account, no live orders)");
+  L2.push("");
+  L2.push("## At a glance");
+  L2.push("- Combined paper total: **"+fmtInt(p.total)+" KRW** ("+signPct(p.total_return_pct)+")");
+  L2.push("- Stock ① Conservative: "+fmtInt(p.stock)+" KRW ("+signPct(p.stock_return_pct)+") · regime "+LOG.strategy_state.stock.regime+" · cap "+LOG.strategy_state.stock.cap+" (100% cash)");
+  L2.push("- Crypto ② Adjacent: "+fmtInt(p.crypto)+" KRW ("+signPct(p.crypto_return_pct)+") · BTC & ETH 30% advance entry");
+  L2.push("- From peak: "+pct(p.drawdown_pct)+" · -7% alert "+(p.alert_7pct?"ON":"OFF")+" · emergency HALT "+(p.trading_halted?"HALT":"Normal"));
+  L2.push("");
+  L2.push("## Decisions this week");
+  LOG.decision_log.slice(-4).forEach(function(e){ L2.push("- "+e.date+" ["+e.tag+"] "+L(e.title)); });
+  L2.push("");
+  L2.push("## Benchmark comparison (from the "+LOG.benchmark.start_bar+" close)");
+  L2.push("- Strategy "+signPct(p.total_return_pct)+" vs buy & hold 50% KODEX200 + 25% BTC + 25% ETH "+signPct(b.benchmark_return_pct));
+  L2.push("- KODEX200 "+signPct(b.kodex200_return_pct)+" · BTC "+signPct(b.btc_return_pct)+" · ETH "+signPct(b.eth_return_pct));
+  L2.push("");
+  L2.push("## Next week triggers");
+  L2.push("- Crypto: close > MA60 → add to 100% / close < MA20 → full exit at next open");
+  L2.push("- Stock: KODEX200 close > MA60 → SIDE (50%), > MA20 > MA60 → BULL (100%), else BEAR (cash)");
+  L2.push("- Combined -7% alert / -15% emergency HALT");
+  L2.push("");
+  L2.push("## What we learned");
+  L2.push("- "+L(LOG.lessons[0].title)+" — "+L(LOG.lessons[0].body));
+  L2.push("- "+L(LOG.lessons[2].title)+" — "+L(LOG.lessons[2].body));
+  L2.push("");
+  L2.push("Full log: "+(m.dashboard_url||"")); 
+  L2.push("Note: every figure is a virtual-ledger paper-trading record. Not investment advice.");
+  return L2.join("\n");
+}
+function buildThread(){
+  var p = LOG.portfolio, b = LOG.benchmark.latest, m = LOG.meta;
+  var ko = state.lang==="ko";
+  if(ko){
+    return [
+      "1/7 Day "+m.day+"/100 — AI 자동매매 투명 로그. 실계좌 없이 가상 원장 2,000만 원. 총자산 "+fmtInt(p.total)+"원 ("+signPct(p.total_return_pct)+"). 같은 기간 단순 보유 벤치마크 "+signPct(b.benchmark_return_pct)+"에는 뒤처짐. 왜일까? 🧵 (투자 권유 아님·모의투자)",
+      "2/7 이번 주 핵심: 12-24 코인 슬리브를 ② 절충형(MA20 30% 선진입)으로 교체 → BTC 0.0231375개 @ 64,765,000원 / ETH 0.71756476개 @ 2,088,000원, 각 150만 원 첫 모의 매수.",
+      "3/7 주식 ① 보수형은 BEAR 국면 → 투자한도 0%, 현금 100%. 같은 기간 KODEX200 단독 "+signPct(b.kodex200_return_pct)+"와 비교하면 이게 규칙이 위험을 줄인 대가입니다.",
+      "4/7 다음 트리거: 코인은 종가 > MA60 이면 100% 추가, 종가 < MA20 이탈 시 전량 청산. 주식은 KODEX200 > MA60 이면 SIDE 50%.",
+      "5/7 보유: BTC·ETH 모두 MA20 위·MA60 아래 '선진입 30%'. 평가손익 +36,360원. 고점 대비 "+pct(p.drawdown_pct)+", -7% 경보 OFF.",
+      "6/7 백테스트(2022~2026)에선 ② 절충형이 코인 수익 1위 +193.70%지만 MDD -30.11%·승률 23.2%. 위험조정은 ⑥ 혼합형이 우위 — 둘 다 공개합니다.",
+      "7/7 매일 09:10 자동 점검·기록. 전체 로그와 규칙은 프로필 링크에서. ※ 투자 권유 아님, 모든 수치는 가상 원장 모의투자 기록입니다."
+    ].join("\n\n");
+  }
+  return [
+    "1/7 Day "+m.day+"/100 — AI auto-trading transparent log. A 20M KRW virtual ledger, no real account. Total "+fmtInt(p.total)+" KRW ("+signPct(p.total_return_pct)+"). The same-period buy & hold benchmark is "+signPct(b.benchmark_return_pct)+" — why are we behind? 🧵 (Not investment advice · paper trading)",
+    "2/7 Key move: on 12-24 the crypto sleeve switched to ② Adjacent (30% advance entry on MA20) → first paper buys: 0.0231375 BTC @ 64,765,000 KRW / 0.71756476 ETH @ 2,088,000 KRW (1.5M KRW each).",
+    "3/7 Stock ① Conservative is in BEAR → 0% cap, 100% cash. Compare that with KODEX200 alone "+signPct(b.kodex200_return_pct)+": that is the price of rules cutting risk.",
+    "4/7 Next triggers: crypto adds to 100% above MA60 and exits fully on an MA20 close break; stock goes SIDE 50% when KODEX200 closes above MA60.",
+    "5/7 Holdings: BTC & ETH both in '30% advance entry' (above MA20, below MA60). Unrealized P&L +36,360 KRW. Drawdown from peak "+pct(p.drawdown_pct)+", -7% alert OFF.",
+    "6/7 In the 2022–2026 backtest ② Adjacent ranked #1 by crypto return (+193.70%) but with MDD -30.11% and a 23.2% win rate. ⑥ Hybrid wins risk-adjusted — both disclosed.",
+    "7/7 Checked and recorded automatically every day at 09:10 KST. Full log and rules in the link. Not investment advice — every figure is a virtual-ledger paper-trading record."
+  ].join("\n\n");
+}
+function buildShorts(){
+  var p = LOG.portfolio, b = LOG.benchmark.latest, m = LOG.meta;
+  if(state.lang==="ko"){
+    return [
+      "[60초 숏폼 스크립트 · Day "+m.day+"/100 · 세로 9:16]",
+      "",
+      "[0-5초 · 훅] 화면: 가상 총자산 카운터 20,036,360원",
+      "나레이션: \"실계좌 없이 2,000만 원. 100일 동안 매일 자동매매 기록을 다 공개합니다. 오늘은 Day "+m.day+"\"",
+      "",
+      "[5-20초 · 무슨 일이 있었나] 화면: 결정 로그 12-24 카드",
+      "나레이션: \"12월 24일, 코인을 ② 절충형으로 바꿨습니다. MA20을 뚫으면 30%만 먼저 삽니다. BTC·ETH 각 150만 원.\"",
+      "",
+      "[20-40초 · 솔직한 숫자] 화면: 자산 곡선 vs 벤치마크",
+      "나레이션: \"지금 총자산은 "+fmtInt(p.total)+"원, "+signPct(p.total_return_pct)+". 같은 기간 단순 보유는 "+signPct(b.benchmark_return_pct)+"로 우리가 뒤처집니다. 주식은 BEAR라 현금 100%니까요.\"",
+      "",
+      "[40-52초 · 다음 트리거] 화면: 규칙 카드",
+      "나레이션: \"코인은 MA60을 뚫으면 100%, MA20을 깨면 전량 청산. 주식은 KODEX200이 MA60 위면 50%부터.\"",
+      "",
+      "[52-60초 · CTA] 화면: 로그 페이지 링크",
+      "나레이션: \"전체 기록은 프로필 링크에. 투자 권유 아니고, 모의투자 기록입니다.\"",
+      "",
+      "#shorts #투자기록 #모의투자 #자동매매 #AI투자"
+    ].join("\n");
+  }
+  return [
+    "[60s shorts script · Day "+m.day+"/100 · vertical 9:16]",
+    "",
+    "[0-5s · Hook] Visual: paper total counter 20,036,360 KRW",
+    "VO: \"No real account, 20M KRW. For 100 days every automated trade record goes public. This is Day "+m.day+".\"",
+    "",
+    "[5-20s · What happened] Visual: 12-24 decision card",
+    "VO: \"On Dec 24 we switched crypto to ② Adjacent: buy only 30% when price closes above MA20. 1.5M KRW each in BTC and ETH.\"",
+    "",
+    "[20-40s · Honest numbers] Visual: equity curve vs benchmark",
+    "VO: \"Total is now "+fmtInt(p.total)+" KRW, "+signPct(p.total_return_pct)+". Simple buy & hold is "+signPct(b.benchmark_return_pct)+" — we're behind, because stock is BEAR and 100% cash.\"",
+    "",
+    "[40-52s · Next triggers] Visual: rules card",
+    "VO: \"Crypto adds to 100% above MA60 and exits fully below MA20. Stock goes to 50% once KODEX200 closes above MA60.\"",
+    "",
+    "[52-60s · CTA] Visual: log page link",
+    "VO: \"Full log in the link. Not investment advice — it's a paper-trading record.\"",
+    "",
+    "#shorts #papertrading #automatedtrading #transparentlog"
+  ].join("\n");
+}
+
+function renderFunnel(){
+  document.getElementById("funnelSec").innerHTML = ''+
+  '<div class="funnel">'+
+    '<span class="kicker">'+esc(T("secFunnelKicker"))+'</span>'+
+    '<h2 style="margin-top:6px">'+esc(T("secFunnelTitle"))+'</h2>'+
+    '<p class="f-sub">'+esc(T("secFunnelSub"))+'</p>'+
+    '<div class="funnel-steps">'+
+      '<div class="fstep"><span class="fnum">'+esc(T("fs1Num"))+'</span><h3>'+esc(T("fs1Title"))+'</h3><p>'+esc(T("fs1Desc"))+'</p><span class="fprice">'+esc(T("fs1Price"))+'</span></div>'+
+      '<div class="fstep"><span class="fnum">'+esc(T("fs2Num"))+'</span><h3>'+esc(T("fs2Title"))+'</h3><p>'+esc(T("fs2Desc"))+'</p><span class="fprice">'+esc(T("fs2Price"))+'</span></div>'+
+      '<div class="fstep"><span class="fnum">'+esc(T("fs3Num"))+'</span><h3>'+esc(T("fs3Title"))+'</h3><p>'+esc(T("fs3Desc"))+'</p><span class="fprice">'+esc(T("fs3Price"))+'</span></div>'+
+    '</div>'+
+    '<div class="draft-actions">'+
+      '<button class="btn btn-primary" type="button" data-draft="weekly">'+esc(T("draftWeekly"))+'</button>'+
+      '<button class="btn" type="button" data-draft="thread">'+esc(T("draftThread"))+'</button>'+
+      '<button class="btn" type="button" data-draft="shorts">'+esc(T("draftShorts"))+'</button>'+
+      '<span class="draft-note">'+esc(T("draftNote"))+'</span>'+
+    '</div>'+
+    '<div class="advice-banner">'+
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3 2.8 20h18.4L12 3Z" stroke="var(--amber)" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9.5v5" stroke="var(--amber)" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17" r="1.2" fill="var(--amber)"/></svg>'+
+      '<div><b>'+esc(T("adviceTitle"))+'</b><br>'+T("adviceText")+'</div>'+
+    '</div>'+
+  '</div>';
+}
+
+/* ============================ footer & chrome ============================ */
+function renderChrome(){
+  document.documentElement.lang = T("htmlLang");
+  document.documentElement.setAttribute("data-lang", state.lang);
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.title = T("docTitle");
+  document.getElementById("brandSub").textContent = T("brandSub");
+  document.getElementById("paperBadge").textContent = T("paperBadge");
+  document.getElementById("adviceBadge").textContent = T("adviceBadge");
+  document.getElementById("btnLang").textContent = T("langBtn");
+  document.getElementById("btnTheme").textContent = state.theme==="dark" ? "☀" : "☾";
+  var m = LOG.meta;
+  var srcs = m.sources.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join("");
+  document.getElementById("footBox").innerHTML = ''+
+    '<div><p>'+T("footLeft")+'</p><p class="muted" style="margin-top:8px">'+esc(T("footMeta"))+': '+esc(dateTime(m.generated_at))+' KST · '+esc(T("nextRun"))+'</p><p style="margin-top:8px">'+esc(T("footDisclaimer"))+'</p></div>'+
+    '<div><b>'+T("footRight")+'</b><ul class="src-list">'+srcs+'</ul>'+
+      (m.dashboard_url ? '<p style="margin-top:8px">'+esc(T("footDash"))+': <a href="'+esc(m.dashboard_url)+'" target="_blank" rel="noopener">'+esc(m.dashboard_url)+'</a></p>' : '')+
+    '</div>';
+}
+
+/* ============================ modal / clipboard ============================ */
+var modalCtx = { text:"", title:"" };
+function openDraft(kind){
+  var text, title;
+  if(kind==="weekly"){ text = buildWeeklyReport(); title = T("draftTitleWeekly"); }
+  else if(kind==="thread"){ text = buildThread(); title = T("draftTitleThread"); }
+  else { text = buildShorts(); title = T("draftTitleShorts"); }
+  modalCtx = { text:text, title:title };
+  document.getElementById("draftTitle").textContent = title;
+  document.getElementById("draftText").value = text;
+  var st = document.getElementById("draftStatus");
+  st.textContent = "";
+  document.getElementById("draftModal").hidden = false;
+  copyText(text, function(ok){ st.textContent = ok ? T("draftCopied") : T("draftCopyFail"); st.style.color = ok ? "var(--green)" : "var(--amber)"; });
+  try{ document.getElementById("draftText").focus({preventScroll:true}); }catch(e){}
+}
+function closeDraft(){ document.getElementById("draftModal").hidden = true; }
+function copyText(text, cb){
+  function fallback(){
+    var ta = document.getElementById("draftText");
+    var ok = false;
+    try{
+      ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length);
+      ok = document.execCommand("copy");
+    }catch(e){ ok = false; }
+    if(cb) cb(ok);
+  }
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ if(cb) cb(true); }, function(){ fallback(); });
+    } else { fallback(); }
+  }catch(e){ fallback(); }
+}
+
+/* ============================ render all ============================ */
+function renderAll(){
+  renderChrome();
+  renderHero();
+  renderSleeves();
+  renderChart();
+  renderLog();
+  renderTrades();
+  renderHoldings();
+  renderBacktest();
+  renderLessons();
+  renderFunnel();
+}
+
+/* ============================ events ============================ */
+document.getElementById("btnLang").addEventListener("click", function(){
+  state.lang = state.lang==="ko" ? "en" : "ko";
+  try{ localStorage.setItem("mirlog.lang", state.lang); }catch(e){}
+  renderAll();
+});
+document.getElementById("btnTheme").addEventListener("click", function(){
+  state.theme = state.theme==="dark" ? "light" : "dark";
+  try{ localStorage.setItem("mirlog.theme", state.theme); }catch(e){}
+  renderChrome();
+});
+document.addEventListener("click", function(ev){
+  var t = ev.target.closest ? ev.target.closest("[data-draft]") : null;
+  if(t){ openDraft(t.getAttribute("data-draft")); return; }
+  var tg = ev.target.closest ? ev.target.closest(".tgl") : null;
+  if(tg){ var k = tg.getAttribute("data-k"); state.series[k] = !state.series[k]; renderChart(); return; }
+  if(ev.target && ev.target.id==="draftClose") closeDraft();
+  if(ev.target && ev.target.id==="draftCloseX") closeDraft();
+  if(ev.target && ev.target.id==="draftCopyAgain"){
+    copyText(modalCtx.text, function(ok){ var st=document.getElementById("draftStatus"); st.textContent = ok ? T("draftCopied") : T("draftCopyFail"); });
+  }
+});
+document.getElementById("draftModal").addEventListener("click", function(ev){ if(ev.target === this) closeDraft(); });
+document.addEventListener("keydown", function(ev){ if(ev.key==="Escape") closeDraft(); });
+
+window.__MIRLOG__ = { state:state, LOG:LOG, buildWeeklyReport:buildWeeklyReport, buildThread:buildThread, buildShorts:buildShorts, renderAll:renderAll };
+renderAll();
+})();
+</script>
+</body>
+</html>

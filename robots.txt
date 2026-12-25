@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://poonggak0-ai.github.io/mir-100day-log/sitemap.xml

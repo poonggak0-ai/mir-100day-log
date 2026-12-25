@@ -1,0 +1,1367 @@
+{
+ "schema": "transparent-log/1.0",
+ "meta": {
+  "title": "100-Day AI Auto-Trading Transparent Log",
+  "title_ko": "AI 자동매매 100일 투명 검증 로그",
+  "start_date": "2026-12-19",
+  "end_date": "2027-03-28",
+  "as_of_date": "2026-12-25",
+  "day": 7,
+  "horizon_days": 100,
+  "days_left": 93,
+  "generated_at": "2026-12-25T09:18:20+09:00",
+  "last_run": "2026-12-25T09:18:03+09:00",
+  "bars": "국내주식 ≤ 2026-12-24 (마지막 처리봉 2026-12-24), 코인 ≤ 2026-12-24 (마지막 처리봉 2026-12-24)",
+  "paper_only": true,
+  "sources": [
+   "work/trading-sim/portfolio.json",
+   "work/trading-sim/trades.csv",
+   "work/trading-sim/paper_status.md",
+   "work/trading-sim/ghpages-dist/data.json",
+   "work/trading-sim/data/yahoo_069500.KS_1d.json",
+   "work/trading-sim/data/upbit_KRW-BTC_1d.json",
+   "work/trading-sim/data/upbit_KRW-ETH_1d.json"
+  ],
+  "dashboard_url": "https://poonggak0-ai.github.io/mir-trading-dashboard/"
+ },
+ "portfolio": {
+  "initial_krw": 20000000,
+  "total": 20036360,
+  "stock": 10000000,
+  "crypto": 10036360,
+  "stock_alloc": 10000000,
+  "crypto_alloc": 10000000,
+  "total_return_pct": 0.18,
+  "stock_return_pct": 0.0,
+  "crypto_return_pct": 0.36,
+  "peak": 20036359.83,
+  "drawdown_pct": 0.0,
+  "alert_7pct": false,
+  "trading_halted": false,
+  "last_run": "2026-12-25T09:18:03+09:00",
+  "last_processed": {
+   "stock": "2026-12-24",
+   "crypto": "2026-12-24"
+  },
+  "strategy_line": "주식 주간모멘텀(E)+강화방어③+급락가드 + 코인 절충형(MA20 30% 선진입 → MA60 100%·MA20 이탈 청산) (주식 1,000만 + 코인 1,000만 = 2,000만 원, 모의투자)"
+ },
+ "equity_history": [
+  {
+   "run_at": "2026-12-19T11:41:58+09:00",
+   "date": "2026-12-19",
+   "stock_bar": "2026-12-18",
+   "crypto_bar": "2026-12-18",
+   "total": 20000000,
+   "stock": 10000000,
+   "crypto": 10000000,
+   "peak": 20000000,
+   "drawdown_pct": 0.0
+  },
+  {
+   "run_at": "2026-12-20T09:11:48+09:00",
+   "date": "2026-12-20",
+   "stock_bar": "2026-12-18",
+   "crypto_bar": "2026-12-19",
+   "total": 20000000,
+   "stock": 10000000,
+   "crypto": 10000000,
+   "peak": 20000000,
+   "drawdown_pct": 0.0
+  },
+  {
+   "run_at": "2026-12-21T09:13:54+09:00",
+   "date": "2026-12-21",
+   "stock_bar": "2026-12-18",
+   "crypto_bar": "2026-12-20",
+   "total": 20000000,
+   "stock": 10000000,
+   "crypto": 10000000,
+   "peak": 20000000,
+   "drawdown_pct": 0.0
+  },
+  {
+   "run_at": "2026-12-22T09:14:58+09:00",
+   "date": "2026-12-22",
+   "stock_bar": "2026-12-21",
+   "crypto_bar": "2026-12-21",
+   "total": 20000000,
+   "stock": 10000000,
+   "crypto": 10000000,
+   "peak": 20000000,
+   "drawdown_pct": 0.0
+  },
+  {
+   "run_at": "2026-12-23T09:14:32+09:00",
+   "date": "2026-12-23",
+   "stock_bar": "2026-12-22",
+   "crypto_bar": "2026-12-22",
+   "total": 20000000,
+   "stock": 10000000,
+   "crypto": 10000000,
+   "peak": 20000000,
+   "drawdown_pct": 0.0
+  },
+  {
+   "run_at": "2026-12-24T09:15:49+09:00",
+   "date": "2026-12-24",
+   "stock_bar": "2026-12-23",
+   "crypto_bar": "2026-12-23",
+   "total": 19949329,
+   "stock": 10000000,
+   "crypto": 9949329,
+   "peak": 20000000,
+   "drawdown_pct": -0.25
+  },
+  {
+   "run_at": "2026-12-25T09:18:03+09:00",
+   "date": "2026-12-25",
+   "stock_bar": "2026-12-24",
+   "crypto_bar": "2026-12-24",
+   "total": 20036360,
+   "stock": 10000000,
+   "crypto": 10036360,
+   "peak": 20036360,
+   "drawdown_pct": 0.0
+  }
+ ],
+ "bars": [
+  {
+   "date": "2026-12-19",
+   "run_at": "2026-12-19T11:41:58+09:00",
+   "stock_bar": "2026-12-18",
+   "crypto_bar": "2026-12-18",
+   "kodex": {
+    "close": 80075.0,
+    "ma20": 79958,
+    "ma60": 88449,
+    "regime": "BEAR"
+   },
+   "btc": {
+    "close": 61971000.0,
+    "ma20": 66826900,
+    "ma60": 87018867,
+    "above20": false,
+    "above60": false
+   },
+   "eth": {
+    "close": 2053000.0,
+    "ma20": 2016450,
+    "ma60": 2528950,
+    "above20": true,
+    "above60": false
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "run_at": "2026-12-20T09:11:48+09:00",
+   "stock_bar": "2026-12-18",
+   "crypto_bar": "2026-12-19",
+   "kodex": {
+    "close": 80075.0,
+    "ma20": 79958,
+    "ma60": 88449,
+    "regime": "BEAR"
+   },
+   "btc": {
+    "close": 63903000.0,
+    "ma20": 65949050,
+    "ma60": 86244300,
+    "above20": false,
+    "above60": false
+   },
+   "eth": {
+    "close": 2123000.0,
+    "ma20": 2010200,
+    "ma60": 2510017,
+    "above20": true,
+    "above60": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "run_at": "2026-12-21T09:13:54+09:00",
+   "stock_bar": "2026-12-18",
+   "crypto_bar": "2026-12-20",
+   "kodex": {
+    "close": 80075.0,
+    "ma20": 79958,
+    "ma60": 88449,
+    "regime": "BEAR"
+   },
+   "btc": {
+    "close": 63099000.0,
+    "ma20": 65092250,
+    "ma60": 85429667,
+    "above20": false,
+    "above60": false
+   },
+   "eth": {
+    "close": 2092000.0,
+    "ma20": 2002700,
+    "ma60": 2490033,
+    "above20": true,
+    "above60": false
+   }
+  },
+  {
+   "date": "2026-12-22",
+   "run_at": "2026-12-22T09:14:58+09:00",
+   "stock_bar": "2026-12-21",
+   "crypto_bar": "2026-12-21",
+   "kodex": {
+    "close": 82410.0,
+    "ma20": 80390,
+    "ma60": 87958,
+    "regime": "BEAR"
+   },
+   "btc": {
+    "close": 61074000.0,
+    "ma20": 64130650,
+    "ma60": 84632517,
+    "above20": false,
+    "above60": false
+   },
+   "eth": {
+    "close": 2016000.0,
+    "ma20": 1991600,
+    "ma60": 2470367,
+    "above20": true,
+    "above60": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "run_at": "2026-12-23T09:14:32+09:00",
+   "stock_bar": "2026-12-22",
+   "crypto_bar": "2026-12-22",
+   "kodex": {
+    "close": 80160.0,
+    "ma20": 80466,
+    "ma60": 87408,
+    "regime": "BEAR"
+   },
+   "btc": {
+    "close": 64795000.0,
+    "ma20": 63392150,
+    "ma60": 83897783,
+    "above20": true,
+    "above60": false
+   },
+   "eth": {
+    "close": 2087000.0,
+    "ma20": 1984750,
+    "ma60": 2451783,
+    "above20": true,
+    "above60": false
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "run_at": "2026-12-24T09:15:49+09:00",
+   "stock_bar": "2026-12-23",
+   "crypto_bar": "2026-12-23",
+   "kodex": {
+    "close": 80785.0,
+    "ma20": 80848,
+    "ma60": 86929,
+    "regime": "BEAR"
+   },
+   "btc": {
+    "close": 63589000.0,
+    "ma20": 62975550,
+    "ma60": 83148983,
+    "above20": true,
+    "above60": false
+   },
+   "eth": {
+    "close": 2060000.0,
+    "ma20": 1978000,
+    "ma60": 2433333,
+    "above20": true,
+    "above60": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "run_at": "2026-12-25T09:18:03+09:00",
+   "stock_bar": "2026-12-24",
+   "crypto_bar": "2026-12-24",
+   "kodex": {
+    "close": 81495.0,
+    "ma20": 81253,
+    "ma60": 86454,
+    "regime": "BEAR"
+   },
+   "btc": {
+    "close": 66164000.0,
+    "ma20": 63139450,
+    "ma60": 82464883,
+    "above20": true,
+    "above60": false
+   },
+   "eth": {
+    "close": 2100000.0,
+    "ma20": 1985150,
+    "ma60": 2416350,
+    "above20": true,
+    "above60": false
+   }
+  }
+ ],
+ "benchmark": {
+  "start_bar": "2026-12-18",
+  "basis": {
+   "kodex200_close": 80075.0,
+   "btc_close": 61971000.0,
+   "eth_close": 2053000.0
+  },
+  "method": {
+   "ko": "같은 기간 단순 매수보유: KODEX200 50% + BTC 25% + ETH 25% (2026-12-18 종가에 매수해 각 기록 시점 봉 종가로 평가, 비용 미반영)",
+   "en": "Same-period buy & hold: 50% KODEX200 + 25% BTC + 25% ETH (bought at the 2026-12-18 close, marked at each recorded bar close, no costs)"
+  },
+  "series": [
+   {
+    "run_at": "2026-12-19T11:41:58+09:00",
+    "date": "2026-12-19",
+    "stock_bar": "2026-12-18",
+    "crypto_bar": "2026-12-18",
+    "benchmark_stock": 10000000,
+    "benchmark_crypto": 10000000,
+    "benchmark_total": 20000000,
+    "benchmark_return_pct": 0.0,
+    "strategy_total": 20000000,
+    "strategy_return_pct": 0.0,
+    "kodex_close": 80075.0,
+    "btc_close": 61971000.0,
+    "eth_close": 2053000.0
+   },
+   {
+    "run_at": "2026-12-20T09:11:48+09:00",
+    "date": "2026-12-20",
+    "stock_bar": "2026-12-18",
+    "crypto_bar": "2026-12-19",
+    "benchmark_stock": 10000000,
+    "benchmark_crypto": 10326362,
+    "benchmark_total": 20326362,
+    "benchmark_return_pct": 1.63,
+    "strategy_total": 20000000,
+    "strategy_return_pct": 0.0,
+    "kodex_close": 80075.0,
+    "btc_close": 63903000.0,
+    "eth_close": 2123000.0
+   },
+   {
+    "run_at": "2026-12-21T09:13:54+09:00",
+    "date": "2026-12-21",
+    "stock_bar": "2026-12-18",
+    "crypto_bar": "2026-12-20",
+    "benchmark_stock": 10000000,
+    "benchmark_crypto": 10185993,
+    "benchmark_total": 20185993,
+    "benchmark_return_pct": 0.93,
+    "strategy_total": 20000000,
+    "strategy_return_pct": 0.0,
+    "kodex_close": 80075.0,
+    "btc_close": 63099000.0,
+    "eth_close": 2092000.0
+   },
+   {
+    "run_at": "2026-12-22T09:14:58+09:00",
+    "date": "2026-12-22",
+    "stock_bar": "2026-12-21",
+    "crypto_bar": "2026-12-21",
+    "benchmark_stock": 10291602,
+    "benchmark_crypto": 9837515,
+    "benchmark_total": 20129117,
+    "benchmark_return_pct": 0.65,
+    "strategy_total": 20000000,
+    "strategy_return_pct": 0.0,
+    "kodex_close": 82410.0,
+    "btc_close": 61074000.0,
+    "eth_close": 2016000.0
+   },
+   {
+    "run_at": "2026-12-23T09:14:32+09:00",
+    "date": "2026-12-23",
+    "stock_bar": "2026-12-22",
+    "crypto_bar": "2026-12-22",
+    "benchmark_stock": 10010615,
+    "benchmark_crypto": 10310654,
+    "benchmark_total": 20321269,
+    "benchmark_return_pct": 1.61,
+    "strategy_total": 20000000,
+    "strategy_return_pct": 0.0,
+    "kodex_close": 80160.0,
+    "btc_close": 64795000.0,
+    "eth_close": 2087000.0
+   },
+   {
+    "run_at": "2026-12-24T09:15:49+09:00",
+    "date": "2026-12-24",
+    "stock_bar": "2026-12-23",
+    "crypto_bar": "2026-12-23",
+    "benchmark_stock": 10088667,
+    "benchmark_crypto": 10147593,
+    "benchmark_total": 20236260,
+    "benchmark_return_pct": 1.18,
+    "strategy_total": 19949329,
+    "strategy_return_pct": -0.25,
+    "kodex_close": 80785.0,
+    "btc_close": 63589000.0,
+    "eth_close": 2060000.0
+   },
+   {
+    "run_at": "2026-12-25T09:18:03+09:00",
+    "date": "2026-12-25",
+    "stock_bar": "2026-12-24",
+    "crypto_bar": "2026-12-24",
+    "benchmark_stock": 10177334,
+    "benchmark_crypto": 10452770,
+    "benchmark_total": 20630104,
+    "benchmark_return_pct": 3.15,
+    "strategy_total": 20036360,
+    "strategy_return_pct": 0.18,
+    "kodex_close": 81495.0,
+    "btc_close": 66164000.0,
+    "eth_close": 2100000.0
+   }
+  ],
+  "latest": {
+   "benchmark_stock": 10177334,
+   "benchmark_crypto": 10452770,
+   "benchmark_total": 20630104,
+   "benchmark_return_pct": 3.15,
+   "kodex200_return_pct": 1.77,
+   "btc_return_pct": 6.77,
+   "eth_return_pct": 2.29
+  }
+ },
+ "trades": [
+  {
+   "timestamp": "2026-12-24T09:15:49+09:00",
+   "bar_date": "2026-12-23",
+   "sleeve": "crypto",
+   "action": "BUY",
+   "symbol": "KRW-BTC",
+   "name": "비트코인",
+   "price": "64765000.0",
+   "qty": "0.0231375",
+   "amount_krw": "1500000.0",
+   "reason": "절충형 MA20 돌파 → 30% 선진입",
+   "pnl_krw": "",
+   "pnl_pct": "",
+   "equity_after_krw": ""
+  },
+  {
+   "timestamp": "2026-12-24T09:15:49+09:00",
+   "bar_date": "2026-12-23",
+   "sleeve": "crypto",
+   "action": "BUY",
+   "symbol": "KRW-ETH",
+   "name": "이더리움",
+   "price": "2088000.0",
+   "qty": "0.71756476",
+   "amount_krw": "1499775.0",
+   "reason": "절충형 MA20 돌파 → 30% 선진입",
+   "pnl_krw": "",
+   "pnl_pct": "",
+   "equity_after_krw": ""
+  }
+ ],
+ "trades_total": 2,
+ "holdings": {
+  "as_of": "2026-12-25",
+  "crypto": {
+   "equity": 10036360,
+   "cash": 7000225,
+   "invested_eval": 3036135,
+   "invested_cost": 2999775,
+   "unrealized_pnl": 36360,
+   "count": 2,
+   "items": [
+    {
+     "symbol": "KRW-BTC",
+     "name": "비트코인",
+     "short": "BTC",
+     "close": 66187000,
+     "prev_close": 66164000,
+     "change_pct": 0.035,
+     "ma20": 63480950,
+     "ma60": 81786150,
+     "ma200": 95625085,
+     "gap20_pct": 4.263,
+     "gap60_pct": -19.073,
+     "momentum_6m_pct": -40.37,
+     "status": "선진입 30%",
+     "target_weight_pct": 15.0,
+     "qty": 0.0231375,
+     "avg_price": 64829829.83,
+     "cost_krw": 1500000,
+     "entry_date": "2026-12-23",
+     "eval_krw": 1531402,
+     "pnl_krw": 31402,
+     "pnl_pct": 2.093,
+     "weight_pct": 15.26
+    },
+    {
+     "symbol": "KRW-ETH",
+     "name": "이더리움",
+     "short": "ETH",
+     "close": 2097000,
+     "prev_close": 2100000,
+     "change_pct": -0.143,
+     "ma20": 1998350,
+     "ma60": 2399633,
+     "ma200": 2839060,
+     "gap20_pct": 4.937,
+     "gap60_pct": -12.612,
+     "momentum_6m_pct": -39.59,
+     "status": "선진입 30%",
+     "target_weight_pct": 15.0,
+     "qty": 0.71756476,
+     "avg_price": 2090090.09,
+     "cost_krw": 1499775,
+     "entry_date": "2026-12-23",
+     "eval_krw": 1504733,
+     "pnl_krw": 4958,
+     "pnl_pct": 0.331,
+     "weight_pct": 14.99
+    }
+   ]
+  },
+  "stock": {
+   "equity": 10000000,
+   "cash": 10000000,
+   "count": 0,
+   "watch": [
+    {
+     "symbol": "069500.KS",
+     "name": "KODEX 200",
+     "short": "KODEX 200",
+     "close": 81495,
+     "change_pct": 0.879,
+     "ma20": 81253,
+     "ma60": 86454,
+     "ma200": 101795,
+     "momentum_6m_pct": -39.42,
+     "above_ma20": true,
+     "above_ma60": false,
+     "above_ma200": false,
+     "status": "관찰 대기",
+     "role": "시장 기준"
+    },
+    {
+     "symbol": "005380.KS",
+     "name": "현대차",
+     "short": "현대차",
+     "close": 326500,
+     "change_pct": 3.16,
+     "ma20": 281650,
+     "ma60": 289508,
+     "ma200": 433872,
+     "momentum_6m_pct": -33.03,
+     "above_ma20": true,
+     "above_ma60": true,
+     "above_ma200": false,
+     "status": "관찰 대기",
+     "role": null
+    },
+    {
+     "symbol": "066570.KS",
+     "name": "LG전자",
+     "short": "LG전자",
+     "close": 177800,
+     "change_pct": 5.519,
+     "ma20": 156530,
+     "ma60": 158420,
+     "ma200": 173878,
+     "momentum_6m_pct": -8.02,
+     "above_ma20": true,
+     "above_ma60": true,
+     "above_ma200": true,
+     "status": "관찰 대기",
+     "role": null
+    },
+    {
+     "symbol": "229200.KS",
+     "name": "KODEX 코스닥150",
+     "short": "KODEX 코스닥150",
+     "close": 11690,
+     "change_pct": -0.553,
+     "ma20": 11881,
+     "ma60": 12232,
+     "ma200": 15317,
+     "momentum_6m_pct": -29.68,
+     "above_ma20": false,
+     "above_ma60": false,
+     "above_ma200": false,
+     "status": "관찰 대기",
+     "role": null
+    },
+    {
+     "symbol": "105560.KS",
+     "name": "KB금융",
+     "short": "KB금융",
+     "close": 143500,
+     "change_pct": 0.561,
+     "ma20": 144930,
+     "ma60": 152620,
+     "ma200": 159392,
+     "momentum_6m_pct": -9.46,
+     "above_ma20": false,
+     "above_ma60": false,
+     "above_ma200": false,
+     "status": "관찰 대기",
+     "role": null
+    },
+    {
+     "symbol": "035420.KS",
+     "name": "NAVER",
+     "short": "NAVER",
+     "close": 158500,
+     "change_pct": 1.084,
+     "ma20": 159630,
+     "ma60": 171277,
+     "ma200": 200142,
+     "momentum_6m_pct": -19.71,
+     "above_ma20": false,
+     "above_ma60": false,
+     "above_ma200": false,
+     "status": "관찰 대기",
+     "role": null
+    },
+    {
+     "symbol": "000660.KS",
+     "name": "SK하이닉스",
+     "short": "SK하이닉스",
+     "close": 1178000,
+     "change_pct": 0.085,
+     "ma20": 1220450,
+     "ma60": 1301983,
+     "ma200": 1563540,
+     "momentum_6m_pct": -53.98,
+     "above_ma20": false,
+     "above_ma60": false,
+     "above_ma200": false,
+     "status": "관찰 대기",
+     "role": null
+    },
+    {
+     "symbol": "005930.KS",
+     "name": "삼성전자",
+     "short": "삼성전자",
+     "close": 183700,
+     "change_pct": 1.604,
+     "ma20": 183715,
+     "ma60": 206508,
+     "ma200": 242150,
+     "momentum_6m_pct": -41.59,
+     "above_ma20": false,
+     "above_ma60": false,
+     "above_ma200": false,
+     "status": "관찰 대기",
+     "role": null
+    }
+   ]
+  }
+ },
+ "strategy_state": {
+  "stock": {
+   "regime": "BEAR",
+   "kodex_close": "81,495원",
+   "kodex_ma20": "81,253원",
+   "kodex_ma60": "86,454원",
+   "regime_desc": "하락 국면: 투자한도 0% (전액 현금 — 신규 매수 없음)",
+   "defense_mode": "NORMAL",
+   "sleeve_dd_pct": "+0.00%",
+   "guard": "꺼짐",
+   "guard_5d": "+1.59%",
+   "guard_desc": "KODEX200 최근 5거래일 +1.59% — -4% 이하이면 투자한도 0%, 회복 시 재편입",
+   "cap": "0%",
+   "cap_extra": "다음 정기 리밸런싱까지 1거래일",
+   "position_count": 0,
+   "cash": "10,000,000원",
+   "equity": "10,000,000원",
+   "pending": "매도 없음 / 매수 없음",
+   "signal_summary": "예약 주문 없음 — 현재 보유 상태 유지 (전액 현금 대기).",
+   "rules": "유니버스 8종(KODEX200·KODEX코스닥150 ETF + 삼성전자·SK하이닉스·현대차·NAVER·LG전자·KB금융) · 시장 국면(KODEX200 종가>MA20>MA60 BULL 100% / 종가>MA60 SIDE 50% / 그 외 BEAR 0%) · 5거래일마다(주 1회) 6개월(120거래일) 모멘텀 상위 3종목 균등 리밸런싱(종가>MA200 & 모멘텀>0) · 내장 방어 -5% DEFENSIVE(투자한도 절반) / -10% HALT(전액 현금 + 5거래일 쿨다운) / 외곽 -15% 20거래일 · 단기 급락 가드 KODEX200 최근 5거래일 -4% 이하 → 투자한도 0%(회복 시 재편입) · 비용 매수 0.015% · 매도 ETF 0.015% / 개별주 0.215% · 1주 단위 정수 매매"
+  },
+  "crypto": {
+   "btc_close": "66,164,000원",
+   "btc_state_line": "BTC MA20 위·MA60 아래(상태 선진입 30%), ETH MA20 위·MA60 아래(상태 선진입 30%)",
+   "cap": "30%",
+   "positions": "비트코인 0.02313750개 (평가 1,530,869원, 평균단가 64,829,829.8298원, 비중 15.3%, 진입일 2026-12-23), 이더리움 0.71756476개 (평가 1,506,886원, 평균단가 2,090,090.0901원, 비중 15.0%, 진입일 2026-12-23)",
+   "cash": "7,000,225원",
+   "equity": "10,037,980원",
+   "position_count": 2,
+   "pending": "매도 없음 / 매수 없음",
+   "signal_summary": "예약 주문 없음 — 현재 보유 상태 유지 (종가가 MA20 위면 유지, MA60 상향 시 100% 추가, MA20 하향 이탈 시 청산).",
+   "rules": "코인 규칙(② 절충형): 유니버스 KRW-BTC·KRW-ETH(동일 슬롯 각 50%) · 종가가 MA20 상향 돌파(전일 종가≤전일 MA20, 오늘 종가>오늘 MA20) 시 종가>MA60이면 슬롯 100%(슬리브 50%) / 아니면 슬롯의 30%(슬리브 15%) 선진입 · 선진입 후 종가>MA60이면 슬롯 100%까지 추가 진입 · 종가<MA20 하향 이탈 시 다음 시가 전량 청산 · 목표 비중=목표가중×시가 평가총자산으로 맞춤 · 비용 편도 0.10%(수수료 0.05%+슬리피지 0.05%) · 손절·ATR·국면 한도·쿨다운 없음 · 백테스트 `strategy_compare_5types.md` 코인 ② 절충형(MA20 선진입 30%)와 동일 규칙",
+   "strategy_line": "② 절충형 (MA20 조기 분할 진입 · 선진입 30%) — 2026-12-24 교체 (유니버스 BTC·ETH, 동일 슬롯 각 50% · 종가 신호 → 다음 처리봉 시가 집행 · 편도 비용 0.10%)"
+  }
+ },
+ "backtest": {
+  "title": "주식·코인 6가지 전략 비교 백테스트",
+  "period": "2022-01-04 ~ 2026-12-18",
+  "initial_krw": 10000000,
+  "generated_at": "2026-12-23 23:23:10",
+  "stock": [
+   {
+    "rank": 1,
+    "id": "S0",
+    "label": "① 현행 모의투자 보수형",
+    "variant": "현행 운용 규칙 그대로",
+    "final_krw": 31550612,
+    "total_return_pct": 215.51,
+    "cagr_pct": 26.09,
+    "mdd_pct": -23.3,
+    "sharpe": 1.22,
+    "win_rate_pct": 58.3,
+    "trades": 168,
+    "applied": true
+   },
+   {
+    "rank": 2,
+    "id": "S5",
+    "label": "⑥ 최적 혼합형 (Hybrid)",
+    "variant": "① 현행 보수형 80% + ③ 역추세·눌림목 20%",
+    "final_krw": 27687158,
+    "total_return_pct": 176.87,
+    "cagr_pct": 22.81,
+    "mdd_pct": -22.1,
+    "sharpe": 1.22,
+    "win_rate_pct": 57.5,
+    "trades": 190,
+    "applied": false
+   },
+   {
+    "rank": 3,
+    "id": "S4",
+    "label": "⑤ 정액 적립식 (DCA)",
+    "variant": "매주 적립",
+    "final_krw": 20968148,
+    "total_return_pct": 109.68,
+    "cagr_pct": 21.01,
+    "mdd_pct": -51.11,
+    "sharpe": 0.76,
+    "win_rate_pct": 59.1,
+    "trades": 0,
+    "applied": false
+   },
+   {
+    "rank": 4,
+    "id": "S1",
+    "label": "② 절충형 (MA20 조기 분할 진입)",
+    "variant": "MA20선진입 30%",
+    "final_krw": 16613924,
+    "total_return_pct": 66.14,
+    "cagr_pct": 10.79,
+    "mdd_pct": -30.4,
+    "sharpe": 0.68,
+    "win_rate_pct": 27.0,
+    "trades": 556,
+    "applied": false
+   },
+   {
+    "rank": 5,
+    "id": "S2",
+    "label": "③ 역추세·눌림목 (RSI·볼린저)",
+    "variant": "RSI≤30/익절≥55/손절-5%",
+    "final_krw": 12233342,
+    "total_return_pct": 22.33,
+    "cagr_pct": 4.15,
+    "mdd_pct": -13.02,
+    "sharpe": 0.55,
+    "win_rate_pct": 55.7,
+    "trades": 280,
+    "applied": false
+   },
+   {
+    "rank": 6,
+    "id": "S3",
+    "label": "④ 단기 스윙·변동성 돌파 (K=0.5)",
+    "variant": "K=0.5 · 2일 보유",
+    "final_krw": 11989524,
+    "total_return_pct": 19.9,
+    "cagr_pct": 3.73,
+    "mdd_pct": -30.9,
+    "sharpe": 0.31,
+    "win_rate_pct": 49.2,
+    "trades": 2886,
+    "applied": false
+   }
+  ],
+  "crypto": [
+   {
+    "rank": 1,
+    "id": "S5",
+    "label": "⑥ 최적 혼합형 (Hybrid)",
+    "variant": "② 절충형 70% + ① 현행 보수형 30%",
+    "final_krw": 24814021,
+    "total_return_pct": 148.14,
+    "cagr_pct": 20.13,
+    "mdd_pct": -23.73,
+    "sharpe": 0.95,
+    "win_rate_pct": 32.5,
+    "trades": 179,
+    "applied": false
+   },
+   {
+    "rank": 2,
+    "id": "S1",
+    "label": "② 절충형 (MA20 조기 분할 진입)",
+    "variant": "MA20선진입 30%",
+    "final_krw": 29369569,
+    "total_return_pct": 193.7,
+    "cagr_pct": 24.28,
+    "mdd_pct": -30.11,
+    "sharpe": 0.94,
+    "win_rate_pct": 23.2,
+    "trades": 168,
+    "applied": true
+   },
+   {
+    "rank": 3,
+    "id": "S0",
+    "label": "① 현행 모의투자 보수형",
+    "variant": "현행 운용 규칙 그대로",
+    "final_krw": 14184410,
+    "total_return_pct": 41.84,
+    "cagr_pct": 7.31,
+    "mdd_pct": -14.07,
+    "sharpe": 0.88,
+    "win_rate_pct": 50.5,
+    "trades": 204,
+    "applied": false
+   },
+   {
+    "rank": 4,
+    "id": "S3",
+    "label": "④ 단기 스윙·변동성 돌파 (K=0.5)",
+    "variant": "K=0.5 · 3일 보유",
+    "final_krw": 17195913,
+    "total_return_pct": 71.96,
+    "cagr_pct": 11.56,
+    "mdd_pct": -35.28,
+    "sharpe": 0.49,
+    "win_rate_pct": 44.0,
+    "trades": 823,
+    "applied": false
+   },
+   {
+    "rank": 5,
+    "id": "S4",
+    "label": "⑤ 정액 적립식 (DCA)",
+    "variant": "매주 적립",
+    "final_krw": 8780502,
+    "total_return_pct": -12.19,
+    "cagr_pct": -4.69,
+    "mdd_pct": -68.95,
+    "sharpe": 0.14,
+    "win_rate_pct": 26.4,
+    "trades": 0,
+    "applied": false
+   },
+   {
+    "rank": 6,
+    "id": "S2",
+    "label": "③ 역추세·눌림목 (RSI·볼린저)",
+    "variant": "RSI≤30/익절≥55/손절-5%",
+    "final_krw": 3438759,
+    "total_return_pct": -65.61,
+    "cagr_pct": -19.38,
+    "mdd_pct": -66.83,
+    "sharpe": -0.92,
+    "win_rate_pct": 27.3,
+    "trades": 183,
+    "applied": false
+   }
+  ]
+ },
+ "decision_log": [
+  {
+   "date": "2026-12-19",
+   "day": 1,
+   "run_at": "2026-12-19T11:41:58+09:00",
+   "tag": "SETUP",
+   "title": {
+    "ko": "가상 원장 v3 가동 — 주식 ① 보수형 1,000만 + 코인 1,000만",
+    "en": "Paper ledger v3 live — Stock ① Conservative 10M + Crypto 10M"
+   },
+   "body": {
+    "ko": "실계좌·API 키·실주문 없이 공개 시세(Yahoo Finance 공개 일봉 · Upbit 공개 API)와 가상 원장만으로 100일 투명 기록을 시작했다. 주식은 ① 현행 보수형(주간 모멘텀 E + 강화방어③ + 단기 급락 가드), 코인은 하이브리드로 출발했다(2026-12-24 ② 절충형으로 교체).",
+    "en": "With no real account, API key, or live order, the 100-day transparent log begins with public market data (Yahoo Finance daily bars, Upbit public API) and a virtual ledger only. Stock uses ① Conservative (weekly momentum E + reinforced defense ③ + crash guard); crypto started with a hybrid (switched to ② Adjacent on 2026-12-24)."
+   },
+   "rule": {
+    "ko": "초기 자본 20,000,000원 · 주식 10,000,000원 + 코인 10,000,000원",
+    "en": "Initial capital 20,000,000 KRW · Stock 10,000,000 + Crypto 10,000,000"
+   },
+   "result": {
+    "ko": "가상 총자산 20,000,000원 · Day 1 시작",
+    "en": "Paper total 20,000,000 KRW · Day 1"
+   },
+   "metrics": {
+    "total": 20000000,
+    "stock": 10000000,
+    "crypto": 10000000
+   },
+   "ind": {
+    "date": "2026-12-19",
+    "run_at": "2026-12-19T11:41:58+09:00",
+    "stock_bar": "2026-12-18",
+    "crypto_bar": "2026-12-18",
+    "kodex": {
+     "close": 80075.0,
+     "ma20": 79958,
+     "ma60": 88449,
+     "regime": "BEAR"
+    },
+    "btc": {
+     "close": 61971000.0,
+     "ma20": 66826900,
+     "ma60": 87018867,
+     "above20": false,
+     "above60": false
+    },
+    "eth": {
+     "close": 2053000.0,
+     "ma20": 2016450,
+     "ma60": 2528950,
+     "above20": true,
+     "above60": false
+    }
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "day": 2,
+   "run_at": "2026-12-20T09:11:48+09:00",
+   "tag": "HOLD",
+   "title": {
+    "ko": "주말 점검 — 주식 휴장, 코인 새 일봉만 반영 · 신규 체결 없음",
+    "en": "Weekend check — stock market closed, only new crypto daily bar · no fills"
+   },
+   "body": {
+    "ko": "주식은 12-18 봉 그대로(KODEX200 80,075원 < MA60 88,449원 → BEAR, 투자한도 0%). 코인은 12-19 일봉을 반영했지만 신규 체결 없이 전액 현금을 유지했다.",
+    "en": "Stock stayed on the 12-18 bar (KODEX200 80,075 < MA60 88,449 → BEAR, 0% cap). Crypto read the 12-19 bar but made no fill, staying 100% cash."
+   },
+   "rule": {
+    "ko": "주식: KODEX200 종가 < MA60 → BEAR(현금 100%) · 코인: 진입 신호 없음",
+    "en": "Stock: KODEX200 close < MA60 → BEAR (100% cash) · Crypto: no entry signal"
+   },
+   "result": {
+    "ko": "체결 0건 · 총자산 20,000,000원 (변동 없음)",
+    "en": "0 fills · total 20,000,000 KRW (unchanged)"
+   },
+   "metrics": {
+    "total": 20000000,
+    "stock": 10000000,
+    "crypto": 10000000
+   },
+   "ind": {
+    "date": "2026-12-20",
+    "run_at": "2026-12-20T09:11:48+09:00",
+    "stock_bar": "2026-12-18",
+    "crypto_bar": "2026-12-19",
+    "kodex": {
+     "close": 80075.0,
+     "ma20": 79958,
+     "ma60": 88449,
+     "regime": "BEAR"
+    },
+    "btc": {
+     "close": 63903000.0,
+     "ma20": 65949050,
+     "ma60": 86244300,
+     "above20": false,
+     "above60": false
+    },
+    "eth": {
+     "close": 2123000.0,
+     "ma20": 2010200,
+     "ma60": 2510017,
+     "above20": true,
+     "above60": false
+    }
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "day": 3,
+   "run_at": "2026-12-21T09:13:54+09:00",
+   "tag": "HOLD",
+   "title": {
+    "ko": "월요일 장 시작 전 점검 — 변동 없음",
+    "en": "Pre-open Monday check — no change"
+   },
+   "body": {
+    "ko": "주식은 12-18 봉 유지(장 시작 전), 코인은 12-20 일봉 반영. 신규 체결 없음.",
+    "en": "Stock stayed on the 12-18 bar (before the open); crypto read the 12-20 bar. No new fills."
+   },
+   "rule": {
+    "ko": "주식 BEAR(투자한도 0%) · 코인 진입 신호 없음",
+    "en": "Stock BEAR (0% cap) · Crypto: no entry signal"
+   },
+   "result": {
+    "ko": "체결 0건 · 총자산 20,000,000원",
+    "en": "0 fills · total 20,000,000 KRW"
+   },
+   "metrics": {
+    "total": 20000000,
+    "stock": 10000000,
+    "crypto": 10000000
+   },
+   "ind": {
+    "date": "2026-12-21",
+    "run_at": "2026-12-21T09:13:54+09:00",
+    "stock_bar": "2026-12-18",
+    "crypto_bar": "2026-12-20",
+    "kodex": {
+     "close": 80075.0,
+     "ma20": 79958,
+     "ma60": 88449,
+     "regime": "BEAR"
+    },
+    "btc": {
+     "close": 63099000.0,
+     "ma20": 65092250,
+     "ma60": 85429667,
+     "above20": false,
+     "above60": false
+    },
+    "eth": {
+     "close": 2092000.0,
+     "ma20": 2002700,
+     "ma60": 2490033,
+     "above20": true,
+     "above60": false
+    }
+   }
+  },
+  {
+   "date": "2026-12-22",
+   "day": 4,
+   "run_at": "2026-12-22T09:14:58+09:00",
+   "tag": "HOLD",
+   "title": {
+    "ko": "주식 BEAR 지속 · 코인 · 전액 현금 유지",
+    "en": "Stock stays BEAR · Crypto stays 100% cash"
+   },
+   "body": {
+    "ko": "KODEX200 12-21 종가 82,410원 < MA60 87,958원 → BEAR(투자한도 0%, 전액 현금). 코인은 12-21 일봉(BTC 61,074,000원) 기준 진입 신호 없음.",
+    "en": "KODEX200 12-21 close 82,410 < MA60 87,958 → BEAR (0% cap, 100% cash). Crypto saw the 12-21 bar (BTC 61,074,000) with no entry signal."
+   },
+   "rule": {
+    "ko": "KODEX200 종가>MA20>MA60 BULL 100% / 종가>MA60 SIDE 50% / 그 외 BEAR 0%",
+    "en": "KODEX200 close>MA20>MA60 BULL 100% / close>MA60 SIDE 50% / else BEAR 0%"
+   },
+   "result": {
+    "ko": "체결 0건 · 총자산 20,000,000원",
+    "en": "0 fills · total 20,000,000 KRW"
+   },
+   "metrics": {
+    "total": 20000000,
+    "stock": 10000000,
+    "crypto": 10000000
+   },
+   "ind": {
+    "date": "2026-12-22",
+    "run_at": "2026-12-22T09:14:58+09:00",
+    "stock_bar": "2026-12-21",
+    "crypto_bar": "2026-12-21",
+    "kodex": {
+     "close": 82410.0,
+     "ma20": 80390,
+     "ma60": 87958,
+     "regime": "BEAR"
+    },
+    "btc": {
+     "close": 61074000.0,
+     "ma20": 64130650,
+     "ma60": 84632517,
+     "above20": false,
+     "above60": false
+    },
+    "eth": {
+     "close": 2016000.0,
+     "ma20": 1991600,
+     "ma60": 2470367,
+     "above20": true,
+     "above60": false
+    }
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "day": 5,
+   "run_at": "2026-12-23T09:14:32+09:00",
+   "tag": "SIGNAL",
+   "title": {
+    "ko": "주식 BEAR · BTC가 12-22 종가에서 MA20 상향 돌파",
+    "en": "Stock BEAR · BTC closed 12-22 above its MA20"
+   },
+   "body": {
+    "ko": "주식: KODEX200 12-22 종가 80,160원 < MA60 87,408원 → BEAR, 현금 유지. 코인: BTC 12-22 종가 64,795,000원이 MA20 63,392,150원을 상회(전일 12-21 종가 61,074,000원 < MA20 64,130,650원). ETH 12-22 종가 2,087,000원 > MA20 1,984,750원.",
+    "en": "Stock: KODEX200 12-22 close 80,160 < MA60 87,408 → BEAR, stays in cash. Crypto: BTC 12-22 close 64,795,000 rose above MA20 63,392,150 (prior close 61,074,000 < prior MA20 64,130,650). ETH 12-22 close 2,087,000 > MA20 1,984,750."
+   },
+   "rule": {
+    "ko": "② 절충형(2026-12-24 전환): 종가가 MA20 상향 돌파 시 슬롯 30%(슬리브 15%) 선진입 · 종가>MA60이면 슬롯 100%",
+    "en": "② Adjacent (switched 2026-12-24): on close crossing above MA20, enter 30% of slot (15% of sleeve) · if close > MA60, 100% of slot"
+   },
+   "result": {
+    "ko": "체결 0건 · 총자산 20,000,000원 · 다음 처리봉 시가 집행 대기",
+    "en": "0 fills · total 20,000,000 KRW · queued for next bar open"
+   },
+   "metrics": {
+    "total": 20000000,
+    "stock": 10000000,
+    "crypto": 10000000
+   },
+   "ind": {
+    "date": "2026-12-23",
+    "run_at": "2026-12-23T09:14:32+09:00",
+    "stock_bar": "2026-12-22",
+    "crypto_bar": "2026-12-22",
+    "kodex": {
+     "close": 80160.0,
+     "ma20": 80466,
+     "ma60": 87408,
+     "regime": "BEAR"
+    },
+    "btc": {
+     "close": 64795000.0,
+     "ma20": 63392150,
+     "ma60": 83897783,
+     "above20": true,
+     "above60": false
+    },
+    "eth": {
+     "close": 2087000.0,
+     "ma20": 1984750,
+     "ma60": 2451783,
+     "above20": true,
+     "above60": false
+    }
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "day": 6,
+   "run_at": "2026-12-24T05:22:00+09:00",
+   "tag": "STRATEGY",
+   "title": {
+    "ko": "코인 전략 교체 — 하이브리드 → ② 절충형(MA20 30% 선진입)",
+    "en": "Crypto strategy switched — Hybrid → ② Adjacent (30% advance entry on MA20)"
+   },
+   "body": {
+    "ko": "사용자 결정(2026-12-24 05:22)으로 코인 슬리브를 ② 절충형으로 교체했다. 5년 백테스트(2022-01-04~2026-12-18, 초기 1,000만 원)에서 ② 절충형이 코인 6개 전략 중 수익 1위(+193.70%, CAGR +24.28%, MDD -30.11%)였고, 승률은 23.2%로 낮지만 추세 구간 이익이 손실을 크게 덮는 구조다. 위험조정(샤프 0.94)은 ⑥ 혼합형(+148.14%, MDD -23.73%)이 우위 — 이 트레이드오프도 그대로 공개한다.",
+    "en": "By the user's decision (2026-12-24 05:22) the crypto sleeve switched to ② Adjacent. In the 5-year backtest (2022-01-04–2026-12-18, 10M KRW each), ② Adjacent ranked #1 by return among six crypto strategies (+193.70%, CAGR +24.28%, MDD -30.11%); win rate is only 23.2% because a few trend runs outweigh many small losses. Risk-adjusted (Sharpe 0.94), ⑥ Hybrid (+148.14%, MDD -23.73%) was better — that trade-off is disclosed as-is."
+   },
+   "rule": {
+    "ko": "② 절충형(BTC·ETH 각 슬롯 50%): MA20 상향 돌파 30% 선진입 → MA60 상향 시 100% → MA20 하향 이탈 시 전량 청산 · 편도 비용 0.10% · 손절·ATR·쿨다운 없음",
+    "en": "② Adjacent (BTC·ETH slots 50% each): 30% advance entry on MA20 up-cross → 100% above MA60 → full exit on MA20 down-cross · 0.10% one-way cost · no stop-loss/ATR/cooldown"
+   },
+   "result": {
+    "ko": "전략 교체 완료 · 주식 ① 보수형은 유지",
+    "en": "Switch complete · Stock ① Conservative unchanged"
+   },
+   "metrics": {
+    "total": 20000000,
+    "stock": 10000000,
+    "crypto": 10000000
+   },
+   "ind": null
+  },
+  {
+   "date": "2026-12-24",
+   "day": 6,
+   "run_at": "2026-12-24T09:15:49+09:00",
+   "tag": "BUY",
+   "title": {
+    "ko": "첫 모의 매수 체결 — BTC·ETH 30% 선진입 (각 150만 원)",
+    "en": "First paper fills — BTC & ETH 30% advance entry (1.5M KRW each)"
+   },
+   "body": {
+    "ko": "② 절충형 첫 집행으로 BTC 0.0231375개를 64,765,000원(12-23 봉 시가)에 1,500,000원, ETH 0.71756476개를 2,088,000원에 1,499,775원 매수했다. 합산 투입 2,999,775원 · 수수료 2,999.775원(편도 0.10%). 주식은 BEAR로 현금 1,000만 원 유지. 평가 총자산 19,949,329원(-0.25%), 코인 슬리브 9,949,329원(-0.51%).",
+    "en": "On the first ② Adjacent execution, bought 0.0231375 BTC at 64,765,000 KRW (12-23 bar open) for 1,500,000 and 0.71756476 ETH at 2,088,000 KRW for 1,499,775. Total deployed 2,999,775 · fees 2,999.775 (0.10% one-way). Stock stayed in BEAR cash (10M). Marked total 19,949,329 KRW (-0.25%), crypto sleeve 9,949,329 KRW (-0.51%)."
+   },
+   "rule": {
+    "ko": "종가 신호(MA20 돌파) → 다음 처리봉 시가 집행 · 목표 비중 = 목표가중 × 시가 평가총자산",
+    "en": "Close signal (MA20 breakout) → filled at the next processed bar's open · target weight = target share × marked equity at open"
+   },
+   "result": {
+    "ko": "체결 2건(BUY) · 총자산 19,949,329원 · 주식 BEAR(현금)",
+    "en": "2 fills (BUY) · total 19,949,329 KRW · Stock BEAR (cash)"
+   },
+   "metrics": {
+    "total": 19949329,
+    "stock": 10000000,
+    "crypto": 9949329
+   },
+   "ind": {
+    "date": "2026-12-24",
+    "run_at": "2026-12-24T09:15:49+09:00",
+    "stock_bar": "2026-12-23",
+    "crypto_bar": "2026-12-23",
+    "kodex": {
+     "close": 80785.0,
+     "ma20": 80848,
+     "ma60": 86929,
+     "regime": "BEAR"
+    },
+    "btc": {
+     "close": 63589000.0,
+     "ma20": 62975550,
+     "ma60": 83148983,
+     "above20": true,
+     "above60": false
+    },
+    "eth": {
+     "close": 2060000.0,
+     "ma20": 1978000,
+     "ma60": 2433333,
+     "above20": true,
+     "above60": false
+    }
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "day": 7,
+   "run_at": "2026-12-25T09:18:03+09:00",
+   "tag": "HOLD",
+   "title": {
+    "ko": "보유 유지 — BTC·ETH 모두 '선진입 30%' 상태, 신고점 갱신",
+    "en": "Hold — BTC & ETH both in '30% advance entry', new high"
+   },
+   "body": {
+    "ko": "BTC 종가 66,164,000원(MA20 63,139,450원 대비 +4.79%, MA60 82,464,883원 대비 -19.77%), ETH 종가 2,100,000원(MA20 1,985,150원 대비 +5.79%, MA60 2,416,350원 대비 -13.09%). 둘 다 MA20 위·MA60 아래로 추가 매수·매도 없음. 평가손익 BTC +31,402원(+2.093%), ETH +4,958원(+0.331%). 합산 가상 총자산 20,036,360원(+0.18%), 코인 +0.36%, 주식 0.00% — 신고점 갱신.",
+    "en": "BTC close 66,164,000 (+4.79% vs MA20 63,139,450, -19.77% vs MA60 82,464,883), ETH close 2,100,000 (+5.79% vs MA20 1,985,150, -13.09% vs MA60 2,416,350). Both above MA20 and below MA60, so no additional buys or sells. Unrealized P&L: BTC +31,402 KRW (+2.093%), ETH +4,958 KRW (+0.331%). Combined paper total 20,036,360 KRW (+0.18%), crypto +0.36%, stock 0.00% — a new high."
+   },
+   "rule": {
+    "ko": "종가가 MA20 위면 유지 · MA60 상향 시 100% 추가 진입 · MA20 하향 이탈 시 다음 시가 전량 청산",
+    "en": "Hold while close > MA20 · add to 100% above MA60 · full exit at next open if close falls below MA20"
+   },
+   "result": {
+    "ko": "체결 0건 · 총자산 20,036,360원 (+0.18%) · 고점 대비 0.00% · -7% 경보 OFF",
+    "en": "0 fills · total 20,036,360 KRW (+0.18%) · drawdown from peak 0.00% · -7% alert OFF"
+   },
+   "metrics": {
+    "total": 20036360,
+    "stock": 10000000,
+    "crypto": 10036360
+   },
+   "ind": {
+    "date": "2026-12-25",
+    "run_at": "2026-12-25T09:18:03+09:00",
+    "stock_bar": "2026-12-24",
+    "crypto_bar": "2026-12-24",
+    "kodex": {
+     "close": 81495.0,
+     "ma20": 81253,
+     "ma60": 86454,
+     "regime": "BEAR"
+    },
+    "btc": {
+     "close": 66164000.0,
+     "ma20": 63139450,
+     "ma60": 82464883,
+     "above20": true,
+     "above60": false
+    },
+    "eth": {
+     "close": 2100000.0,
+     "ma20": 1985150,
+     "ma60": 2416350,
+     "above20": true,
+     "above60": false
+    }
+   }
+  }
+ ],
+ "lessons": [
+  {
+   "id": "L1",
+   "date": "2026-12-24",
+   "tag": "LESSON",
+   "title": {
+    "ko": "첫 매수 직후 평가 손익 -0.25% 기록",
+    "en": "First mark after the initial buy: -0.25%"
+   },
+   "body": {
+    "ko": "12-24 09:15 평가에서 합산 총자산 19,949,329원(-0.25%), 코인 슬리브 9,949,329원(-0.51%)를 기록했다. 매수 직후 평가손익은 노이즈이며, 규칙(MA20 이탈 시 청산·MA60 돌파 시 추가)으로 대응한다. 7일 표본으로 전략의 우열을 판단하지 않는다.",
+    "en": "At the 12-24 09:15 mark the combined total was 19,949,329 KRW (-0.25%) and the crypto sleeve 9,949,329 KRW (-0.51%). Mark-to-market right after a buy is noise; the rules (exit on MA20 break, add above MA60) are the response. Seven days is not enough to judge a strategy."
+   }
+  },
+  {
+   "id": "L2",
+   "date": "2026-12-24",
+   "tag": "CHANGE",
+   "title": {
+    "ko": "코인 전략 교체: 하이브리드 → ② 절충형 (MA20 30% 선진입)",
+    "en": "Crypto strategy change: Hybrid → ② Adjacent (30% advance entry)"
+   },
+   "body": {
+    "ko": "5년 백테스트(2022-01-04~2026-12-18, 각 1,000만 원)에서 ② 절충형이 코인 6개 전략 중 수익 1위(+193.70%, CAGR +24.28%, MDD -30.11%, 승률 23.2%, 거래 168회)로 교체했다. 다만 위험조정(샤프 0.94)은 ⑥ 혼합형(+148.14%, MDD -23.73%)이 우위였고, ① 보수형은 +41.84%·MDD -14.07%였다. 수익과 변동성의 트레이드오프를 숨기지 않는다.",
+    "en": "In the 5-year backtest (2022-01-04–2026-12-18, 10M KRW each), ② Adjacent ranked #1 by return among six crypto strategies (+193.70%, CAGR +24.28%, MDD -30.11%, win rate 23.2%, 168 trades). On risk-adjusted terms (Sharpe 0.94), ⑥ Hybrid (+148.14%, MDD -23.73%) was better, and ① Conservative returned +41.84% with MDD -14.07%. The return–volatility trade-off is disclosed."
+   }
+  },
+  {
+   "id": "L3",
+   "date": "2026-12-25",
+   "tag": "LESSON",
+   "title": {
+    "ko": "같은 기간 단순 보유 벤치마크 +3.15% vs 전략 +0.18%",
+    "en": "Same-period buy & hold benchmark +3.15% vs strategy +0.18%"
+   },
+   "body": {
+    "ko": "KODEX200 50% + BTC 25% + ETH 25% 단순 보유(2026-12-18 종가 기준)는 +3.15%(20,630,104원)였다. 전략은 +0.18%(20,036,360원). 이유: 주식 슬리브는 BEAR 국면이라 현금 100%(같은 기간 KODEX200 단독 +1.77% 대비 뒤처짐), 코인은 30% 선진입만 보유(BTC +6.77%, ETH +2.29% 대비). 규칙이 위험을 줄인 대가이며, 100일 전체 기간으로 검증한다.",
+    "en": "A simple buy & hold of 50% KODEX200 + 25% BTC + 25% ETH (from the 2026-12-18 close) returned +3.15% (20,630,104 KRW). The strategy returned +0.18% (20,036,360 KRW). Why: the stock sleeve is in BEAR and 100% cash (vs KODEX200 alone +1.77%), and crypto holds only the 30% advance entry (vs BTC +6.77%, ETH +2.29%). That is the price of risk control — judged over the full 100 days."
+   }
+  },
+  {
+   "id": "L4",
+   "date": "2026-12-25",
+   "tag": "RISK",
+   "title": {
+    "ko": "백테스트는 과거 표본 — 과최적화 위험",
+    "en": "Backtests are historical samples — overfitting risk"
+   },
+   "body": {
+    "ko": "모든 백테스트 수치는 2022-01-04~2026-12-18 표본이고 미래 성과를 보장하지 않는다. 현재 실적은 가상 원장 가동 7일치로 통계적 의미가 없으며, 실계좌·실주문·API 키는 전혀 사용하지 않았다. 이 페이지의 모든 수치는 모의투자 기록이다.",
+    "en": "Every backtest number is from the 2022-01-04–2026-12-18 sample and does not guarantee future results. Current live results cover 7 days of a virtual ledger and carry no statistical significance; no real account, live order, or API key was used. Every number on this page is a paper-trading record."
+   }
+  },
+  {
+   "id": "L5",
+   "date": "2026-12-25",
+   "tag": "COST",
+   "title": {
+    "ko": "거래비용 반영: 코인 편도 0.10% · 주식 매수 0.015%",
+    "en": "Trading costs: crypto 0.10% one-way · stock buy 0.015%"
+   },
+   "body": {
+    "ko": "첫 매수 2건(2,999,775원)에 코인 수수료 2,999.775원(편도 0.10%: 수수료 0.05% + 슬리피지 0.05%)을 원장에 별도 기록했다. 주식은 매수 0.015%, 매도 ETF 0.015%·개별주 0.215%(증권거래세·농특세 포함), 코인은 편도 0.10%로 백테스트와 동일하게 계산한다.",
+    "en": "The first two buys (2,999,775 KRW) carried 2,999.775 KRW in crypto fees (0.10% one-way: 0.05% fee + 0.05% slippage), booked separately in the ledger. Stock uses 0.015% buy and 0.015% ETF / 0.215% single-stock sell (incl. securities transaction tax), crypto 0.10% one-way — identical to the backtest model."
+   }
+  }
+ ],
+ "risk_controls": [
+  {
+   "ko": "합산 총자산 고점 대비 현재 0.0% — -7% 경보선(플래그만): OFF / 비상 HALT선 -15%: 정상",
+   "en": "Combined equity vs peak 0.0% — -7% alert (flag only): OFF / -15% emergency HALT: Normal"
+  },
+  {
+   "ko": "주식 슬리브 내장 방어: -5% DEFENSIVE(투자한도 절반) · -10% HALT(전액 현금 + 5거래일 쿨다운 후 자동 재개) · 외곽 -15% 20거래일 · 단기 급락 가드(KODEX200 5거래일 -4% 이하 → 전액 현금): 꺼짐 · 현재 모드 NORMAL",
+   "en": "Stock sleeve built-in defense: -5% DEFENSIVE (half cap) · -10% HALT (100% cash + 5-trading-day cooldown) · outer -15% for 20 days · short crash guard (KODEX200 5-day ≤ -4% → 100% cash): off · current mode NORMAL"
+  },
+  {
+   "ko": "코인 슬리브(② 절충형): MA20 상향 돌파 30% 선진입(슬리브 15%) → MA60 상향 시 100%(슬리브 50%) → MA20 하향 이탈 청산 · 현재 BTC·ETH 모두 선진입 30%",
+   "en": "Crypto sleeve (② Adjacent): 30% advance entry on MA20 up-cross (15% of sleeve) → 100% above MA60 (50% of sleeve) → full exit on MA20 down-cross · currently BTC & ETH both 30% advance entry"
+  },
+  {
+   "ko": "거래비용 모델: 주식 매수 0.015% / 매도 ETF 0.015% · 개별주 0.215%(거래세 포함) · 코인 편도 0.10%(수수료 0.05% + 슬리피지 0.05%)",
+   "en": "Cost model: stock buy 0.015% / sell ETF 0.015% · single stock 0.215% (incl. tax) · crypto 0.10% one-way (0.05% fee + 0.05% slippage)"
+  }
+ ]
+}
